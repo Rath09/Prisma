@@ -70,6 +70,18 @@ async function aberturaAdultoAteA09(u: Usuario, como: string | null = 'Lendo') {
   await naPergunta(/Quer contar alguma destas condições/);
 }
 
+/**
+ * Espera os modos na raiz. Eles entram num efeito, logo depois de a pergunta aparecer: conferir
+ * na mesma hora falha de vez em quando com o computador ocupado.
+ */
+async function esperarModos(modos: Partial<Record<'leitura' | 'fonte' | 'figuras', string>>) {
+  await waitFor(() => {
+    for (const [modo, valor] of Object.entries(modos)) {
+      expect(raiz()).toHaveAttribute(`data-${modo}`, valor);
+    }
+  });
+}
+
 beforeEach(() => {
   window.localStorage.clear();
 });
@@ -145,24 +157,21 @@ describe('A11 (como prefere) liga ou desliga as figuras na hora (D19)', () => {
     expect(raiz()).toHaveAttribute('data-figuras', 'nenhuma'); // troca imediata, antes de Continuar
     await continuar(u);
     await naPergunta('Você prefere textos curtos ou completos?');
-    expect(raiz()).toHaveAttribute('data-figuras', 'nenhuma');
-    expect(raiz()).toHaveAttribute('data-leitura', 'ler');
+    await esperarModos({ figuras: 'nenhuma', leitura: 'ler' });
   });
 
   it('"Ouvindo em voz alta": figuras somem e o ouvir sozinho liga', async () => {
     const u = userEvent.setup();
     montar('/perfil/novo');
     await comunicacaoAdulto(u, 'Ouvindo em voz alta');
-    expect(raiz()).toHaveAttribute('data-figuras', 'nenhuma');
-    expect(raiz()).toHaveAttribute('data-leitura', 'ouvir');
+    await esperarModos({ figuras: 'nenhuma', leitura: 'ouvir' });
   });
 
   it('"Com figuras": modo figuras completo', async () => {
     const u = userEvent.setup();
     montar('/perfil/novo');
     await comunicacaoAdulto(u, 'Com figuras');
-    expect(raiz()).toHaveAttribute('data-figuras', 'todas');
-    expect(raiz()).toHaveAttribute('data-leitura', 'figuras');
+    await esperarModos({ figuras: 'todas', leitura: 'figuras' });
   });
 
   it('"Não sei" e "Pular" em A11 mantêm o padrão com algumas figuras', async () => {
@@ -174,12 +183,11 @@ describe('A11 (como prefere) liga ou desliga as figuras na hora (D19)', () => {
     await naPergunta('Você prefere ler, ouvir ou ver figuras?');
     await u.click(screen.getByRole('button', { name: /Não sei/ }));
     await naPergunta('Você prefere textos curtos ou completos?');
-    expect(raiz()).toHaveAttribute('data-figuras', 'algumas');
+    await esperarModos({ figuras: 'algumas' });
     await u.click(screen.getByRole('button', { name: /Voltar/ }));
     await u.click(screen.getByRole('button', { name: /Pular/ }));
     await naPergunta('Você prefere textos curtos ou completos?');
-    expect(raiz()).toHaveAttribute('data-figuras', 'algumas');
-    expect(raiz()).toHaveAttribute('data-leitura', 'ler');
+    await esperarModos({ figuras: 'algumas', leitura: 'ler' });
   });
 });
 
@@ -191,7 +199,7 @@ describe('abertura nos três modos', () => {
     await u.click(screen.getByRole('button', { name: 'Pular' }));
 
     await naPergunta('Coisas que eu gosto');
-    expect(raiz()).toHaveAttribute('data-leitura', 'ler');
+    await esperarModos({ leitura: 'ler' });
     expect(raiz()).not.toHaveAttribute('data-fonte');
     expect(router.state.location.pathname).toMatch(/^\/perfil\/.+\/questionario$/);
     expect(screen.getByText(/^Pergunta 1 de \d+$/)).toBeInTheDocument();
@@ -244,27 +252,24 @@ describe('abertura nos três modos', () => {
     const u = userEvent.setup();
     montar('/perfil/novo');
     await theoAteA09(u, null);
+    await esperarModos({ figuras: 'algumas' });
     expect(raiz()).not.toHaveAttribute('data-fonte'); // preset ainda não entrou
-    expect(raiz()).toHaveAttribute('data-figuras', 'algumas');
     await u.click(screen.getByRole('button', { name: 'Pular' }));
 
     await screen.findByText(/^Pergunta 1 de \d+$/); // já no questionário
-    expect(raiz()).toHaveAttribute('data-leitura', 'figuras');
-    expect(raiz()).toHaveAttribute('data-fonte', 'grande');
-    expect(raiz()).toHaveAttribute('data-figuras', 'todas');
+    await esperarModos({ leitura: 'figuras', fonte: 'grande', figuras: 'todas' });
   });
 
   it('criança que escolheu "Lendo" em A11: a escolha vence o preset criança que vem depois', async () => {
     const u = userEvent.setup();
     montar('/perfil/novo');
     await theoAteA09(u, 'Lendo');
-    expect(raiz()).toHaveAttribute('data-figuras', 'nenhuma');
+    await esperarModos({ figuras: 'nenhuma' });
     await u.click(screen.getByRole('button', { name: 'Pular' }));
 
     await screen.findByText(/^Pergunta 1 de \d+$/);
-    expect(raiz()).toHaveAttribute('data-leitura', 'ler'); // escolha da pessoa
-    expect(raiz()).toHaveAttribute('data-figuras', 'nenhuma'); // escolha da pessoa
-    expect(raiz()).toHaveAttribute('data-fonte', 'grande'); // o resto do preset fica
+    // Leitura e figuras são escolha da pessoa; o resto do preset fica.
+    await esperarModos({ leitura: 'ler', figuras: 'nenhuma', fonte: 'grande' });
   });
 
   it('dislexia, A11 pulada: o preset entra ao fim de A09 (ouvir, figuras, fonte grande)', async () => {
@@ -272,15 +277,12 @@ describe('abertura nos três modos', () => {
     montar('/perfil/novo');
     await aberturaAdultoAteA09(u, null);
     await escolher(u, 'Tenho dislexia');
-    expect(raiz()).toHaveAttribute('data-leitura', 'ler'); // ainda em A09
-    expect(raiz()).toHaveAttribute('data-figuras', 'algumas');
+    await esperarModos({ leitura: 'ler', figuras: 'algumas' }); // ainda em A09
     await continuar(u);
 
     await naPergunta(/Mostrar sua condição no seu perfil\? Se não/); // A10, texto completo escolhido em A12
     expect(screen.getByRole('radio', { name: 'Não, só para adaptar' })).toBeChecked();
-    expect(raiz()).toHaveAttribute('data-leitura', 'ouvir');
-    expect(raiz()).toHaveAttribute('data-fonte', 'grande');
-    expect(raiz()).toHaveAttribute('data-figuras', 'todas');
+    await esperarModos({ leitura: 'ouvir', fonte: 'grande', figuras: 'todas' });
   });
 
   it('dislexia, "Lendo" em A11: a escolha vence o preset de A09 (ler, sem figuras), o resto fica', async () => {
@@ -291,9 +293,7 @@ describe('abertura nos três modos', () => {
     await continuar(u);
 
     await naPergunta(/Mostrar sua condição no seu perfil\? Se não/);
-    expect(raiz()).toHaveAttribute('data-leitura', 'ler');
-    expect(raiz()).toHaveAttribute('data-figuras', 'nenhuma');
-    expect(raiz()).toHaveAttribute('data-fonte', 'grande');
+    await esperarModos({ leitura: 'ler', figuras: 'nenhuma', fonte: 'grande' });
   });
 });
 
@@ -478,7 +478,7 @@ describe('salvamento e navegação', () => {
     // A11 nunca foi respondida e agora vem antes: é onde ele retoma. O preset de A09 já vale
     // (dislexia: texto curto, fonte grande, e a marca em "Ouvir" que o preset escolheu).
     await naPergunta('Ler, ouvir ou figuras?');
-    expect(raiz()).toHaveAttribute('data-fonte', 'grande');
+    await esperarModos({ fonte: 'grande' });
     expect(screen.getByRole('radio', { name: 'Ouvir' })).toBeChecked();
     await escolher(u, 'Ler');
     await continuar(u);
