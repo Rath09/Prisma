@@ -4,7 +4,7 @@ dist
 .env.local
 .env.*.local
 .vercel
-.claude/settings.local.json
+.claude/
 .DS_Store
 # Material do Fundador: entrevistas e formulários reais (regra 11) e originais do mascote
 Documentos/
