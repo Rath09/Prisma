@@ -1,0 +1,24 @@
+/* Grade de opções (S44a, direção A da S42): 2 colunas, figura em cima e texto embaixo, marca no canto.
+   A classe `opcoes-grade` só entra quando a pergunta mostra pictogramas (modo figuras); sem ela, o
+   grupo segue em lista (ui.css). Só variáveis do tema. */
+
+.opcoes-grade {
+  --opcoes-colunas: 2;
+}
+
+.opcoes-grade .opcao-cartao:not(.opcao-cartao-sem-figura) {
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+
+.opcoes-grade .opcao-cartao:not(.opcao-cartao-sem-figura) .opcao-marca {
+  position: absolute;
+  top: var(--esp-2);
+  left: var(--esp-2);
+}
+
+/* Opção da grade sem figura (imagem que não carregou): volta ao formato de lista, sem ficar alta e vazia. */
+.opcoes-grade .opcao-cartao-sem-figura {
+  min-height: var(--alvo-conforto);
+}

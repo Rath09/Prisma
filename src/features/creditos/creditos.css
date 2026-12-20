@@ -1,0 +1,60 @@
+/* Página /creditos. Só usa as variáveis do tema (src/styles.css). */
+.creditos section {
+  margin-top: var(--esp-6);
+}
+
+.creditos h2 {
+  font-size: 1.5rem;
+  line-height: 1.25;
+  margin: 0 0 var(--esp-3);
+}
+
+.creditos h3 {
+  font-size: 1.125rem;
+  line-height: 1.3;
+  margin: 0 0 var(--esp-2);
+  color: var(--cor-preto);
+}
+
+.creditos ul {
+  margin: 0 0 var(--esp-4);
+  padding-left: 1.25rem;
+}
+
+.creditos li {
+  margin-bottom: var(--esp-2);
+}
+
+.creditos-bloco {
+  margin-top: var(--esp-4);
+  padding: var(--esp-3) var(--esp-4) var(--esp-1);
+  background: var(--cor-areia);
+  border-radius: var(--raio-cartao);
+}
+
+/* Links soltos: cada um é um alvo de toque de pelo menos 44 px. */
+.creditos-links {
+  list-style: none;
+  padding-left: 0;
+}
+
+.creditos-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--alvo-minimo);
+}
+
+.creditos-aviso {
+  margin-top: var(--esp-4);
+  padding: var(--esp-3) var(--esp-4);
+  background: var(--cor-creme);
+  border-radius: var(--raio-cartao);
+}
+
+.creditos-mascote {
+  display: block;
+  width: 9rem;
+  max-width: 40%;
+  height: auto;
+  margin: 0 0 var(--esp-4);
+}

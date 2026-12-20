@@ -1,0 +1,82 @@
+/* Página inicial (S44a): herói creme com o esquilo falando num balão e as três vantagens em blocos
+   de cor, como na direção A da S42. Só variáveis do tema; os tokens novos da S43 entram com fallback. */
+
+.heroi {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--esp-3);
+  margin: 0 0 var(--esp-4);
+  padding: var(--esp-5) var(--esp-4) var(--esp-4);
+  background: var(--cor-creme);
+  border-radius: var(--raio);
+}
+
+.heroi h1 {
+  margin: 0;
+  font-size: 2.25rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.heroi .destaque {
+  margin: 0;
+  font-size: var(--fonte-corpo);
+}
+
+.inicio-acoes {
+  display: grid;
+  gap: var(--esp-3);
+  width: 100%;
+  margin: var(--esp-2) 0 0;
+}
+
+/* Telas largas: os botões voltam a ficar lado a lado. */
+@media (min-width: 40rem) {
+  .inicio-acoes {
+    display: flex;
+    flex-wrap: wrap;
+  }
+}
+
+/* As três vantagens: um bloco de cor chapada cada (pêssego, areia, creme), com o ícone numa bola branca. */
+.lista-beneficios {
+  display: grid;
+  gap: var(--esp-3);
+  margin: 0;
+  padding: 0;
+}
+
+.lista-beneficios .beneficio {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+  margin: 0;
+  padding: var(--esp-3) var(--esp-4);
+  border-radius: var(--raio-medio);
+  font-weight: 700;
+  color: var(--cor-texto);
+}
+
+.lista-beneficios .beneficio:nth-child(1) {
+  background: var(--cor-pessego, #fbd8b9);
+}
+
+.lista-beneficios .beneficio:nth-child(2) {
+  background: var(--cor-areia, #f4eee6);
+}
+
+.lista-beneficios .beneficio:nth-child(3) {
+  background: var(--cor-creme);
+}
+
+.beneficio-bola {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--alvo-minimo);
+  height: var(--alvo-minimo);
+  border-radius: 50%;
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+}

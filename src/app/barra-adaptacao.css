@@ -1,0 +1,197 @@
+/* Barra de adaptação da tela (S52, D34; desenho da S50 em docs/design/s50). Só variáveis do tema:
+   nada de cor ou tamanho solto, para o contraste alto e os modos de leitura valerem aqui também. */
+
+/* Faixa de bloco areia no alto da página, ACIMA do topo (.topo). Não é sticky: rola junto com a
+   página, então não rouba altura de quem está lendo nem se junta ao cabeçalho fixo da pergunta
+   (top: 0) nem às faixas de baixo. Sem fio: a cor chapada do bloco é o limite. */
+.barra-adaptacao {
+  background: var(--cor-areia);
+  /* Controles de interface: o espaçamento de leitura (dislexia) e o tamanho de fonte não
+     desmontam a barra; o texto continua em rem, então cresce com o tamanho escolhido. */
+  letter-spacing: 0;
+  word-spacing: 0;
+  padding: 0 var(--esp-4); /* as mesmas laterais do topo */
+}
+
+.barra-adaptacao-conteudo {
+  max-width: 44rem; /* mesma coluna do topo */
+  margin: 0 auto;
+  padding: var(--esp-2) 0;
+}
+
+/* Celular: só o botão "Adaptar tela" fica à vista (44 px de altura, a faixa toda tem 60 px). */
+/* Os seletores que mexem num `.botao` levam `.barra-adaptacao` na frente: este arquivo carrega antes
+   do styles.css, e sem isso o `.botao` (display, padding, fundo) ganharia no empate. */
+.barra-adaptacao .adaptar-abrir {
+  display: none;
+  width: 100%;
+  justify-content: space-between;
+  gap: var(--esp-3);
+}
+
+.adaptar-abrir-estado {
+  font-family: var(--fonte);
+  font-weight: 400;
+  font-size: var(--fonte-apoio);
+  color: var(--cor-texto-suave);
+}
+
+.adaptar-seta {
+  flex: none;
+  transition: transform 0.12s ease-out;
+}
+
+.barra-adaptacao .adaptar-abrir[aria-expanded='true'] .adaptar-seta {
+  transform: rotate(180deg);
+}
+
+.adaptar-controles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-2) var(--esp-3);
+}
+
+/* Tamanho: [A-]  Texto padrão ●○○  [A+] */
+.adaptar-tamanho {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+}
+
+.adaptar-indicador {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-2);
+  min-height: var(--alvo-minimo);
+  padding: 0 var(--esp-2);
+  font-family: var(--fonte-titulo);
+  font-weight: var(--peso-botao);
+  white-space: nowrap;
+}
+
+/* Três bolinhas: cheia = passo atual e os de baixo; vazia = os de cima. Forma, não só cor. */
+.adaptar-passos {
+  display: inline-flex;
+  gap: 0.25rem;
+}
+
+.adaptar-passos i {
+  width: 0.625rem;
+  height: 0.625rem;
+  border: 2px solid var(--cor-borda-forte);
+  border-radius: 50%;
+}
+
+.adaptar-passos i[data-cheio] {
+  background: var(--cor-preto);
+}
+
+.barra-adaptacao .adaptar-passo {
+  min-width: var(--alvo-minimo);
+  padding-inline: 0; /* quadrado de 44 px: cabe tudo numa linha só em tela larga */
+  font-size: 1.125rem;
+  line-height: 1;
+}
+
+/* A- no mínimo e A+ no máximo: continuam focáveis e dizem por quê (aria-disabled), como o resto
+   do app (ui.css: .botao[aria-disabled]). */
+.barra-adaptacao .adaptar-passo[aria-disabled='true'] {
+  background: var(--cor-areia);
+  border-style: dashed;
+  border-bottom-width: 2px;
+  cursor: not-allowed;
+  color: var(--cor-texto-suave);
+}
+
+/* Liga/desliga: botão com aria-pressed. Desligado = branco com contorno; ligado = bloco creme com
+   contorno laranja-lábio, visto dentro da caixa e texto em negrito (quatro pistas, nenhuma só
+   de cor). A caixa é a mesma da opção marcada do questionário. */
+.barra-adaptacao .adaptar-liga {
+  gap: var(--esp-2);
+  padding-inline: var(--esp-3);
+  line-height: 1.2;
+}
+
+.barra-adaptacao .adaptar-liga[aria-pressed='true'] {
+  background: var(--cor-creme);
+  border-color: var(--cor-laranja-labio);
+}
+
+.adaptar-caixa {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.375rem;
+  height: 1.375rem;
+  background: var(--cor-superficie);
+  border: 2px solid var(--cor-borda-forte);
+  border-radius: 6px;
+}
+
+.adaptar-caixa svg {
+  display: none;
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+.adaptar-liga[aria-pressed='true'] .adaptar-caixa {
+  background: var(--cor-laranja-labio);
+  border-color: var(--cor-laranja-labio);
+  color: var(--cor-superficie);
+}
+
+.adaptar-liga[aria-pressed='true'] .adaptar-caixa svg {
+  display: block;
+}
+
+/* ----- Celular (mesmo corte da barra de baixo, 640 px) ----- */
+@media (max-width: 640px) {
+  .barra-adaptacao .adaptar-abrir {
+    display: inline-flex;
+  }
+
+  .adaptar-controles {
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--esp-2);
+    padding: var(--esp-2) 0 var(--esp-1);
+  }
+
+  .barra-adaptacao[data-aberta='sim'] .adaptar-controles {
+    display: flex;
+  }
+
+  .adaptar-tamanho {
+    justify-content: space-between;
+  }
+
+  /* O indicador cede espaço (texto e bolinhas podem passar para duas linhas), para que A- e A+
+     nunca saiam da tela com o texto no tamanho "maior" (20 px). */
+  .adaptar-indicador {
+    flex: 1 1 0;
+    flex-wrap: wrap;
+    justify-content: center;
+    min-width: 0;
+    white-space: normal;
+    text-align: center;
+    row-gap: 0;
+  }
+
+  .barra-adaptacao .adaptar-liga {
+    justify-content: flex-start;
+  }
+
+  /* A- e A+ ficam mais largos no celular (alvo de 3 rem de largura × 44 px). */
+  .barra-adaptacao .adaptar-passo {
+    flex: none;
+    min-width: 3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .adaptar-seta {
+    transition: none;
+  }
+}

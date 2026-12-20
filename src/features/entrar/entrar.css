@@ -1,0 +1,291 @@
+/* Telas de entrar e "Meus perfis" e as ações do topo. Só variáveis de src/styles.css. */
+
+.entrar {
+  max-width: var(--leitura-largura);
+}
+
+.entrar-apoio {
+  font-size: var(--fonte-corpo);
+  color: var(--cor-texto-suave);
+}
+
+.entrar-abas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-2);
+  margin: 0 0 var(--esp-5);
+}
+
+.entrar-abas .botao {
+  flex: 1 1 10rem;
+}
+
+/* Aba escolhida (S43): bloco creme com contorno laranja-lábio inteiro (5,2:1 sobre creme) e um
+   anel por dentro que engrossa o contorno; letra preta (14,9:1). Também tem aria-pressed. */
+.entrar-abas .botao[aria-pressed='true'] {
+  background: var(--cor-creme);
+  border-color: var(--cor-laranja-labio);
+  box-shadow: inset 0 0 0 1px var(--cor-laranja-labio);
+  color: var(--cor-preto);
+}
+
+.entrar-abas .botao[aria-pressed='true']:focus-visible {
+  box-shadow: var(--foco-halo);
+}
+
+.entrar-campo {
+  display: block;
+  margin: 0 0 var(--esp-2);
+}
+
+.entrar-rotulo {
+  font-weight: 700;
+  color: var(--cor-texto);
+}
+
+.entrar-dica {
+  margin: 0 0 var(--esp-2);
+  font-size: var(--fonte-apoio);
+  color: var(--cor-texto-suave);
+}
+
+.entrar-entrada {
+  display: block;
+  width: 100%;
+  min-height: var(--alvo-conforto);
+  margin: 0 0 var(--esp-5);
+  padding: var(--esp-2) var(--esp-3);
+  border: var(--borda-fina) solid var(--cor-borda-forte);
+  border-radius: var(--raio-campo);
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+  font: inherit;
+}
+
+.entrar-ver-senha {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+  min-height: var(--alvo-minimo);
+  margin: calc(-1 * var(--esp-3)) 0 var(--esp-5);
+}
+
+.entrar-ver-senha input {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.entrar-enviar {
+  width: 100%;
+  min-height: var(--alvo-conforto);
+}
+
+.entrar-enviar[aria-disabled='true'] {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+/* "Testar sem criar conta": botão secundário depois do formulário, com a frase de apoio. */
+.entrar-teste {
+  margin: var(--esp-6, 2rem) 0 0;
+  padding-top: var(--esp-5);
+  border-top: 2px solid var(--cor-borda);
+}
+
+.entrar-teste .botao {
+  width: 100%;
+  min-height: var(--alvo-conforto);
+}
+
+.entrar-demo {
+  margin-top: var(--esp-4);
+}
+
+.entrar-teste-apoio {
+  margin: var(--esp-2) 0 0;
+  font-size: var(--fonte-apoio);
+  color: var(--cor-texto-suave);
+}
+
+/* Aviso de erro: ícone + texto, nunca só cor. Contorno fino (S39). */
+.entrar-aviso {
+  display: flex;
+  gap: var(--esp-3);
+  align-items: flex-start;
+  margin: 0 0 var(--esp-5);
+  padding: var(--esp-3) var(--esp-4);
+  border: var(--borda-fina) solid var(--cor-erro);
+  border-radius: var(--raio-medio);
+  background: var(--cor-erro-fundo);
+  color: var(--cor-texto);
+  font-weight: 700;
+}
+
+/* "Tudo salvo": aviso calmo (ícone + texto), no tom do creme da marca, sem contorno pesado (S39). */
+.perfis-parado {
+  display: flex;
+  gap: var(--esp-3);
+  align-items: flex-start;
+  margin: 0 0 var(--esp-5);
+  padding: var(--esp-3) var(--esp-4);
+  border-radius: var(--raio-medio);
+  background: var(--cor-creme);
+  color: var(--cor-texto);
+  font-weight: 700;
+}
+
+.perfis-lista {
+  display: grid;
+  gap: var(--esp-3);
+  margin: 0 0 var(--esp-5);
+  padding: 0;
+  list-style: none;
+}
+
+.perfis-item {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-3);
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--esp-4);
+  background: var(--cor-areia);
+  border-radius: var(--raio-cartao);
+}
+
+.perfis-nome {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.perfis-detalhe {
+  margin: var(--esp-1) 0 0;
+  font-size: var(--fonte-apoio);
+  color: var(--cor-texto-suave);
+}
+
+/* "Meus perfis" como lista de app (S39): a linha toda é um link grande (≥ 72 px): avatar à
+   esquerda, nome em cima, detalhe embaixo, seta à direita. Sem botões soltos dentro do cartão. */
+.perfis-item-linha {
+  display: block;
+  padding: 0;
+  overflow: hidden;
+}
+
+.perfil-linha {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-4);
+  min-height: 4.5rem;
+  padding: var(--esp-3) var(--esp-4);
+  color: var(--cor-texto);
+  text-decoration: none;
+}
+
+.perfil-linha:hover {
+  background: var(--cor-creme);
+}
+
+/* O anel de foco do link fica por dentro do cartão (o cartão corta o que passa da borda). */
+.perfil-linha:focus-visible {
+  outline-offset: -4px;
+  box-shadow: none;
+}
+
+.perfil-linha-texto {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.perfil-linha-texto .perfis-nome {
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.perfil-linha-texto .perfis-detalhe {
+  margin-top: 0.125rem;
+  line-height: 1.35;
+}
+
+.perfil-linha-seta {
+  flex: none;
+  color: var(--cor-texto-suave);
+}
+
+/* Topo de app (S39): marca à esquerda e ações à direita, sempre na mesma linha (o `.topo` em
+   src/styles.css cuida do resto). Ações com contorno inteiro em borda-forte (5,2:1 sobre branco),
+   lábio de 3 px, 44 px, Nunito 800, ícone + texto (S43). */
+.topo-com-acoes {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: var(--esp-2);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.topo-acoes {
+  display: flex;
+  flex: none;
+  gap: var(--esp-2);
+  align-items: center;
+}
+
+.topo-acao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-width: var(--alvo-minimo);
+  min-height: var(--alvo-minimo);
+  padding: 0 var(--esp-3);
+  border: 2px solid var(--cor-borda-forte);
+  border-bottom-width: 3px;
+  border-radius: var(--raio-botao);
+  background: var(--cor-superficie);
+  color: var(--cor-preto);
+  font: inherit;
+  font-family: var(--fonte-titulo);
+  font-weight: var(--peso-botao);
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.topo-acao:hover {
+  background: var(--cor-creme);
+}
+
+/* "Entrar": o único botão cheio do topo (laranja com letra preta, 5,3:1; lábio laranja-lábio). */
+.topo-acao-destaque {
+  background: var(--cor-laranja);
+  border-color: var(--cor-laranja);
+  border-bottom-color: var(--cor-laranja-labio);
+}
+
+.topo-acao-destaque:hover {
+  background: var(--cor-laranja-claro);
+  border-color: var(--cor-laranja-claro);
+  border-bottom-color: var(--cor-laranja-labio);
+}
+
+.topo-acao-icone {
+  flex: none;
+}
+
+/* Celular: "Meus perfis" vira só o ícone (a barra de baixo já tem o texto); o nome continua
+   para o leitor de tela. Assim marca, ícone e "Sair" cabem numa linha até em 320 px. */
+@media (max-width: 30rem) {
+  .topo-acao-texto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

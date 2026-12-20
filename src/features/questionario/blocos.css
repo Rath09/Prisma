@@ -1,0 +1,86 @@
+/* Tela "Seu perfil já está pronto" e peças dos blocos do questionário (S40, D28).
+   Só variáveis de src/styles.css. Moldura da tela (.pergunta, -titulo, -apoio...) vem de src/ui/ui.css. */
+
+.bloco-estimativa {
+  margin: 0 0 var(--esp-3);
+  font-size: var(--fonte-corpo);
+  color: var(--cor-texto);
+}
+
+.campo-texto-area {
+  min-height: 8rem;
+  resize: vertical;
+  font: inherit;
+  line-height: 1.5;
+}
+
+.hub-principal {
+  display: flex;
+  margin: 0 0 var(--esp-6);
+}
+
+.hub-principal .botao {
+  flex: 1 1 auto;
+  text-align: center;
+}
+
+.hub-lista-titulo {
+  margin: 0 0 var(--esp-3);
+  font-size: 1.25rem;
+}
+
+.hub-lista {
+  display: grid;
+  gap: var(--esp-3);
+  margin: 0 0 var(--esp-6);
+  padding: 0;
+  list-style: none;
+}
+
+.hub-bloco {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-3);
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--esp-3) var(--esp-4);
+  border-radius: var(--raio-cartao);
+  background: var(--cor-areia);
+}
+
+.hub-bloco[data-estado='feito'] {
+  background: var(--cor-creme);
+}
+
+.hub-bloco-texto {
+  display: grid;
+  gap: var(--esp-1);
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+.hub-bloco-nome {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.hub-bloco-detalhe,
+.hub-bloco-feito {
+  margin: 0;
+  color: var(--cor-texto);
+}
+
+/* "Feito": ícone + texto, nunca só cor. */
+.hub-bloco-feito {
+  font-weight: 700;
+}
+
+.hub-bloco .botao {
+  flex: 0 0 auto;
+}
+
+@media (max-width: 30rem) {
+  .hub-bloco .botao {
+    width: 100%;
+  }
+}

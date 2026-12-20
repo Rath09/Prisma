@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exemplo da tela de pergunta - Sou Assim</title>
+    <!-- Página de exemplo da S05. Abra com "npm run dev" em /docs/design/exemplo-tela-pergunta.html
+         Modos pela barra de endereço: ?fonte=grande &figuras=todas|algumas|nenhuma
+         &leitura=ler|ouvir|figuras &estado=erro (mostra o aviso) &tipo=checkbox -->
+    <link rel="stylesheet" href="/src/styles.css" />
+    <link rel="stylesheet" href="./tela-pergunta.css" />
+    <style>
+      /* Só da página de exemplo: tira o espaço do painel de modos. */
+      .painel-exemplo {
+        margin: 0 auto var(--esp-5);
+        max-width: var(--leitura-largura);
+        font-size: var(--fonte-apoio);
+        color: var(--cor-texto-suave);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="pagina">
+      <header class="topo">
+        <div class="topo-conteudo">
+          <a class="marca" href="#"> Sou<span class="marca-destaque">Assim</span> </a>
+        </div>
+      </header>
+
+      <main id="conteudo" tabindex="-1">
+        <p class="painel-exemplo">
+          Exemplo de apoio para quem desenvolve. Modos:
+          <a href="?">padrão</a> ·
+          <a href="?fonte=grande">fonte grande</a> ·
+          <a href="?fonte=grande&amp;figuras=todas&amp;leitura=figuras">crianças (figuras)</a> ·
+          <a href="?leitura=ouvir&amp;fonte=grande">ouvir</a> ·
+          <a href="?figuras=nenhuma">sem figuras</a> ·
+          <a href="?estado=erro">com aviso</a> ·
+          <a href="?tipo=checkbox">várias respostas</a>
+        </p>
+
+        <form class="pergunta" aria-labelledby="titulo-pergunta" novalidate>
+          <div class="progresso">
+            <p class="progresso-texto">Pergunta 3 de 12</p>
+            <div class="progresso-trilha" aria-hidden="true">
+              <div class="progresso-preenchido" style="width: 25%"></div>
+            </div>
+          </div>
+
+          <h1 class="pergunta-titulo" id="titulo-pergunta">Como você se sente com barulho alto?</h1>
+          <p class="pergunta-apoio" id="apoio-pergunta">Escolha o que mais combina com você.</p>
+
+          <button type="button" class="botao botao-secundario pergunta-ouvir">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+              <path d="M3 9v6h4l5 4V5L7 9H3z" />
+              <path
+                d="M15 8.5a5 5 0 0 1 0 7M17.5 6a8.5 8.5 0 0 1 0 12"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+            Ouvir a pergunta
+          </button>
+
+          <div id="aviso" class="pergunta-aviso" role="alert" hidden>
+            <span class="pergunta-aviso-icone" aria-hidden="true">!</span>
+            <span>Falta escolher uma resposta. Você também pode usar "Não sei" ou "Pular".</span>
+          </div>
+
+          <fieldset class="opcoes" aria-describedby="apoio-pergunta" style="min-inline-size: 0">
+            <legend class="so-leitor">Opções de resposta</legend>
+
+            <div class="opcao">
+              <input class="opcao-entrada" type="radio" name="p3" id="p3-a" value="a" />
+              <label class="opcao-cartao" for="p3-a">
+                <span class="opcao-marca" aria-hidden="true"></span>
+                <span class="opcao-figura" aria-hidden="true">
+                  <svg viewBox="0 0 64 64" width="64" height="64">
+                    <circle cx="32" cy="32" r="28" fill="#f7e3c8" stroke="#161618" stroke-width="4" />
+                    <circle cx="23" cy="26" r="3.5" fill="#161618" />
+                    <circle cx="41" cy="26" r="3.5" fill="#161618" />
+                    <path
+                      d="M20 40 Q32 52 44 40"
+                      fill="none"
+                      stroke="#161618"
+                      stroke-width="4"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </span>
+                <span class="opcao-texto">Fico bem</span>
+              </label>
+            </div>
+
+            <div class="opcao">
+              <input class="opcao-entrada" type="radio" name="p3" id="p3-b" value="b" />
+              <label class="opcao-cartao" for="p3-b">
+                <span class="opcao-marca" aria-hidden="true"></span>
+                <span class="opcao-figura" aria-hidden="true">
+                  <svg viewBox="0 0 64 64" width="64" height="64">
+                    <circle cx="32" cy="32" r="28" fill="#f7e3c8" stroke="#161618" stroke-width="4" />
+                    <circle cx="23" cy="26" r="3.5" fill="#161618" />
+                    <circle cx="41" cy="26" r="3.5" fill="#161618" />
+                    <path
+                      d="M22 44 L42 44"
+                      fill="none"
+                      stroke="#161618"
+                      stroke-width="4"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </span>
+                <span class="opcao-texto">Incomoda um pouco</span>
+              </label>
+            </div>
+
+            <div class="opcao">
+              <input class="opcao-entrada" type="radio" name="p3" id="p3-c" value="c" />
+              <label class="opcao-cartao" for="p3-c">
+                <span class="opcao-marca" aria-hidden="true"></span>
+                <span class="opcao-figura" aria-hidden="true">
+                  <svg viewBox="0 0 64 64" width="64" height="64">
+                    <circle cx="32" cy="32" r="28" fill="#f7e3c8" stroke="#161618" stroke-width="4" />
+                    <circle cx="23" cy="26" r="3.5" fill="#161618" />
+                    <circle cx="41" cy="26" r="3.5" fill="#161618" />
+                    <path
+                      d="M20 48 Q32 36 44 48"
+                      fill="none"
+                      stroke="#161618"
+                      stroke-width="4"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </span>
+                <span class="opcao-texto">Incomoda muito</span>
+              </label>
+            </div>
+
+            <div class="opcao">
+              <input class="opcao-entrada" type="radio" name="p3" id="p3-d" value="d" />
+              <label class="opcao-cartao" for="p3-d">
+                <span class="opcao-marca" aria-hidden="true"></span>
+                <span class="opcao-figura" aria-hidden="true">
+                  <svg viewBox="0 0 64 64" width="64" height="64">
+                    <path
+                      d="M18 24 Q18 10 32 10 Q46 10 46 24 Q46 34 38 40 Q34 44 34 50"
+                      fill="none"
+                      stroke="#161618"
+                      stroke-width="5"
+                      stroke-linecap="round"
+                    />
+                    <circle cx="34" cy="58" r="3.5" fill="#161618" />
+                  </svg>
+                </span>
+                <span class="opcao-texto">Depende do lugar</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <p class="pergunta-salvo" role="status">Suas respostas são salvas sozinhas.</p>
+
+          <div class="pergunta-acoes">
+            <button type="button" class="botao botao-secundario"><span aria-hidden="true">←</span> Voltar</button>
+            <button type="button" class="botao botao-secundario">Não sei</button>
+            <button type="button" class="botao botao-secundario">Pular</button>
+            <button type="button" class="botao botao-principal">Continuar</button>
+          </div>
+        </form>
+      </main>
+    </div>
+
+    <script>
+      // Só da página de exemplo: liga os modos pela barra de endereço.
+      // No app, quem faz isso é a camada de preferências (S08), sobre document.documentElement.
+      const q = new URLSearchParams(location.search);
+      const raiz = document.documentElement;
+      if (q.get('fonte')) raiz.dataset.fonte = q.get('fonte');
+      if (q.get('figuras')) raiz.dataset.figuras = q.get('figuras');
+      if (q.get('leitura')) raiz.dataset.leitura = q.get('leitura');
+      if (q.get('estado') === 'erro') document.getElementById('aviso').hidden = false;
+      if (q.get('tipo') === 'checkbox') {
+        document.querySelectorAll('.opcao-entrada').forEach((el) => (el.type = 'checkbox'));
+      }
+    </script>
+  </body>
+</html>

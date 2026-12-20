@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sou Assim - Direção B: Vibrante amigável</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet" />
+<style>
+/* ===================================================================
+   DIREÇÃO B - "Vibrante amigável"
+   Protótipo estático (S34). Tokens em :root: é isto que iria para src/styles.css.
+   Contraste medido (WCAG): ver LEIA-ME.md.
+   Mesma estrutura HTML/classes da direção A; o que muda é o tema (este :root) e o bloco
+   "Direção B" no fim do <style> (capa em gradiente, avatar grande, destaques em bolhas).
+   =================================================================== */
+:root {
+  /* cores */
+  --cor-fundo: #fff6ea;
+  --cor-superficie: #ffffff;
+  --cor-texto: #1c1410;
+  --cor-texto-suave: #4d4038;
+  --cor-preto: #1c1410;
+  --cor-laranja: #e8601c; /* fundo de botão (texto preto), gradiente, faixa, ícone. Nunca texto */
+  --cor-ambar: #f7a928; /* fim do gradiente; texto preto por cima (9,2:1) */
+  --cor-laranja-claro: #f58a2a; /* só sobre preto */
+  --cor-laranja-texto: #a63e0a;
+  --cor-laranja-suave: #ffe1bd; /* fundo de chip e selo "Eu digo" */
+  --cor-laranja-selo: #7a2c04; /* texto do selo */
+  --cor-creme: #ffe9cc;
+  --cor-capa: linear-gradient(135deg, #e8601c 0%, #f7a928 100%);
+  --cor-familia-fundo: #ebe6fb; /* selo "Família diz" */
+  --cor-familia-texto: #4a2f9c;
+  --cor-familia-cartao: #f5f2fd;
+  --cor-borda: #f0dfc8; /* só enfeite */
+  --cor-borda-forte: #7a6a58;
+  --cor-erro: #a4160a;
+  --cor-erro-fundo: #fdeceb;
+  /* forma */
+  --raio: 28px;
+  --raio-medio: 20px;
+  --raio-botao: 999px;
+  --raio-pilula: 999px;
+  --alvo-minimo: 44px;
+  --alvo-conforto: 56px;
+  /* sombras */
+  --sombra-cartao: 0 2px 4px rgba(122, 44, 4, 0.06), 0 14px 32px rgba(232, 96, 28, 0.13);
+  --sombra-botao: 0 6px 16px rgba(232, 96, 28, 0.35);
+  /* foco */
+  --foco: 4px solid #1c1410;
+  --foco-halo: 0 0 0 2px #ffffff;
+  /* espaçamento */
+  --esp-1: 0.25rem; --esp-2: 0.5rem; --esp-3: 0.75rem; --esp-4: 1rem;
+  --esp-5: 1.5rem; --esp-6: 2rem; --esp-7: 3rem;
+  /* tipografia */
+  --fonte: 'Lexend', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --entrelinha: 1.6;
+  font-family: var(--fonte);
+  font-size: 100%;
+  line-height: var(--entrelinha);
+  color: var(--cor-texto);
+  background: var(--cor-fundo);
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font-size: 1rem; background: #ebe6df; }
+h1, h2, h3, p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+img { display: block; }
+a { color: var(--cor-laranja-texto); text-underline-offset: 0.2em; text-decoration-thickness: 2px; }
+:focus-visible { outline: var(--foco); outline-offset: 2px; box-shadow: var(--foco-halo); }
+.so-leitor { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+svg.ic { width: 1.35rem; height: 1.35rem; flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- Palco do protótipo (não faz parte do app) ---------- */
+.palco-topo { background: var(--cor-preto); color: #fff; padding: 14px 20px; display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; }
+.palco-topo strong { font-size: 1.125rem; }
+.palco-topo nav { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-left: auto; }
+.palco-topo a { color: #fff; padding: 10px 12px; min-height: 44px; border-radius: 10px; display: inline-flex; align-items: center; }
+.palco-topo a:hover { background: #2b2e33; }
+.palco { display: flex; flex-wrap: wrap; gap: 40px 32px; justify-content: center; align-items: flex-start; padding: 32px 16px 64px; }
+.tela { display: flex; flex-direction: column; gap: 12px; align-items: center; max-width: 100%; }
+.tela-rotulo { font-size: 1rem; font-weight: 700; color: var(--cor-texto-suave); }
+.celular { width: 375px; max-width: 100%; background: var(--cor-fundo); border-radius: 36px; box-shadow: 0 0 0 10px #161618, 0 20px 50px rgba(0,0,0,.25); overflow: hidden; }
+.tela--larga { width: 100%; }
+body:has(.tela:target) .tela:not(:target) { display: none; }
+@media (max-width: 420px) {
+  body { background: var(--cor-fundo); }
+  .palco { padding: 0; }
+  .palco-topo, .tela-rotulo { display: none; }
+  .celular { border-radius: 0; box-shadow: none; width: 100%; }
+}
+
+/* ---------- Topo do app ---------- */
+.topo { display: flex; align-items: center; justify-content: space-between; gap: var(--esp-3); padding: var(--esp-3) var(--esp-4); background: var(--cor-superficie); box-shadow: 0 1px 0 var(--cor-borda); }
+.marca { font-size: 1.375rem; font-weight: 700; letter-spacing: -0.01em; color: var(--cor-preto); text-decoration: none; display: inline-flex; align-items: center; gap: 10px; min-height: var(--alvo-minimo); }
+.marca b { color: var(--cor-laranja-texto); font-weight: 700; }
+.marca-ponto { width: 14px; height: 14px; border-radius: 50%; background: var(--cor-laranja); }
+.topo-conta { width: var(--alvo-minimo); height: var(--alvo-minimo); border-radius: 50%; background: #1d5fa8; color: #fff; font-weight: 700; display: grid; place-items: center; border: 0; font: inherit; font-weight: 700; }
+.conteudo { padding: var(--esp-4); display: flex; flex-direction: column; gap: var(--esp-4); }
+
+/* ---------- Botões ---------- */
+.botao { display: inline-flex; align-items: center; justify-content: center; gap: var(--esp-2); min-height: var(--alvo-conforto); padding: 0 var(--esp-5); border-radius: var(--raio-botao); border: 2px solid transparent; font: inherit; font-weight: 700; font-size: 1rem; cursor: pointer; text-decoration: none; color: var(--cor-preto); }
+.botao-principal { background: var(--cor-laranja); border-color: var(--cor-laranja); box-shadow: var(--sombra-botao); }
+.botao-secundario { background: var(--cor-superficie); border-color: var(--cor-preto); }
+.botao-suave { background: var(--cor-laranja-suave); border-color: var(--cor-laranja-suave); color: var(--cor-laranja-selo); }
+.botao-largo { width: 100%; }
+.botao-menor { min-height: var(--alvo-minimo); padding: 0 var(--esp-4); }
+
+/* ---------- Cartão ---------- */
+.cartao { background: var(--cor-superficie); border-radius: var(--raio); box-shadow: var(--sombra-cartao); padding: var(--esp-5) 1.25rem; display: flex; flex-direction: column; gap: var(--esp-3); }
+.cartao h2 { font-size: 1.25rem; line-height: 1.3; color: var(--cor-preto); display: flex; align-items: center; gap: var(--esp-3); }
+.cartao h2 .selo-icone { width: 40px; height: 40px; border-radius: 12px; background: var(--cor-laranja-suave); display: grid; place-items: center; flex: none; }
+.cartao h2 .selo-icone img { width: 28px; height: 28px; }
+.cartao .apoio { color: var(--cor-texto-suave); }
+
+/* ---------- Cartão de apresentação (perfil) ---------- */
+.apresentacao { background: var(--cor-superficie); border-radius: var(--raio); box-shadow: var(--sombra-cartao); overflow: hidden; }
+.capa { height: 112px; background: var(--cor-capa); position: relative; overflow: hidden; }
+.capa::before { content: ''; position: absolute; right: -24px; top: -30px; width: 150px; height: 150px; border-radius: 50%; background: var(--cor-laranja); }
+.capa::after { content: ''; position: absolute; left: 22%; bottom: -40px; width: 170px; height: 34px; border-radius: 17px; background: var(--cor-preto); transform: rotate(-14deg); }
+.capa i { position: absolute; left: 20px; top: 20px; width: 52px; height: 12px; border-radius: 6px; background: var(--cor-laranja); transform: rotate(-14deg); }
+.capa i + i { left: 40px; top: 40px; width: 38px; background: var(--cor-laranja-claro); }
+.identidade { padding: 0 1.25rem 1.25rem; display: flex; flex-direction: column; gap: var(--esp-2); }
+.avatar { width: 96px; height: 96px; border-radius: 50%; border: 5px solid var(--cor-superficie); margin-top: -48px; display: grid; place-items: center; font-size: 2rem; font-weight: 700; color: #fff; box-shadow: 0 4px 12px rgba(22,22,24,.18); flex: none; position: relative; z-index: 2; }
+.avatar-azul { background: #1d5fa8; }
+.avatar-verde { background: #1f7a4d; }
+.avatar-rosa { background: #a8326b; }
+.avatar-roxo { background: #5b3fa0; }
+.avatar-laranja { background: #a63e0a; }
+.avatar-grafite { background: #2b2e33; }
+.avatar-figura { background: var(--cor-creme); font-size: 3rem; line-height: 1; }
+.avatar-figura img { width: 64px; height: 64px; }
+.nome { font-size: 1.875rem; line-height: 1.15; font-weight: 700; letter-spacing: -0.015em; color: var(--cor-preto); }
+.meta { color: var(--cor-texto-suave); }
+.sou-assim { background: var(--cor-fundo); border-radius: var(--raio-medio); padding: var(--esp-3) var(--esp-4); }
+.sou-assim .rotulo { display: block; font-weight: 700; color: var(--cor-laranja-texto); }
+.sou-assim q { quotes: '“' '”'; font-size: 1.125rem; }
+.revisado { display: inline-flex; align-items: center; gap: var(--esp-2); color: var(--cor-texto-suave); }
+.acoes { display: flex; flex-direction: column; gap: var(--esp-2); margin-top: var(--esp-2); }
+.acoes .linha { display: grid; grid-template-columns: 1fr 1fr; gap: var(--esp-2); }
+.ver-como { display: flex; flex-wrap: wrap; align-items: center; gap: var(--esp-2); }
+.ver-como > span { font-weight: 700; }
+
+/* ---------- Chips ---------- */
+.chips { display: flex; flex-wrap: wrap; gap: var(--esp-2); }
+.chip { display: inline-flex; align-items: center; gap: var(--esp-2); min-height: 44px; padding: 6px 16px 6px 8px; border-radius: var(--raio-pilula); background: var(--cor-laranja-suave); color: var(--cor-laranja-selo); font-weight: 700; }
+.chip img { width: 30px; height: 30px; border-radius: 50%; background: #fff; padding: 2px; }
+.chip-simples { padding-left: 16px; }
+.chip-neutro { background: var(--cor-fundo); color: var(--cor-texto); border: 1px solid var(--cor-borda); font-weight: 400; }
+
+/* ---------- Selos de origem + respostas ---------- */
+.selo { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: var(--raio-pilula); font-weight: 700; font-size: 1rem; line-height: 1.4; width: fit-content; }
+.selo::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: currentColor; flex: none; }
+.selo-eu { background: var(--cor-laranja-suave); color: var(--cor-laranja-selo); }
+.selo-familia { background: var(--cor-familia-fundo); color: var(--cor-familia-texto); }
+.selo-familia::before { border-radius: 2px; transform: rotate(45deg); }
+.resposta-grupo { display: grid; grid-template-columns: 1fr; gap: var(--esp-2); }
+.resposta { border-radius: var(--raio-medio); padding: var(--esp-3) var(--esp-4); display: flex; flex-direction: column; gap: var(--esp-2); background: var(--cor-fundo); }
+.resposta--familia { background: var(--cor-familia-cartao); border: 2px dashed var(--cor-familia-texto); }
+.resposta p { font-size: 1.0625rem; }
+.resposta ul { display: flex; flex-direction: column; gap: 2px; }
+.pergunta-rotulo { font-weight: 700; color: var(--cor-preto); margin-top: var(--esp-2); }
+.cartao .pergunta-rotulo:first-of-type { margin-top: 0; }
+
+/* ---------- Avisos ---------- */
+.aviso-crise { border-radius: var(--raio); background: var(--cor-erro-fundo); border: 2px solid var(--cor-erro); padding: var(--esp-4); display: flex; gap: var(--esp-3); color: var(--cor-erro); }
+.aviso-crise p { color: var(--cor-texto); }
+.aviso-crise strong { color: var(--cor-erro); display: block; font-size: 1.0625rem; }
+.pronto { display: flex; align-items: center; gap: var(--esp-3); background: var(--cor-superficie); border-radius: var(--raio); box-shadow: var(--sombra-cartao); padding: var(--esp-3) var(--esp-4); }
+.pronto img.mascote { width: 56px; height: 56px; border-radius: 50%; flex: none; }
+.pronto strong { display: block; }
+.faixa-convidado { background: var(--cor-preto); color: #fff; padding: var(--esp-3) var(--esp-4); display: flex; flex-wrap: wrap; align-items: center; gap: var(--esp-2) var(--esp-3); }
+.faixa-convidado .selo-papel { background: var(--cor-laranja); color: var(--cor-preto); border-radius: var(--raio-pilula); padding: 4px 14px; font-weight: 700; }
+.faixa-convidado span.pequeno { color: #fff; }
+details.como-ler { background: var(--cor-creme); border-radius: var(--raio); padding: var(--esp-4); }
+details.como-ler summary { font-weight: 700; font-size: 1.125rem; min-height: var(--alvo-minimo); display: flex; align-items: center; cursor: pointer; color: var(--cor-preto); }
+details.como-ler ul { display: flex; flex-direction: column; gap: var(--esp-2); padding-left: 1.25rem; list-style: disc; margin-top: var(--esp-2); }
+.nao-liberado { display: flex; gap: var(--esp-3); align-items: center; border: 2px dashed var(--cor-borda-forte); border-radius: var(--raio); padding: var(--esp-4); }
+.nao-liberado img { width: 40px; height: 40px; flex: none; }
+
+/* ---------- Rodapé de ajuda ---------- */
+.rodape { background: var(--cor-preto); color: #fff; padding: var(--esp-5) var(--esp-4); display: flex; flex-direction: column; gap: var(--esp-2); }
+.rodape strong { font-size: 1.125rem; }
+.rodape .telefones { display: flex; flex-wrap: wrap; gap: var(--esp-2); }
+.rodape .telefones a { color: var(--cor-preto); background: var(--cor-laranja-claro); text-decoration: none; font-weight: 700; padding: 0 16px; min-height: 44px; display: inline-flex; align-items: center; border-radius: var(--raio-pilula); }
+.rodape small { font-size: 1rem; color: #fff; }
+
+/* ---------- Início ---------- */
+.heroi { background: var(--cor-superficie); border-radius: var(--raio); box-shadow: var(--sombra-cartao); padding: var(--esp-5) 1.25rem; display: flex; flex-direction: column; gap: var(--esp-3); align-items: flex-start; position: relative; overflow: hidden; }
+.heroi::before { content: ''; position: absolute; right: -40px; top: -40px; width: 160px; height: 160px; border-radius: 50%; background: var(--cor-capa); }
+.heroi > * { position: relative; }
+.heroi img.logo { width: 150px; height: auto; }
+.heroi h1 { font-size: 2.25rem; line-height: 1.1; letter-spacing: -0.02em; color: var(--cor-preto); }
+.heroi p.lead { font-size: 1.1875rem; }
+.beneficios { display: flex; flex-direction: column; gap: var(--esp-3); }
+.beneficio { display: flex; gap: var(--esp-3); align-items: center; background: var(--cor-superficie); border-radius: var(--raio); box-shadow: var(--sombra-cartao); padding: var(--esp-3) var(--esp-4); }
+.beneficio .selo-icone { width: 52px; height: 52px; border-radius: 16px; background: var(--cor-laranja-suave); display: grid; place-items: center; flex: none; }
+.beneficio .selo-icone img { width: 40px; height: 40px; }
+.mini-exemplo { display: flex; gap: var(--esp-3); align-items: center; background: var(--cor-superficie); border-radius: var(--raio); box-shadow: var(--sombra-cartao); padding: var(--esp-3) var(--esp-4); }
+.mini-exemplo .avatar { width: 56px; height: 56px; border-width: 3px; margin-top: 0; font-size: 1.5rem; }
+
+/* ---------- Pergunta ---------- */
+.progresso-texto { font-weight: 700; }
+.progresso-trilha { height: 10px; border-radius: 999px; background: var(--cor-creme); overflow: hidden; margin-top: var(--esp-2); }
+.progresso-trilha i { display: block; height: 100%; width: 25%; background: var(--cor-laranja); border-radius: 999px; }
+.pergunta h1 { font-size: 1.875rem; line-height: 1.2; letter-spacing: -0.01em; color: var(--cor-preto); }
+.pergunta-cartao { background: var(--cor-superficie); border-radius: var(--raio); box-shadow: var(--sombra-cartao); padding: var(--esp-5) 1.25rem; display: flex; flex-direction: column; gap: var(--esp-4); }
+.opcoes { display: grid; grid-template-columns: 1fr 1fr; gap: var(--esp-3); border: 0; padding: 0; margin: 0; min-width: 0; }
+.opcao { position: relative; }
+.opcao input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.opcao label { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: var(--esp-2); min-height: 9.5rem; padding: var(--esp-4) var(--esp-2) var(--esp-3); background: var(--cor-superficie); border: 2px solid var(--cor-borda-forte); border-radius: var(--raio); text-align: center; position: relative; }
+.opcao label img { width: 84px; height: 84px; object-fit: contain; }
+.opcao .marca-check { position: absolute; top: 8px; left: 8px; width: 28px; height: 28px; border-radius: 8px; border: 2px solid var(--cor-preto); background: #fff; display: grid; place-items: center; color: #fff; }
+.opcao input:checked + label { border-color: var(--cor-preto); background: var(--cor-creme); font-weight: 700; box-shadow: inset 0 0 0 1px var(--cor-preto); }
+.opcao input:checked + label .marca-check { background: var(--cor-preto); }
+.opcao input:not(:checked) + label .marca-check svg { display: none; }
+.opcao input:focus-visible + label { outline: var(--foco); outline-offset: 2px; box-shadow: var(--foco-halo); }
+.campo label { display: block; font-weight: 700; margin-bottom: var(--esp-2); }
+.campo input { width: 100%; min-height: var(--alvo-conforto); border: 2px solid var(--cor-borda-forte); border-radius: var(--raio-botao); padding: 0 var(--esp-4); font: inherit; background: #fff; }
+.salvo { color: var(--cor-texto-suave); display: flex; align-items: center; gap: var(--esp-2); }
+.pergunta-acoes { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--esp-2); }
+.pergunta-acoes .botao { padding: 0 var(--esp-2); }
+.pergunta-acoes .botao-principal { grid-column: 1 / -1; }
+.parar { display: flex; justify-content: center; }
+
+/* ---------- Escolha de avatar ---------- */
+.escolha { display: flex; flex-wrap: wrap; gap: var(--esp-3); }
+.escolha button { width: 56px; height: 56px; padding: 0; border-radius: 50%; border: 3px solid transparent; font: inherit; font-weight: 700; color: #fff; display: grid; place-items: center; cursor: pointer; position: relative; }
+.escolha button[aria-pressed='true'] { box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--cor-preto); }
+.escolha button[aria-pressed='true']::after { content: '✓'; position: absolute; right: -6px; bottom: -6px; width: 22px; height: 22px; border-radius: 50%; background: var(--cor-preto); color: #fff; font-size: 0.8rem; display: grid; place-items: center; }
+.escolha .e-fig { background: var(--cor-creme); color: var(--cor-texto); font-size: 1.75rem; }
+.escolha .e-fig img { width: 40px; height: 40px; }
+
+/* ---------- Janela (bloco desktop) ---------- */
+.janela { width: 100%; max-width: 1180px; background: var(--cor-fundo); border-radius: 16px; box-shadow: 0 20px 50px rgba(0,0,0,.25), 0 0 0 1px #c9c0b4; overflow: hidden; container-type: inline-size; }
+.janela-barra { background: #2b2e33; padding: 12px 16px; display: flex; gap: 8px; align-items: center; color: #fff; }
+.janela-barra i { width: 12px; height: 12px; border-radius: 50%; background: #8a8f98; }
+.janela-barra span { margin-left: 12px; background: #161618; padding: 4px 14px; border-radius: 999px; font-size: 1rem; }
+.desk { display: block; }
+.desk-aside, .desk-main { padding: var(--esp-4); display: flex; flex-direction: column; gap: var(--esp-4); }
+.desk-main .grade { display: grid; grid-template-columns: 1fr; gap: var(--esp-4); }
+@container (min-width: 820px) {
+  .desk { display: grid; grid-template-columns: 380px 1fr; align-items: start; padding: var(--esp-3); }
+  .desk-aside { position: sticky; top: 0; }
+  .desk-main .grade { grid-template-columns: 1fr 1fr; align-items: start; }
+  .desk-main .grade .largo { grid-column: 1 / -1; }
+  .resposta-grupo.lado { grid-template-columns: 1fr 1fr; }
+}
+.janela .topo { box-shadow: 0 1px 0 var(--cor-borda); }
+.janela .topo .navegacao { display: none; }
+@container (min-width: 820px) {
+  .janela .topo { padding: var(--esp-3) var(--esp-6); }
+  .janela .topo .navegacao { display: flex; gap: var(--esp-2); margin-left: auto; margin-right: var(--esp-3); }
+  .janela .topo .navegacao a { padding: 0 var(--esp-4); min-height: 44px; display: inline-flex; align-items: center; border-radius: var(--raio-pilula); text-decoration: none; color: var(--cor-texto); font-weight: 700; }
+  .janela .topo .navegacao a[aria-current] { background: var(--cor-laranja-suave); color: var(--cor-laranja-selo); }
+}
+
+/* ===================================================================
+   Direção B: o que muda em relação à base (capa em gradiente, avatar grande
+   sobreposto, destaques em bolhas, cantos bem redondos, botões em pílula)
+   =================================================================== */
+body { background: #f1dfc6; }
+@media (max-width: 420px) { body { background: var(--cor-fundo); } }
+h1, h2, .nome { letter-spacing: -0.01em; }
+.topo { background: var(--cor-fundo); box-shadow: none; padding: var(--esp-3) var(--esp-4); }
+.marca-ponto { width: 20px; height: 20px; background: linear-gradient(135deg, var(--cor-laranja), var(--cor-ambar)); }
+.topo-conta { background: #4a2f9c; }
+.botao { font-weight: 600; }
+.botao-principal { background: linear-gradient(135deg, var(--cor-laranja) 0%, var(--cor-ambar) 100%); border-color: transparent; }
+.botao-secundario { border-width: 2px; }
+.cartao { padding: var(--esp-5); gap: var(--esp-4); }
+.cartao h2 { font-size: 1.3125rem; }
+.cartao h2 .selo-icone, .beneficio .selo-icone { border-radius: 50%; background: linear-gradient(135deg, #ffe1bd, #ffcf86); }
+.cartao h2 .selo-icone { width: 52px; height: 52px; }
+.cartao h2 .selo-icone img { width: 36px; height: 36px; }
+
+/* capa em gradiente + avatar grande sobreposto */
+.capa { height: 150px; }
+.capa::before { right: -50px; top: -60px; width: 200px; height: 200px; background: rgba(255, 255, 255, 0.24); }
+.capa::after { left: -40px; bottom: -70px; width: 150px; height: 150px; border-radius: 50%; background: rgba(255, 255, 255, 0.2); transform: none; }
+.capa i { background: rgba(255, 255, 255, 0.6); left: auto; right: 28px; top: 28px; transform: none; width: 64px; height: 14px; }
+.capa i + i { right: 28px; left: auto; top: 50px; width: 40px; background: rgba(255, 255, 255, 0.6); }
+.identidade { padding: 0 var(--esp-5) var(--esp-5); gap: var(--esp-3); }
+.avatar { width: 120px; height: 120px; margin-top: -72px; border-width: 6px; font-size: 2.5rem; box-shadow: 0 8px 20px rgba(122, 44, 4, 0.25); }
+.avatar-figura { font-size: 4rem; background: var(--cor-creme); }
+.avatar-figura img { width: 76px; height: 76px; }
+.nome { font-size: 2.125rem; }
+.sou-assim { background: #fff1de; border-radius: 24px; padding: var(--esp-4); }
+.sou-assim q { font-size: 1.125rem; }
+.resposta { border-radius: var(--raio-medio); }
+.resposta--familia { border-style: dashed; border-width: 2px; }
+.chip { font-weight: 600; }
+
+/* destaques do "o que me ajuda" em bolhas (estilo stories) */
+section.cartao[aria-labelledby$='-ajuda'] .chips { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--esp-4) var(--esp-2); }
+section.cartao[aria-labelledby$='-ajuda'] .chip { flex-direction: column; background: transparent; min-height: 0; padding: 0; text-align: center; color: var(--cor-texto); gap: 10px; line-height: 1.35; }
+section.cartao[aria-labelledby$='-ajuda'] .chip img { width: 96px; height: 96px; padding: 14px; border: 4px solid transparent; background: linear-gradient(#fff, #fff) padding-box, linear-gradient(135deg, var(--cor-laranja), var(--cor-ambar)) border-box; border-radius: 50%; box-shadow: var(--sombra-cartao); }
+
+/* início: herói em gradiente */
+.heroi { background: var(--cor-capa); gap: var(--esp-4); }
+.heroi::before { right: -60px; top: -60px; width: 220px; height: 220px; background: rgba(255, 255, 255, 0.22); }
+.heroi img.logo { width: 170px; background: #fff; border-radius: 28px; padding: 12px; box-shadow: var(--sombra-cartao); }
+.heroi h1 { font-size: 2.375rem; }
+.heroi p.lead { color: var(--cor-preto); font-size: 1.125rem; }
+.heroi .botao-principal { background: var(--cor-preto); border-color: var(--cor-preto); color: #fff; box-shadow: none; }
+.heroi .botao-secundario { border-color: var(--cor-preto); }
+.beneficio .selo-icone { width: 60px; height: 60px; }
+.beneficio .selo-icone img { width: 44px; height: 44px; }
+.mini-exemplo { border-radius: var(--raio); }
+
+/* pergunta */
+.progresso-trilha { height: 16px; background: #ffe1bd; }
+.progresso-trilha i { background: linear-gradient(90deg, var(--cor-laranja), var(--cor-ambar)); }
+.pergunta h1 { font-size: 1.75rem; }
+.opcoes { gap: var(--esp-3); }
+.opcao label { min-height: 11.5rem; border-radius: 28px; border-width: 2px; gap: var(--esp-3); font-weight: 600; }
+.opcao label img { width: 100px; height: 100px; }
+.opcao input:checked + label { background: var(--cor-creme); border-width: 2px; }
+.opcao .marca-check { border-radius: 50%; }
+
+.pronto img.mascote { border: 3px solid var(--cor-ambar); }
+.faixa-convidado .selo-papel { background: linear-gradient(135deg, var(--cor-laranja), var(--cor-ambar)); }
+.aviso-crise { border-radius: var(--raio); }
+details.como-ler { border-radius: var(--raio); background: var(--cor-laranja-suave); }
+.rodape { border-radius: 32px 32px 0 0; margin-top: var(--esp-2); }
+.rodape .telefones a { background: var(--cor-ambar); }
+.janela { border-radius: 24px; }
+.janela .topo { box-shadow: none; }
+</style>
+</head>
+<body>
+
+<!-- Ícones reaproveitados (sprite) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-som" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
+  <symbol id="i-compartilhar" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="6" r="2.6"/><circle cx="18" cy="18" r="2.6"/><path d="M8.3 10.8l7.4-3.6M8.3 13.2l7.4 3.6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-aviso" viewBox="0 0 24 24"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v5M12 18h.01"/></symbol>
+  <symbol id="i-editar" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4z"/></symbol>
+  <symbol id="i-olho" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-seta" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-pausa" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+</svg>
+
+<header class="palco-topo">
+  <strong>Direção B - Vibrante amigável</strong>
+  <nav aria-label="Telas do protótipo">
+    <a href="#inicio">Início</a>
+    <a href="#pergunta">Pergunta</a>
+    <a href="#perfil">Perfil do dono</a>
+    <a href="#convidado">Convidado</a>
+    <a href="#avatar">Avatar</a>
+    <a href="#desktop">Desktop</a>
+    <a href="direcao-b.html">Ver todas</a>
+  </nav>
+</header>
+
+<main class="palco">
+
+<!-- ======================= 1. INÍCIO ======================= -->
+<section class="tela" id="inicio" aria-label="Início">
+  <h2 class="tela-rotulo">1. Início ( / )</h2>
+  <div class="celular">
+    <header class="topo">
+      <a class="marca" href="#inicio"><span class="marca-ponto" aria-hidden="true"></span>Sou <b>Assim</b></a>
+      <a class="botao botao-secundario botao-menor" href="#inicio">Entrar</a>
+    </header>
+    <div class="conteudo">
+      <div class="heroi">
+        <img class="logo" src="../../../public/marca/soft-skillo.png" alt="Soft Skillo: esquilo de moletom com notebook" />
+        <h1>Sou Assim</h1>
+        <p class="lead">Conte uma vez quem você é e do que precisa. Depois, escolha quem vê cada parte.</p>
+        <a class="botao botao-principal botao-largo" href="#pergunta">Começar</a>
+        <a class="botao botao-secundario botao-largo" href="#perfil">Ver demonstração</a>
+      </div>
+      <ul class="beneficios">
+        <li class="beneficio"><span class="selo-icone"><img src="../../../public/pictogramas/escolher.png" alt="" /></span><p>Um questionário que se adapta a você: ler, ouvir ou usar figuras.</p></li>
+        <li class="beneficio"><span class="selo-icone"><img src="../../../public/pictogramas/mostrar.png" alt="" /></span><p>Você decide o que a escola, a saúde ou o trabalho podem ver.</p></li>
+        <li class="beneficio"><span class="selo-icone"><img src="../../../public/pictogramas/cadeado.png" alt="" /></span><p>Você pode tirar o acesso de alguém quando quiser.</p></li>
+      </ul>
+      <div class="mini-exemplo">
+        <span class="avatar avatar-roxo" role="img" aria-label="Avatar com as iniciais BR">BR</span>
+        <p><strong>Seu perfil vira um cartão de apresentação.</strong> É só mostrar a quem convive com você.</p>
+      </div>
+    </div>
+    <footer class="rodape">
+      <strong>Precisa de ajuda agora?</strong>
+      <div class="telefones"><a href="#inicio">CVV 188</a><a href="#inicio">SAMU 192</a><a href="#inicio">CAPS</a></div>
+      <small>Isto não é prontuário. Em construção pela equipe Soft Skillo.</small>
+    </footer>
+  </div>
+</section>
+
+<!-- ======================= 2. PERGUNTA ======================= -->
+<section class="tela" id="pergunta" aria-label="Pergunta do questionário">
+  <h2 class="tela-rotulo">2. Pergunta do questionário</h2>
+  <div class="celular">
+    <header class="topo">
+      <a class="marca" href="#inicio"><span class="marca-ponto" aria-hidden="true"></span>Sou <b>Assim</b></a>
+      <a class="botao botao-secundario botao-menor" href="#inicio"><svg class="ic"><use href="#i-pausa"/></svg>Parar</a>
+    </header>
+    <div class="conteudo pergunta">
+      <div>
+        <p class="progresso-texto">Pergunta 5 de 20</p>
+        <div class="progresso-trilha" aria-hidden="true"><i></i></div>
+      </div>
+      <div class="pergunta-cartao">
+        <h1>O que me incomoda?</h1>
+        <p class="apoio" style="color:var(--cor-texto-suave)">Pode marcar mais de uma.</p>
+        <button class="botao botao-suave" type="button" style="align-self:flex-start"><svg class="ic"><use href="#i-som"/></svg>Ouvir a pergunta</button>
+        <fieldset class="opcoes">
+          <legend class="so-leitor">O que me incomoda</legend>
+          <div class="opcao"><input type="checkbox" id="o1" checked /><label for="o1"><span class="marca-check"><svg class="ic" style="width:18px;height:18px;stroke-width:3"><use href="#i-check"/></svg></span><img src="../../../public/pictogramas/tapar-os-ouvidos.png" alt="" />Barulho</label></div>
+          <div class="opcao"><input type="checkbox" id="o2" /><label for="o2"><span class="marca-check"><svg class="ic" style="width:18px;height:18px;stroke-width:3"><use href="#i-check"/></svg></span><img src="../../../public/pictogramas/luz.png" alt="" />Luz forte</label></div>
+          <div class="opcao"><input type="checkbox" id="o3" /><label for="o3"><span class="marca-check"><svg class="ic" style="width:18px;height:18px;stroke-width:3"><use href="#i-check"/></svg></span><img src="../../../public/pictogramas/cheirar.png" alt="" />Cheiros</label></div>
+          <div class="opcao"><input type="checkbox" id="o4" /><label for="o4"><span class="marca-check"><svg class="ic" style="width:18px;height:18px;stroke-width:3"><use href="#i-check"/></svg></span><img src="../../../public/pictogramas/tocar.png" alt="" />Toque sem avisar</label></div>
+          <div class="opcao"><input type="checkbox" id="o5" /><label for="o5"><span class="marca-check"><svg class="ic" style="width:18px;height:18px;stroke-width:3"><use href="#i-check"/></svg></span><img src="../../../public/pictogramas/multidao.png" alt="" />Muita gente junta</label></div>
+          <div class="opcao"><input type="checkbox" id="o6" /><label for="o6"><span class="marca-check"><svg class="ic" style="width:18px;height:18px;stroke-width:3"><use href="#i-check"/></svg></span><img src="../../../public/pictogramas/nada.png" alt="" />Nada disso</label></div>
+        </fieldset>
+        <div class="campo"><label for="outra">Outra resposta (escreva, se quiser)</label><input id="outra" type="text" /></div>
+        <p class="salvo"><svg class="ic"><use href="#i-check"/></svg>Suas respostas são salvas sozinhas.</p>
+        <div class="pergunta-acoes">
+          <a class="botao botao-secundario" href="#pergunta">Voltar</a>
+          <a class="botao botao-secundario" href="#pergunta">Não sei</a>
+          <a class="botao botao-secundario" href="#pergunta">Pular</a>
+          <a class="botao botao-principal" href="#pergunta">Continuar</a>
+        </div>
+        <div class="parar"><a class="botao botao-suave botao-menor" href="#inicio">Parar e continuar depois</a></div>
+      </div>
+    </div>
+    <footer class="rodape">
+      <strong>Precisa de ajuda agora?</strong>
+      <div class="telefones"><a href="#pergunta">CVV 188</a><a href="#pergunta">SAMU 192</a><a href="#pergunta">CAPS</a></div>
+      <small>Isto não é prontuário.</small>
+    </footer>
+  </div>
+</section>
+
+<!-- ======================= 3. PERFIL DO DONO (Theo, com a mãe) ======================= -->
+<section class="tela" id="perfil" aria-label="Perfil do dono">
+  <h2 class="tela-rotulo">3. Perfil do dono (Theo, 8 anos, com a mãe)</h2>
+  <div class="celular">
+    <header class="topo">
+      <a class="marca" href="#inicio"><span class="marca-ponto" aria-hidden="true"></span>Sou <b>Assim</b></a>
+      <span class="topo-conta" role="img" aria-label="Conta de Ana">AN</span>
+    </header>
+    <div class="conteudo">
+      <article class="apresentacao">
+        <div class="capa" aria-hidden="true"><i></i><i></i></div>
+        <div class="identidade">
+          <span class="avatar avatar-figura" role="img" aria-label="Avatar escolhido: trem">🚆</span>
+          <h1 class="nome">Theo</h1>
+          <p class="meta">8 anos · montado com a mãe, Ana</p>
+          <p class="sou-assim"><span class="rotulo">Sou assim:</span><q>Eu gosto de trens. Se o barulho for alto eu preciso sair.</q></p>
+          <p class="revisado"><svg class="ic" style="color:var(--cor-laranja-texto)"><use href="#i-check"/></svg>Revisado por Theo com a mãe em 20/11</p>
+          <div class="acoes">
+            <a class="botao botao-principal botao-largo" href="#convidado"><svg class="ic"><use href="#i-compartilhar"/></svg>Compartilhar</a>
+            <div class="linha">
+              <a class="botao botao-secundario botao-menor" href="#pergunta"><svg class="ic"><use href="#i-editar"/></svg>Editar</a>
+              <a class="botao botao-secundario botao-menor" href="#perfil"><svg class="ic"><use href="#i-olho"/></svg>Ver como</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <div class="pronto">
+        <img class="mascote" src="../../../public/marca/mascote-joinha.webp" alt="" />
+        <p><strong>Seu perfil está pronto.</strong>Escolha quem vê cada parte e envie o link.</p>
+      </div>
+
+      <section class="cartao" aria-labelledby="a-ajuda">
+        <h2 id="a-ajuda"><span class="selo-icone"><img src="../../../public/pictogramas/ajuda.png" alt="" /></span>O que me ajuda</h2>
+        <div class="chips">
+          <span class="chip"><img src="../../../public/pictogramas/tapar-os-ouvidos.png" alt="" />Fone abafador</span>
+          <span class="chip"><img src="../../../public/pictogramas/sair.png" alt="" />Sair um pouco</span>
+          <span class="chip"><img src="../../../public/pictogramas/agenda.png" alt="" />Agenda de figuras</span>
+          <span class="chip"><img src="../../../public/pictogramas/depois.png" alt="" />Dizer o que vem depois</span>
+        </div>
+      </section>
+
+      <section class="cartao" aria-labelledby="a-gosto">
+        <h2 id="a-gosto"><span class="selo-icone"><img src="../../../public/pictogramas/gostar.png" alt="" /></span>Sobre mim</h2>
+        <p class="pergunta-rotulo">Coisas que eu gosto</p>
+        <div class="resposta">
+          <span class="selo selo-eu">Eu digo, com apoio da mãe</span>
+          <div class="chips"><span class="chip chip-simples">Animais</span><span class="chip chip-simples">Jogos</span><span class="chip chip-simples">Outro: “trens”</span></div>
+        </div>
+        <p class="pergunta-rotulo">O que admiram em mim</p>
+        <div class="resposta-grupo">
+          <div class="resposta"><span class="selo selo-eu">Eu digo</span><p>Minha memória</p></div>
+          <div class="resposta resposta--familia"><span class="selo selo-familia">Família diz (mãe)</span><p>Sabe o nome de todas as estações de trem</p></div>
+        </div>
+      </section>
+
+      <section class="cartao" aria-labelledby="a-comunico">
+        <h2 id="a-comunico"><span class="selo-icone"><img src="../../../public/pictogramas/conversar.png" alt="" /></span>Como me comunico</h2>
+        <div class="resposta-grupo">
+          <div class="resposta"><span class="selo selo-eu">Eu digo</span><ul><li>Falando</li><li>Com perguntas de sim ou não</li></ul></div>
+          <div class="resposta resposta--familia"><span class="selo selo-familia">Família diz (mãe)</span><p>Quando fica muito agitado, para de falar e aponta</p></div>
+        </div>
+        <p class="pergunta-rotulo">Sinais de que está demais para mim</p>
+        <div class="resposta-grupo">
+          <div class="resposta"><span class="selo selo-eu">Eu digo</span><p>Não sei</p></div>
+          <div class="resposta resposta--familia"><span class="selo selo-familia">Família diz (mãe)</span><ul><li>Cobrir os ouvidos</li><li>Mexer mais o corpo</li></ul></div>
+        </div>
+      </section>
+
+      <section class="aviso-crise" aria-labelledby="a-crise">
+        <svg class="ic" style="width:2rem;height:2rem"><use href="#i-aviso"/></svg>
+        <div>
+          <strong id="a-crise">Se eu estiver em crise</strong>
+          <p>Falar pouco e devagar. Dar espaço. Oferecer o fone. Toque: só se eu deixar. Depois: descanso e água.</p>
+          <p style="margin-top:8px"><b>Não use contenção física, ameaças ou castigo.</b> Isto não é um documento médico.</p>
+        </div>
+      </section>
+
+      <section class="cartao" aria-labelledby="a-quem">
+        <h2 id="a-quem"><span class="selo-icone"><img src="../../../public/pictogramas/cadeado.png" alt="" /></span>Quem vê</h2>
+        <p class="apoio">Você escolhe por seção e pode tirar o acesso quando quiser.</p>
+        <div class="ver-como"><span>Ver como:</span>
+          <a class="botao botao-secundario botao-menor" href="#convidado">Professora</a>
+          <a class="botao botao-secundario botao-menor" href="#convidado">Pediatra</a>
+          <a class="botao botao-secundario botao-menor" href="#convidado">Treinador</a>
+        </div>
+      </section>
+    </div>
+    <footer class="rodape">
+      <strong>Precisa de ajuda agora?</strong>
+      <div class="telefones"><a href="#perfil">CVV 188</a><a href="#perfil">SAMU 192</a><a href="#perfil">CAPS</a></div>
+      <small>Isto não é prontuário.</small>
+    </footer>
+  </div>
+</section>
+
+<!-- ======================= 4. CONVIDADO (Bruno, gestor) ======================= -->
+<section class="tela" id="convidado" aria-label="Tela do convidado">
+  <h2 class="tela-rotulo">4. Convidado ( /v/:token ): Bruno, 24 anos</h2>
+  <div class="celular">
+    <header class="topo">
+      <a class="marca" href="#inicio"><span class="marca-ponto" aria-hidden="true"></span>Sou <b>Assim</b></a>
+      <a class="botao botao-secundario botao-menor" href="#inicio">Criar o meu</a>
+    </header>
+    <div class="faixa-convidado">
+      <span class="selo-papel">Liberado para Gestor</span>
+      <span class="pequeno">até 30/12/2026</span>
+    </div>
+    <div class="conteudo">
+      <article class="apresentacao">
+        <div class="capa" aria-hidden="true"><i></i><i></i></div>
+        <div class="identidade">
+          <span class="avatar avatar-roxo" role="img" aria-label="Avatar com as iniciais BR">BR</span>
+          <h1 class="nome">Bruno</h1>
+          <p class="meta">24 anos · revisado por ele em 27/11</p>
+          <p class="sou-assim"><span class="rotulo">Sou assim:</span><q>Leio devagar e troco letras. Prefiro receber o texto antes da reunião.</q></p>
+        </div>
+      </article>
+
+      <details class="como-ler" open>
+        <summary>Como ler este perfil</summary>
+        <ul>
+          <li>Cada resposta mostra quem a deu. “Eu digo” é a própria pessoa.</li>
+          <li>Você vê só as partes liberadas para você. Não precisa de conta.</li>
+          <li>Quem compartilhou pode parar a qualquer momento.</li>
+        </ul>
+      </details>
+
+      <section class="cartao" aria-labelledby="c-ajuda">
+        <h2 id="c-ajuda"><span class="selo-icone"><img src="../../../public/pictogramas/ajuda.png" alt="" /></span>O que me ajuda no trabalho</h2>
+        <div class="chips">
+          <span class="chip"><img src="../../../public/pictogramas/escrever.png" alt="" />Tarefa por escrito</span>
+          <span class="chip"><img src="../../../public/pictogramas/um.png" alt="" />Um pedido por vez</span>
+          <span class="chip"><img src="../../../public/pictogramas/reuniao.png" alt="" />Resumo depois da reunião</span>
+          <span class="chip"><img src="../../../public/pictogramas/tapar-os-ouvidos.png" alt="" />Fone e pausas curtas</span>
+        </div>
+      </section>
+
+      <section class="cartao" aria-labelledby="c-comunico">
+        <h2 id="c-comunico"><span class="selo-icone"><img src="../../../public/pictogramas/conversar.png" alt="" /></span>Como me comunico</h2>
+        <p class="pergunta-rotulo">Como eu me comunico</p>
+        <div class="resposta"><span class="selo selo-eu">Eu digo</span><p>Escrevendo ou digitando</p></div>
+        <p class="pergunta-rotulo">Como me explicar algo</p>
+        <div class="resposta"><span class="selo selo-eu">Eu digo</span><ul><li>Por escrito</li><li>Com exemplo</li></ul></div>
+        <p class="pergunta-rotulo">Como me avisar de uma mudança</p>
+        <div class="resposta"><span class="selo selo-eu">Eu digo</span><ul><li>Por escrito</li><li>Com antecedência</li></ul></div>
+      </section>
+
+      <div class="nao-liberado">
+        <img src="../../../public/pictogramas/cadeado.png" alt="" />
+        <p>Algumas partes não foram liberadas para o seu papel. Foi uma escolha do Bruno.</p>
+      </div>
+    </div>
+    <footer class="rodape">
+      <strong>Precisa de ajuda agora?</strong>
+      <div class="telefones"><a href="#convidado">CVV 188</a><a href="#convidado">SAMU 192</a><a href="#convidado">CAPS</a></div>
+      <small>Isto não é prontuário.</small>
+    </footer>
+  </div>
+</section>
+
+<!-- ======================= 5. AVATAR ======================= -->
+<section class="tela" id="avatar" aria-label="Escolher avatar">
+  <h2 class="tela-rotulo">5. Escolher o avatar (sem foto no MVP)</h2>
+  <div class="celular">
+    <header class="topo">
+      <a class="marca" href="#inicio"><span class="marca-ponto" aria-hidden="true"></span>Sou <b>Assim</b></a>
+      <a class="botao botao-secundario botao-menor" href="#perfil">Pronto</a>
+    </header>
+    <div class="conteudo">
+      <section class="cartao" aria-labelledby="av-t" style="align-items:flex-start">
+        <h2 id="av-t">Escolha seu avatar</h2>
+        <span class="avatar avatar-azul" role="img" aria-label="Prévia: iniciais TH" style="margin-top:0;align-self:center">TH</span>
+        <p class="pergunta-rotulo">Cor</p>
+        <div class="escolha">
+          <button class="avatar-roxo" aria-pressed="false" aria-label="Roxo">TH</button>
+          <button class="avatar-azul" aria-pressed="true" aria-label="Azul">TH</button>
+          <button class="avatar-verde" aria-pressed="false" aria-label="Verde">TH</button>
+          <button class="avatar-rosa" aria-pressed="false" aria-label="Rosa">TH</button>
+          <button class="avatar-laranja" aria-pressed="false" aria-label="Laranja">TH</button>
+          <button class="avatar-grafite" aria-pressed="false" aria-label="Grafite">TH</button>
+        </div>
+        <p class="pergunta-rotulo">Ou uma figura</p>
+        <div class="escolha">
+          <button class="e-fig" aria-pressed="false" aria-label="Trem">🚆</button>
+          <button class="e-fig" aria-pressed="false" aria-label="Futebol"><img src="../../../public/pictogramas/futebol.png" alt="" /></button>
+          <button class="e-fig" aria-pressed="false" aria-label="Música"><img src="../../../public/pictogramas/musica.png" alt="" /></button>
+          <button class="e-fig" aria-pressed="false" aria-label="Videogame"><img src="../../../public/pictogramas/videogame.png" alt="" /></button>
+          <button class="e-fig" aria-pressed="false" aria-label="Desenhar"><img src="../../../public/pictogramas/desenhar.png" alt="" /></button>
+          <button class="e-fig" aria-pressed="false" aria-label="Tartaruga"><img src="../../../public/pictogramas/tartaruga.png" alt="" /></button>
+        </div>
+        <p class="apoio">Foto de verdade fica para depois, com consentimento.</p>
+      </section>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 6. DESKTOP ======================= -->
+<section class="tela tela--larga" id="desktop" aria-label="Versão para computador">
+  <h2 class="tela-rotulo">6. Desktop: perfil do dono (Theo)</h2>
+  <div class="janela">
+    <div class="janela-barra" aria-hidden="true"><i></i><i></i><i></i><span>sou-assim.exemplo/perfil/theo</span></div>
+    <header class="topo">
+      <a class="marca" href="#inicio"><span class="marca-ponto" aria-hidden="true"></span>Sou <b>Assim</b></a>
+      <nav class="navegacao" aria-label="Principal"><a href="#desktop" aria-current="page">Meu perfil</a><a href="#desktop">Quem vê</a><a href="#desktop">Perguntas</a></nav>
+      <span class="topo-conta" role="img" aria-label="Conta de Ana">AN</span>
+    </header>
+    <div class="desk">
+      <aside class="desk-aside">
+        <article class="apresentacao">
+          <div class="capa" aria-hidden="true"><i></i><i></i></div>
+          <div class="identidade">
+            <span class="avatar avatar-figura" role="img" aria-label="Avatar escolhido: trem">🚆</span>
+            <h1 class="nome">Theo</h1>
+            <p class="meta">8 anos · montado com a mãe, Ana</p>
+            <p class="sou-assim"><span class="rotulo">Sou assim:</span><q>Eu gosto de trens. Se o barulho for alto eu preciso sair.</q></p>
+            <p class="revisado"><svg class="ic" style="color:var(--cor-laranja-texto)"><use href="#i-check"/></svg>Revisado por Theo com a mãe em 20/11</p>
+            <div class="acoes">
+              <a class="botao botao-principal botao-largo" href="#convidado"><svg class="ic"><use href="#i-compartilhar"/></svg>Compartilhar</a>
+              <div class="linha"><a class="botao botao-secundario botao-menor" href="#pergunta">Editar</a><a class="botao botao-secundario botao-menor" href="#desktop">Ver como</a></div>
+            </div>
+          </div>
+        </article>
+        <section class="cartao" aria-labelledby="d-ajuda">
+          <h2 id="d-ajuda"><span class="selo-icone"><img src="../../../public/pictogramas/ajuda.png" alt="" /></span>O que me ajuda</h2>
+          <div class="chips">
+            <span class="chip"><img src="../../../public/pictogramas/tapar-os-ouvidos.png" alt="" />Fone abafador</span>
+            <span class="chip"><img src="../../../public/pictogramas/sair.png" alt="" />Sair um pouco</span>
+            <span class="chip"><img src="../../../public/pictogramas/agenda.png" alt="" />Agenda de figuras</span>
+            <span class="chip"><img src="../../../public/pictogramas/depois.png" alt="" />Dizer o que vem depois</span>
+          </div>
+        </section>
+      </aside>
+      <div class="desk-main">
+        <div class="grade">
+          <section class="cartao largo" aria-labelledby="d-adm">
+            <h2 id="d-adm"><span class="selo-icone"><img src="../../../public/pictogramas/gostar.png" alt="" /></span>O que admiram em mim</h2>
+            <div class="resposta-grupo lado">
+              <div class="resposta"><span class="selo selo-eu">Eu digo</span><p>Minha memória</p></div>
+              <div class="resposta resposta--familia"><span class="selo selo-familia">Família diz (mãe)</span><p>Sabe o nome de todas as estações de trem</p></div>
+            </div>
+          </section>
+          <section class="cartao" aria-labelledby="d-com">
+            <h2 id="d-com"><span class="selo-icone"><img src="../../../public/pictogramas/conversar.png" alt="" /></span>Como me comunico</h2>
+            <div class="resposta-grupo">
+              <div class="resposta"><span class="selo selo-eu">Eu digo</span><ul><li>Falando</li><li>Com perguntas de sim ou não</li></ul></div>
+              <div class="resposta resposta--familia"><span class="selo selo-familia">Família diz (mãe)</span><p>Quando fica muito agitado, para de falar e aponta</p></div>
+            </div>
+          </section>
+          <section class="cartao" aria-labelledby="d-sin">
+            <h2 id="d-sin"><span class="selo-icone"><img src="../../../public/pictogramas/pensar.png" alt="" /></span>Sinais de que está demais</h2>
+            <div class="resposta-grupo">
+              <div class="resposta"><span class="selo selo-eu">Eu digo</span><p>Não sei</p></div>
+              <div class="resposta resposta--familia"><span class="selo selo-familia">Família diz (mãe)</span><ul><li>Cobrir os ouvidos</li><li>Mexer mais o corpo</li></ul></div>
+            </div>
+          </section>
+          <section class="aviso-crise largo" aria-labelledby="d-crise">
+            <svg class="ic" style="width:2rem;height:2rem"><use href="#i-aviso"/></svg>
+            <div>
+              <strong id="d-crise">Se eu estiver em crise</strong>
+              <p>Falar pouco e devagar. Dar espaço. Oferecer o fone. Toque: só se eu deixar. Depois: descanso e água.</p>
+              <p style="margin-top:8px"><b>Não use contenção física, ameaças ou castigo.</b> Isto não é um documento médico.</p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+    <footer class="rodape">
+      <strong>Precisa de ajuda agora?</strong>
+      <div class="telefones"><a href="#desktop">CVV 188</a><a href="#desktop">SAMU 192</a><a href="#desktop">CAPS</a></div>
+      <small>Isto não é prontuário.</small>
+    </footer>
+  </div>
+</section>
+
+</main>
+</body>
+</html>

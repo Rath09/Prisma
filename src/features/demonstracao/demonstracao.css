@@ -1,0 +1,34 @@
+/* Escolha da demonstração (S18b). Só variáveis de src/styles.css. Reaproveita .perfis-lista e .entrar-aviso. */
+
+.demonstracao {
+  max-width: var(--leitura-largura);
+}
+
+/* "Dados fictícios": chip pêssego, sem contorno (S39). Texto laranja-selo sobre creme: 8,7:1. */
+.demonstracao-aviso {
+  display: inline-block;
+  margin: 0 0 var(--esp-5);
+  padding: 0.1875rem var(--esp-3);
+  border-radius: var(--raio-pilula);
+  background: var(--cor-creme);
+  color: var(--cor-laranja-selo);
+  font-family: var(--fonte-titulo);
+  font-weight: var(--peso-botao);
+}
+
+.demonstracao-item {
+  display: grid;
+  gap: var(--esp-3);
+  justify-content: stretch;
+}
+
+.demonstracao-item .botao {
+  min-height: var(--alvo-conforto);
+}
+
+.demonstracao-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-3);
+  margin: 0 0 var(--esp-5);
+}

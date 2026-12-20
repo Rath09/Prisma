@@ -1,0 +1,290 @@
+/* "Comunicar agora" (S54b, D34). Proposta A: blocos de cor chapada, sem sombra, cartão apertável
+   com contorno de 3:1 e "lábio" embaixo. Só variáveis de src/styles.css, então contraste alto,
+   tamanho de letra e fonte para dislexia valem sozinhos. Sem animação além do "afundar" do tema. */
+
+.comunicar-pagina,
+.comunicar-tela-cheia {
+  /* Pictograma ARASAAC é traço preto em fundo transparente: precisa de fundo claro por baixo.
+     No contraste alto --cor-texto é branco (e a superfície é preta). */
+  --comunicar-fundo-figura: var(--cor-superficie);
+}
+
+:root[data-contraste='alto'] :is(.comunicar-pagina, .comunicar-tela-cheia) {
+  --comunicar-fundo-figura: var(--cor-texto);
+}
+
+.comunicar-pagina {
+  display: grid;
+  gap: var(--esp-5);
+  justify-items: start;
+  max-width: var(--leitura-largura);
+}
+
+.comunicar-pagina > * {
+  max-width: 100%;
+}
+
+.comunicar-topo {
+  display: grid;
+  gap: var(--esp-3);
+  justify-items: start;
+  width: 100%;
+}
+
+.comunicar-titulo {
+  margin: 0;
+  line-height: 1.2;
+}
+
+.comunicar-subtitulo {
+  margin: 0;
+  color: var(--cor-texto-suave);
+}
+
+.comunicar-novo svg {
+  flex: none;
+}
+
+/* ---------- Formulário do cartão novo (bloco pêssego, como as dicas) ---------- */
+.comunicar-form {
+  display: grid;
+  gap: var(--esp-3);
+  width: 100%;
+  padding: var(--esp-4);
+  border-radius: var(--raio-cartao);
+  background: var(--cor-pessego);
+}
+
+.comunicar-form-titulo {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+/* Campo de texto no mesmo desenho do campo do questionário (questionario.css), sem importar o resto
+   daquela tela. */
+.comunicar-campo {
+  display: grid;
+  gap: var(--esp-2);
+}
+
+.comunicar-campo-rotulo {
+  font-weight: var(--peso-forte);
+  color: var(--cor-texto);
+}
+
+.comunicar-form-dica {
+  color: var(--cor-texto-suave);
+}
+
+.comunicar-campo-entrada {
+  width: 100%;
+  min-height: var(--alvo-conforto);
+  padding: var(--esp-2) var(--esp-3);
+  border: var(--borda-fina) solid var(--cor-borda-forte);
+  border-radius: var(--raio-campo);
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+  font: inherit;
+}
+
+.comunicar-campo-entrada:focus-visible {
+  outline: var(--foco);
+  outline-offset: var(--foco-distancia);
+}
+
+.comunicar-campo-entrada[aria-invalid='true'] {
+  border-color: var(--cor-erro);
+  border-width: 2px;
+}
+
+.comunicar-erro {
+  margin: 0;
+  padding: var(--esp-2) var(--esp-3);
+  border-radius: var(--raio-medio);
+  background: var(--cor-erro-fundo);
+  color: var(--cor-erro);
+  font-weight: var(--peso-forte);
+}
+
+.comunicar-form-botoes,
+.comunicar-confirmar-botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-3);
+}
+
+/* ---------- Grade de cartões ----------
+   Uma coluna no celular (frase grande, sem partir palavra); duas a partir de ~32 rem de largura. */
+.comunicar-grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: var(--esp-4);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.comunicar-item {
+  display: grid;
+  gap: var(--esp-2);
+  align-content: start;
+}
+
+/* O cartão é um botão de verdade (teclado e leitor de tela vêm do navegador): bloco creme, contorno
+   inteiro em borda-cartão (3:1) e lábio em borda-forte. Bem acima dos 44 px. */
+.comunicar-cartao {
+  display: flex;
+  gap: var(--esp-4);
+  align-items: center;
+  width: 100%;
+  min-height: 7rem;
+  padding: var(--esp-4);
+  border: 2px solid var(--cor-borda-cartao);
+  border-bottom: var(--labio) solid var(--cor-borda-forte);
+  border-radius: var(--raio-grande);
+  background: var(--cor-creme);
+  color: var(--cor-texto);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.comunicar-cartao:hover {
+  border-color: var(--cor-borda-forte);
+}
+
+.comunicar-cartao:focus-visible {
+  outline: var(--foco);
+  outline-offset: var(--foco-distancia);
+}
+
+/* Cartão da pessoa: bloco areia, para se distinguir das frases prontas também sem ler. */
+.comunicar-cartao-proprio {
+  background: var(--cor-areia);
+}
+
+.comunicar-cartao-texto {
+  font-family: var(--fonte-titulo);
+  font-weight: var(--peso-botao);
+  font-size: 1.25rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.comunicar-cartao-figura {
+  flex: none;
+  width: 4.5rem;
+  height: 4.5rem;
+  padding: var(--esp-1);
+  border-radius: var(--raio-medio);
+  background: var(--comunicar-fundo-figura);
+  object-fit: contain;
+}
+
+/* Modo figuras: a figura lidera, em cima da frase. */
+:root[data-leitura='figuras'] .comunicar-cartao {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+:root[data-leitura='figuras'] .comunicar-cartao-figura {
+  width: 6rem;
+  height: 6rem;
+}
+
+.comunicar-apagar {
+  justify-self: start;
+}
+
+.comunicar-confirmar {
+  display: grid;
+  gap: var(--esp-2);
+  padding: var(--esp-3);
+  border: var(--borda-fina) solid var(--cor-borda-forte);
+  border-radius: var(--raio-medio);
+  background: var(--cor-superficie);
+}
+
+.comunicar-confirmar-pergunta {
+  margin: 0;
+  font-weight: var(--peso-forte);
+}
+
+.comunicar-confirmar-pergunta:focus {
+  outline: none;
+}
+
+.comunicar-confirmar-pergunta:focus-visible {
+  outline: var(--foco);
+  outline-offset: var(--foco-distancia);
+}
+
+.comunicar-rodape {
+  margin: 0;
+  color: var(--cor-texto-suave);
+  font-size: var(--fonte-apoio);
+}
+
+/* ---------- Tela cheia ----------
+   Cobre a tela toda (por cima da barra de adaptação e das abas): a frase enorme no meio, os botões
+   embaixo, ao alcance do polegar. */
+.comunicar-tela-cheia {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: var(--esp-4);
+  padding: var(--esp-5) var(--esp-4) var(--esp-5);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+}
+
+.comunicar-tela-cheia:focus {
+  outline: none;
+}
+
+.comunicar-tela-cheia-frase {
+  display: grid;
+  gap: var(--esp-5);
+  place-content: center;
+  justify-items: center;
+  padding: var(--esp-5) var(--esp-4);
+  border-radius: var(--raio);
+  background: var(--cor-creme);
+  text-align: center;
+}
+
+.comunicar-tela-cheia-figura {
+  width: min(12rem, 45vw);
+  height: auto;
+  padding: var(--esp-2);
+  border-radius: var(--raio-medio);
+  background: var(--comunicar-fundo-figura);
+}
+
+.comunicar-tela-cheia-texto {
+  margin: 0;
+  max-width: 22ch;
+  font-family: var(--fonte-titulo);
+  font-weight: var(--peso-titulo);
+  font-size: clamp(2rem, 9vw, 4rem);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  color: var(--cor-preto);
+}
+
+.comunicar-tela-cheia-botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-3);
+  justify-content: center;
+}
+
+.comunicar-tela-cheia-botoes .botao {
+  flex: 1 1 12rem;
+  max-width: 20rem;
+}

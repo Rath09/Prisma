@@ -1,0 +1,222 @@
+/* Tela de compartilhar (S12). Só usa variáveis de src/styles.css (tema Soft Skillo); reaproveita as
+   classes da tela do perfil (.perfil-pagina, .perfil-acoes, .perfil-erro) e o botão do tema. Os modos
+   de apresentação (fonte grande, figuras) chegam pelos atributos na raiz e mudam tamanho e espaço
+   sozinhos. Laranja-marca só em borda e faixa, nunca em texto. */
+
+.compartilhar-form {
+  display: block;
+}
+
+.compartilhar-grupo {
+  min-width: 0;
+  margin: 0 0 var(--esp-6);
+  padding: 0;
+  border: 0;
+}
+
+.compartilhar-subtitulo {
+  margin: 0 0 var(--esp-3);
+  padding: 0;
+  font-size: calc(var(--fonte-pergunta) * 0.75);
+  line-height: 1.3;
+  font-weight: var(--peso-titulo);
+  color: var(--cor-preto);
+}
+
+.compartilhar-apoio {
+  margin: 0 0 var(--esp-3);
+  max-width: var(--leitura-largura);
+  color: var(--cor-texto-suave);
+  font-size: var(--fonte-apoio);
+}
+
+.compartilhar-aviso {
+  margin: var(--esp-3) 0 0;
+  padding: var(--esp-3) var(--esp-4);
+  max-width: var(--leitura-largura);
+  background: var(--cor-pessego);
+  border-radius: var(--raio-cartao);
+  font-weight: 700;
+}
+
+/* ---------- Escolhas (papel, partes, validade) ---------- */
+.compartilhar-pagina .perfil-bloqueio {
+  margin-bottom: var(--esp-4);
+}
+
+.compartilhar-opcoes {
+  display: grid;
+  gap: var(--esp-2);
+}
+
+.compartilhar-opcoes-linha {
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+}
+
+/* Caixa/rádio na 1ª coluna (ocupa as duas linhas); nome e apoio empilhados na 2ª. */
+.compartilhar-opcao {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  column-gap: var(--esp-3);
+  row-gap: var(--esp-1);
+  min-height: var(--alvo-minimo);
+  padding: var(--esp-3) var(--esp-4);
+  background: var(--cor-areia);
+  border: 2px solid transparent;
+  border-radius: var(--raio-cartao);
+  cursor: pointer;
+}
+
+.compartilhar-opcao:hover {
+  background: var(--cor-creme);
+}
+
+/* Escolhida (S43): bloco creme com contorno laranja-lábio de 2 px (5,2:1 sobre creme) + caixa ou
+   rádio nativo marcado + nome em negrito (não depende só de cor). A caixa/rádio é o controle. */
+.compartilhar-opcao:has(input:checked) {
+  background: var(--cor-creme);
+  border-color: var(--cor-laranja-labio);
+}
+
+.compartilhar-opcao:has(input:checked) .compartilhar-opcao-nome {
+  font-weight: 700;
+}
+
+.compartilhar-opcao input {
+  grid-row: 1 / span 2;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0.1rem 0 0;
+  accent-color: var(--cor-preto);
+  cursor: pointer;
+}
+
+.compartilhar-opcao-nome {
+  grid-column: 2;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.compartilhar-opcao-apoio {
+  grid-column: 2;
+  color: var(--cor-texto-suave);
+  font-size: var(--fonte-apoio);
+}
+
+/* ---------- Prévia ---------- */
+.compartilhar-previa {
+  margin: 0 0 var(--esp-6);
+  padding: var(--esp-4);
+  background: var(--cor-areia);
+  border: 2px dashed var(--cor-borda-forte);
+  border-radius: var(--raio-cartao);
+}
+
+.compartilhar-previa-nome {
+  margin: 0 0 var(--esp-3);
+  font-size: var(--fonte-pergunta);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* ---------- Link criado ---------- */
+.compartilhar-criado {
+  margin: 0 0 var(--esp-6);
+  padding: var(--esp-4);
+  background: var(--cor-creme);
+  border-radius: var(--raio-cartao);
+}
+
+.compartilhar-criado :focus-visible {
+  outline-offset: var(--foco-distancia);
+}
+
+.compartilhar-campo-rotulo {
+  display: block;
+  margin: 0 0 var(--esp-2);
+  font-weight: 700;
+}
+
+.compartilhar-campo {
+  display: block;
+  width: 100%;
+  min-height: var(--alvo-minimo);
+  margin: 0 0 var(--esp-3);
+  padding: var(--esp-2) var(--esp-3);
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+  border: var(--borda-fina) solid var(--cor-borda-forte);
+  border-radius: var(--raio-campo);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: var(--fonte-apoio);
+  text-overflow: ellipsis;
+}
+
+.compartilhar-copia {
+  margin: 0;
+  font-weight: 700;
+}
+
+.compartilhar-copia:not(:empty) {
+  margin: 0 0 var(--esp-3);
+}
+
+.compartilhar-copia:focus {
+  outline: none;
+}
+
+/* ---------- Lista de links ---------- */
+.compartilhar-lista {
+  margin: var(--esp-6) 0 0;
+  padding-top: var(--esp-5);
+  border-top: 2px solid var(--cor-borda);
+}
+
+.compartilhar-acessos {
+  display: grid;
+  gap: var(--esp-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.compartilhar-acesso {
+  padding: var(--esp-4);
+  background: var(--cor-areia);
+  border: 2px solid transparent;
+  border-radius: var(--raio-cartao);
+}
+
+/* Revogado ou expirado: fundo branco e borda tracejada (a forma avisa, além do texto). */
+.compartilhar-acesso[data-situacao='revogado'],
+.compartilhar-acesso[data-situacao='expirado'] {
+  border: 2px dashed var(--cor-borda-forte);
+  background: var(--cor-superficie);
+}
+
+.compartilhar-acesso-papel {
+  margin: 0 0 var(--esp-2);
+  font-weight: 700;
+}
+
+.compartilhar-acesso-linha {
+  margin: 0 0 var(--esp-2);
+  color: var(--cor-texto-suave);
+  font-size: var(--fonte-apoio);
+  overflow-wrap: anywhere;
+}
+
+.compartilhar-acesso-visto {
+  color: var(--cor-texto);
+  font-weight: 700;
+}
+
+.compartilhar-acesso .botao {
+  margin-top: var(--esp-2);
+}
+
+.compartilhar-pagina .botao[aria-disabled='true'] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

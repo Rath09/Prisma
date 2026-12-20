@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Barra de adaptação (S50)</title>
+    <!-- Protótipo da barra de adaptação (D34). Usa o tema de verdade (src/styles.css, proposta A) e as
+         fontes do projeto; só o CSS da barra (bloco <style> abaixo) é novo. Abra por um servidor
+         (npm run dev) em /docs/design/s50/barra-adaptacao.html. Os botões funcionam: ligam de verdade os
+         atributos data-tamanho, data-contraste e data-dislexia na raiz (só aqui, para ver; a persistência
+         e o componente são da S52). Mais: ?tela=perfil mostra a faixa de ações e as abas de baixo. -->
+    <link rel="stylesheet" href="../../../node_modules/@fontsource/atkinson-hyperlegible/latin-400.css" />
+    <link rel="stylesheet" href="../../../node_modules/@fontsource/atkinson-hyperlegible/latin-700.css" />
+    <link rel="stylesheet" href="../../../node_modules/@fontsource-variable/nunito/wght.css" />
+    <link rel="stylesheet" href="../../../src/styles.css" />
+    <style>
+      /* ===== Barra de adaptação: só variáveis do tema; nada de cor ou tamanho solto ===== */
+
+      /* Faixa de bloco areia no alto da página, ACIMA do topo (.topo). Não é sticky: rola junto com a
+         página, então não rouba altura da tela de quem está lendo nem se junta ao cabeçalho fixo da
+         pergunta (top: 0) nem às faixas de baixo. Sem fio: a cor chapada do bloco é o limite. */
+      .barra-adaptacao {
+        background: var(--cor-areia);
+        /* Controles de interface: o espaçamento de leitura (dislexia) e o tamanho de fonte não
+           desmontam a barra; o texto continua em rem, então cresce com o tamanho escolhido. */
+        letter-spacing: 0;
+        word-spacing: 0;
+        padding: 0 var(--esp-4); /* as mesmas laterais do topo */
+      }
+
+      .barra-adaptacao-conteudo {
+        max-width: 44rem; /* mesma coluna do topo */
+        margin: 0 auto;
+        padding: var(--esp-2) 0;
+      }
+
+      /* Celular: só o botão "Adaptar tela" fica à vista (44 px de altura, a faixa toda tem 60 px). */
+      .adaptar-abrir {
+        display: none;
+        width: 100%;
+        justify-content: space-between;
+        gap: var(--esp-3);
+      }
+
+      .adaptar-abrir-estado {
+        font-family: var(--fonte);
+        font-weight: 400;
+        font-size: var(--fonte-apoio);
+        color: var(--cor-texto-suave);
+      }
+
+      .adaptar-seta {
+        flex: none;
+        transition: transform 0.12s ease-out;
+      }
+
+      .adaptar-abrir[aria-expanded='true'] .adaptar-seta {
+        transform: rotate(180deg);
+      }
+
+      .adaptar-controles {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--esp-2) var(--esp-3);
+      }
+
+      /* Tamanho: [A-]  Texto normal ●○○  [A+] */
+      .adaptar-tamanho {
+        display: flex;
+        align-items: center;
+        gap: var(--esp-2);
+      }
+
+      .adaptar-indicador {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--esp-2);
+        min-height: var(--alvo-minimo);
+        padding: 0 var(--esp-2);
+        font-family: var(--fonte-titulo);
+        font-weight: var(--peso-botao);
+        white-space: nowrap;
+      }
+
+      /* Três bolinhas: cheia = passo atual e os de baixo; vazia = os de cima. Forma, não só cor. */
+      .adaptar-passos {
+        display: inline-flex;
+        gap: 0.25rem;
+      }
+
+      .adaptar-passos i {
+        width: 0.625rem;
+        height: 0.625rem;
+        border: 2px solid var(--cor-borda-forte);
+        border-radius: 50%;
+      }
+
+      .adaptar-passos i[data-cheio] {
+        background: var(--cor-preto);
+      }
+
+      .adaptar-passo {
+        min-width: var(--alvo-minimo);
+        padding-inline: 0; /* quadrado de 44 px: cabe tudo numa linha só em tela larga */
+        font-size: 1.125rem;
+        line-height: 1;
+      }
+
+      /* A- no mínimo e A+ no máximo: continuam focáveis e dizem por quê (aria-disabled), como o resto
+         do app (ui.css: .botao[aria-disabled]). */
+      .adaptar-passo[aria-disabled='true'] {
+        background: var(--cor-areia);
+        border-style: dashed;
+        border-bottom-width: 2px;
+        cursor: not-allowed;
+        color: var(--cor-texto-suave);
+      }
+
+      /* Liga/desliga: botão com aria-pressed. Desligado = branco com contorno; ligado = bloco creme com
+         contorno laranja-lábio, visto dentro da caixa e texto em negrito (quatro pistas, nenhuma só
+         de cor). A caixa é a mesma da opção marcada do questionário. */
+      .adaptar-liga {
+        gap: var(--esp-2);
+        padding-inline: var(--esp-3);
+        line-height: 1.2;
+      }
+
+      .adaptar-liga[aria-pressed='true'] {
+        background: var(--cor-creme);
+        border-color: var(--cor-laranja-labio);
+      }
+
+      .adaptar-caixa {
+        flex: none;
+        display: grid;
+        place-items: center;
+        width: 1.375rem;
+        height: 1.375rem;
+        background: var(--cor-superficie);
+        border: 2px solid var(--cor-borda-forte);
+        border-radius: 6px;
+      }
+
+      .adaptar-caixa svg {
+        display: none;
+        width: 0.875rem;
+        height: 0.875rem;
+      }
+
+      .adaptar-liga[aria-pressed='true'] .adaptar-caixa {
+        background: var(--cor-laranja-labio);
+        border-color: var(--cor-laranja-labio);
+        color: var(--cor-superficie);
+      }
+
+      .adaptar-liga[aria-pressed='true'] .adaptar-caixa svg {
+        display: block;
+      }
+
+      /* ----- Celular (mesmo corte da barra de baixo, 640 px) ----- */
+      @media (max-width: 640px) {
+        .adaptar-abrir {
+          display: inline-flex;
+        }
+
+        .adaptar-controles {
+          display: none;
+          flex-direction: column;
+          align-items: stretch;
+          gap: var(--esp-2);
+          padding: var(--esp-2) 0 var(--esp-1);
+        }
+
+        .barra-adaptacao[data-aberta='sim'] .adaptar-controles {
+          display: flex;
+        }
+
+        .adaptar-tamanho {
+          justify-content: space-between;
+        }
+
+        /* O indicador cede espaço (texto e bolinhas podem passar para duas linhas), para que A- e A+
+           nunca saiam da tela com o texto no tamanho "maior" (20 px). */
+        .adaptar-indicador {
+          flex: 1 1 0;
+          flex-wrap: wrap;
+          justify-content: center;
+          min-width: 0;
+          white-space: normal;
+          text-align: center;
+          row-gap: 0;
+        }
+
+        .adaptar-liga {
+          justify-content: flex-start;
+        }
+
+        /* A- e A+ ficam mais largos no celular (alvo de 3 rem de largura × 44 px). */
+        .adaptar-passo {
+          flex: none;
+          min-width: 3rem;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .adaptar-seta {
+          transition: none;
+        }
+      }
+
+      /* ===== Só da página de demonstração (não vai para o app) ===== */
+      .mock-topo {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--esp-3);
+      }
+      .mock-faixa {
+        position: sticky;
+        bottom: 3.75rem;
+        z-index: 4;
+        display: grid;
+        gap: var(--esp-2);
+        margin: var(--esp-5) calc(var(--esp-4) * -1) 0;
+        padding: var(--esp-3) var(--esp-4);
+        background: var(--cor-superficie);
+        border-top: 2px solid var(--cor-borda);
+      }
+      .mock-faixa > div {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--esp-2);
+      }
+      .mock-abas {
+        position: sticky;
+        bottom: 0;
+        z-index: 5;
+        display: flex;
+        gap: 0.125rem;
+        margin: 0;
+        padding: var(--esp-1) 0.125rem var(--esp-2);
+        background: var(--cor-superficie);
+        border-top: 2px solid var(--cor-borda);
+        list-style: none;
+      }
+      .mock-abas li {
+        flex: 1;
+        padding: var(--esp-2) 0;
+        border: 2px solid transparent;
+        border-radius: var(--raio-botao);
+        font-family: var(--fonte-titulo);
+        font-weight: 700;
+        text-align: center;
+        color: var(--cor-texto-suave);
+      }
+      .mock-abas li[aria-current] {
+        background: var(--cor-creme);
+        border-color: var(--cor-laranja-labio);
+        color: var(--cor-preto);
+      }
+      .mock-perfil,
+      .mock-inicio {
+        display: none;
+      }
+      body:not([data-tela='perfil']) .mock-inicio,
+      body[data-tela='perfil'] .mock-perfil {
+        display: block;
+      }
+      body:not([data-tela='perfil']) .mock-abas {
+        display: none;
+      }
+      @media (min-width: 641px) {
+        .mock-abas {
+          display: none !important;
+        }
+        .mock-faixa {
+          bottom: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="pagina">
+      <a class="pular-para-conteudo" href="#conteudo">Pular para o conteúdo</a>
+
+      <!-- 1. A barra: primeiro item da página, DEPOIS do link "Pular para o conteúdo" (assim quem usa
+              teclado pula a barra também) e ANTES do cabeçalho (.topo). Em todas as telas, inclusive
+              /v/:token. -->
+      <section class="barra-adaptacao" id="barra" aria-label="Adaptar tela" data-aberta="nao">
+        <div class="barra-adaptacao-conteudo">
+          <!-- Só no celular. Texto visível "Adaptar tela"; ao lado, o que está ligado ("2 ligados"). -->
+          <button
+            type="button"
+            class="botao botao-secundario botao-menor adaptar-abrir"
+            id="abrir"
+            aria-expanded="false"
+            aria-controls="controles"
+          >
+            <span>Adaptar tela</span>
+            <span class="adaptar-abrir-estado" id="estado-abrir" aria-hidden="true"></span>
+            <svg class="adaptar-seta" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg>
+          </button>
+
+          <div class="adaptar-controles" id="controles">
+            <div class="adaptar-tamanho" role="group" aria-label="Tamanho do texto">
+              <button type="button" class="botao botao-secundario botao-menor adaptar-passo" id="menos">
+                A-<span class="so-leitor">, diminuir o texto</span>
+              </button>
+              <span class="adaptar-indicador" id="indicador" role="status">
+                <span id="indicador-texto">Texto normal</span>
+                <span class="adaptar-passos" aria-hidden="true"><i data-cheio></i><i></i><i></i></span>
+              </span>
+              <button type="button" class="botao botao-secundario botao-menor adaptar-passo" id="mais">
+                A+<span class="so-leitor">, aumentar o texto</span>
+              </button>
+            </div>
+
+            <button type="button" class="botao botao-secundario botao-menor adaptar-liga" id="contraste" aria-pressed="false">
+              <span class="adaptar-caixa" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10" /></svg></span>
+              <span>Contraste alto</span>
+            </button>
+
+            <button type="button" class="botao botao-secundario botao-menor adaptar-liga" id="dislexia" aria-pressed="false">
+              <span class="adaptar-caixa" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10" /></svg></span>
+              <span>Fonte para dislexia</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Cabeçalho atual, sem mudança. -->
+      <header class="topo">
+        <div class="topo-conteudo mock-topo">
+          <a class="marca" href="#conteudo"><span>Sou <span class="marca-destaque">Assim</span></span></a>
+          <a class="botao botao-principal botao-menor" href="#conteudo">Entrar</a>
+        </div>
+      </header>
+
+      <main id="conteudo" tabindex="-1">
+        <div class="mock-inicio">
+          <h1>Sou Assim</h1>
+          <p class="destaque">Pode ser o seu ou o de alguém da família. Você escolhe quem vê cada parte do perfil.</p>
+          <p>
+            Este texto serve para ver o tamanho e o espaçamento mudarem. Perguntas do seu jeito: ler,
+            ouvir ou ver figuras. Escola, saúde ou trabalho: cada um vê só o que você liberar. Tire o
+            acesso de alguém quando quiser.
+          </p>
+          <p>
+            <a class="botao botao-principal" href="#conteudo">Começar</a>
+            <a class="botao botao-secundario" href="#conteudo">Ver demonstração</a>
+          </p>
+          <ul class="lista-beneficios">
+            <li>Perguntas do seu jeito: ler, ouvir ou ver figuras.</li>
+            <li>Cada um vê só o que você liberar.</li>
+          </ul>
+        </div>
+
+        <div class="mock-perfil">
+          <div class="cabecalho-onda">
+            <h1>Theo</h1>
+            <p class="cabecalho-onda-apoio">8 anos. Montado pela família.</p>
+          </div>
+          <p>
+            O que me ajuda: fone abafador, ir a um lugar calmo, saber o que vem depois. Aqui o perfil
+            fica como a pessoa quer que os outros leiam.
+          </p>
+          <p>Tela do perfil: a faixa de ações e as abas de baixo ficam como estão; a barra de adaptação só ocupa o alto.</p>
+          <div class="mock-faixa">
+            <strong>Revisou tudo?</strong>
+            <div>
+              <a class="botao botao-secundario botao-menor" href="#conteudo">Está tudo certo</a>
+              <a class="botao botao-principal botao-menor" href="#conteudo">Compartilhar</a>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <footer class="rodape">
+        <h2>Precisa de ajuda agora?</h2>
+        <ul>
+          <li><a href="tel:188">CVV: ligue 188</a> (apoio emocional, 24 horas, de graça)</li>
+          <li><a href="tel:192">SAMU: ligue 192</a> (emergência de saúde)</li>
+        </ul>
+        <p class="rodape-aviso">Isto não é prontuário.</p>
+      </footer>
+
+      <ul class="mock-abas" aria-hidden="true">
+        <li>Início</li>
+        <li aria-current="page">Meus perfis</li>
+        <li>Compartilhar</li>
+      </ul>
+    </div>
+
+    <script>
+      // Só para ver o protótipo funcionar. A S52 faz o componente de verdade (e guarda no aparelho).
+      (function () {
+        var raiz = document.documentElement;
+        var barra = document.getElementById('barra');
+        var passos = ['normal', 'grande', 'maior'];
+        var nomes = { normal: 'Texto normal', grande: 'Texto grande', maior: 'Texto maior' };
+        var menos = document.getElementById('menos');
+        var mais = document.getElementById('mais');
+        var contraste = document.getElementById('contraste');
+        var dislexia = document.getElementById('dislexia');
+        var abrir = document.getElementById('abrir');
+        var estado = { tamanho: 0, contraste: false, dislexia: false };
+        if (/tela=perfil/.test(location.search)) document.body.setAttribute('data-tela', 'perfil');
+
+        function desenhar() {
+          raiz.setAttribute('data-tamanho', passos[estado.tamanho]);
+          if (estado.contraste) raiz.setAttribute('data-contraste', 'alto');
+          else raiz.removeAttribute('data-contraste');
+          if (estado.dislexia) raiz.setAttribute('data-dislexia', 'sim');
+          else raiz.removeAttribute('data-dislexia');
+          document.getElementById('indicador-texto').textContent = nomes[passos[estado.tamanho]];
+          var bolas = document.querySelectorAll('.adaptar-passos i');
+          for (var i = 0; i < bolas.length; i++) {
+            if (i <= estado.tamanho) bolas[i].setAttribute('data-cheio', '');
+            else bolas[i].removeAttribute('data-cheio');
+          }
+          menos.setAttribute('aria-disabled', estado.tamanho === 0 ? 'true' : 'false');
+          mais.setAttribute('aria-disabled', estado.tamanho === 2 ? 'true' : 'false');
+          contraste.setAttribute('aria-pressed', String(estado.contraste));
+          dislexia.setAttribute('aria-pressed', String(estado.dislexia));
+          var ligados = (estado.tamanho > 0 ? 1 : 0) + (estado.contraste ? 1 : 0) + (estado.dislexia ? 1 : 0);
+          document.getElementById('estado-abrir').textContent = ligados ? ligados + ' ajuste' + (ligados > 1 ? 's' : '') : '';
+        }
+
+        menos.addEventListener('click', function () {
+          if (estado.tamanho > 0) { estado.tamanho--; desenhar(); }
+        });
+        mais.addEventListener('click', function () {
+          if (estado.tamanho < 2) { estado.tamanho++; desenhar(); }
+        });
+        contraste.addEventListener('click', function () { estado.contraste = !estado.contraste; desenhar(); });
+        dislexia.addEventListener('click', function () { estado.dislexia = !estado.dislexia; desenhar(); });
+        abrir.addEventListener('click', function () {
+          var aberta = barra.getAttribute('data-aberta') === 'sim';
+          barra.setAttribute('data-aberta', aberta ? 'nao' : 'sim');
+          abrir.setAttribute('aria-expanded', String(!aberta));
+        });
+        desenhar();
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,206 @@
+/* "Dica que funcionou" (S21b): bloco nas seções, formulário do convidado e tela do dono. Só usa
+   variáveis de src/styles.css (tema Soft Skillo), então os modos de apresentação valem sozinhos.
+   Laranja-marca só em borda, nunca em texto. Nada chamativo: sem cor de alerta para "tem dica nova". */
+
+/* ---------- Dicas já aprovadas, dentro da seção ---------- */
+.dicas-aprovadas {
+  margin: var(--esp-5) 0 0;
+  padding: var(--esp-4);
+  background: var(--cor-pessego);
+  border-radius: var(--raio-cartao);
+  color: var(--cor-texto);
+}
+
+.dicas-aprovadas-titulo {
+  margin: 0 0 var(--esp-2);
+  font-size: var(--fonte-corpo);
+  font-weight: 700;
+}
+
+.dicas-aprovadas-lista {
+  display: grid;
+  gap: var(--esp-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dicas-aprovadas-texto {
+  margin: 0;
+  max-width: var(--leitura-largura);
+  overflow-wrap: anywhere;
+}
+
+/* Apoio #4a4a4a sobre pêssego #fbd8b9: 6,6:1. */
+.dicas-aprovadas-autor {
+  margin: var(--esp-1) 0 0;
+  font-size: var(--fonte-apoio);
+  color: var(--cor-texto-suave);
+}
+
+/* ---------- Sugerir (convidado) ---------- */
+.sugerir-dica {
+  margin: var(--esp-4) 0 0;
+}
+
+.sugerir-dica-enviada {
+  margin: 0;
+  font-weight: 700;
+}
+
+.sugerir-dica-enviada:not(:empty) {
+  margin: 0 0 var(--esp-2);
+}
+
+/* Botão discreto: texto sublinhado, mas com o alvo de toque inteiro. */
+.sugerir-dica-botao {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--alvo-minimo);
+  padding: var(--esp-2) var(--esp-3);
+  margin-left: calc(var(--esp-3) * -1);
+  background: none;
+  border: 0;
+  border-radius: var(--raio-botao);
+  color: var(--cor-texto);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.sugerir-dica-botao:hover {
+  background: var(--cor-areia);
+}
+
+.sugerir-dica-form {
+  display: grid;
+  gap: var(--esp-2);
+  max-width: var(--leitura-largura);
+}
+
+.sugerir-dica-rotulo {
+  font-weight: 700;
+}
+
+.sugerir-dica-apoio {
+  margin: 0;
+  color: var(--cor-texto-suave);
+  font-size: var(--fonte-apoio);
+}
+
+.sugerir-dica-campo {
+  display: block;
+  width: 100%;
+  min-height: calc(var(--alvo-minimo) * 2);
+  padding: var(--esp-2) var(--esp-3);
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+  border: var(--borda-fina) solid var(--cor-borda-forte);
+  border-radius: var(--raio-campo);
+  font: inherit;
+  resize: vertical;
+}
+
+.sugerir-dica-campo[aria-invalid='true'] {
+  border-color: var(--cor-erro);
+}
+
+.sugerir-dica-contador {
+  margin: 0;
+  color: var(--cor-texto-suave);
+  font-size: var(--fonte-apoio);
+  text-align: right;
+}
+
+.sugerir-dica-erro {
+  margin: 0;
+  padding: var(--esp-3);
+  background: var(--cor-erro-fundo);
+  color: var(--cor-erro);
+  border-radius: var(--raio-medio);
+  font-weight: 700;
+}
+
+.sugerir-dica-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-3);
+}
+
+.sugerir-dica .botao[aria-disabled='true'],
+.dicas-pagina .botao[aria-disabled='true'] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ---------- Tela do dono ---------- */
+.dicas-aviso {
+  margin: 0;
+  font-weight: 700;
+}
+
+.dicas-aviso:not(:empty) {
+  margin: 0 0 var(--esp-4);
+  padding: var(--esp-3) var(--esp-4);
+  background: var(--cor-creme);
+  border-radius: var(--raio-cartao);
+}
+
+.dicas-aviso-erro:not(:empty) {
+  background: var(--cor-erro-fundo);
+  color: var(--cor-erro);
+}
+
+.dicas-aviso:focus {
+  outline: none;
+}
+
+.dicas-aviso:focus-visible {
+  outline: var(--foco);
+  outline-offset: var(--foco-distancia);
+}
+
+.dicas-bloco {
+  margin: 0 0 var(--esp-6);
+}
+
+.dicas-subtitulo {
+  margin: 0 0 var(--esp-3);
+  font-size: calc(var(--fonte-pergunta) * 0.75);
+  line-height: 1.3;
+  font-weight: var(--peso-titulo);
+}
+
+.dicas-lista {
+  display: grid;
+  gap: var(--esp-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dicas-item {
+  padding: var(--esp-4);
+  background: var(--cor-areia);
+  border-radius: var(--raio-cartao);
+}
+
+.dicas-item-texto {
+  margin: 0 0 var(--esp-2);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.dicas-item-linha {
+  margin: 0 0 var(--esp-1);
+  color: var(--cor-texto-suave);
+  font-size: var(--fonte-apoio);
+}
+
+.dicas-item-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-3);
+  margin-top: var(--esp-3);
+}

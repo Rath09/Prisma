@@ -1,0 +1,80 @@
+/* Balão de fala ao lado do esquilo (S44a, direção A da S42). Usado na pergunta, no Início e, na S44b,
+   no perfil e no convidado. Só variáveis do tema; os tokens novos da S43 entram com fallback. */
+
+.balao-linha {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--esp-3);
+}
+
+.balao-linha-base {
+  align-items: flex-end;
+}
+
+.balao-linha > .mascote {
+  flex: none;
+}
+
+.balao {
+  position: relative;
+  display: grid;
+  flex: 1;
+  min-width: 0; /* deixa o texto quebrar em vez de estourar a linha */
+  grid-template-columns: minmax(0, 1fr); /* o conteúdo nunca alarga o balão além da linha */
+  gap: var(--esp-3);
+  justify-items: start;
+  padding: var(--esp-3) var(--esp-4);
+  background: var(--cor-superficie);
+  border: 2px solid var(--cor-borda-media);
+  border-radius: 20px;
+  font-weight: 700;
+  color: var(--cor-texto);
+}
+
+.balao > * {
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Rabinho: quadrado girado, com a borda só nos dois lados que ficam para fora. Enfeite. */
+.balao::after {
+  content: '';
+  position: absolute;
+  top: 1.5rem;
+  left: -11px;
+  width: 18px;
+  height: 18px;
+  background: var(--cor-superficie);
+  border-bottom: 2px solid var(--cor-borda-media);
+  border-left: 2px solid var(--cor-borda-media);
+  transform: rotate(45deg);
+}
+
+.balao-linha-base .balao::after {
+  top: auto;
+  bottom: 1.375rem;
+}
+
+/* Tela muito estreita (zoom alto, reflow de 320 px): o esquilo vai para cima do balão e o rabinho
+   aponta para ele, em vez de espremer o texto ao lado. */
+@media (max-width: 21rem) {
+  .balao-linha,
+  .balao-linha-base {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .balao-linha > .mascote {
+    align-self: flex-start;
+  }
+
+  .balao::after,
+  .balao-linha-base .balao::after {
+    top: -11px;
+    bottom: auto;
+    left: 2rem;
+    transform: rotate(135deg);
+  }
+}

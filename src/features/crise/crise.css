@@ -1,0 +1,144 @@
+/* Botão e diálogo "Em caso de crise" (S51, D33). Só variáveis de src/styles.css, então o contraste
+   alto, o tamanho de letra e a fonte para dislexia valem sozinhos. Sem vermelho e sem maiúsculas:
+   o aviso fixo (AvisoCrise) já traz a faixa laranja e o ícone; a forma e o texto dizem o resto. */
+
+/* O botão fica no fim do cartão curto; ocupa a largura no celular para o toque ser fácil. */
+.crise-botao {
+  display: inline-flex;
+  gap: var(--esp-2);
+  align-items: center;
+  justify-content: center;
+  min-height: var(--alvo-conforto);
+  max-width: 100%;
+}
+
+.crise-botao-icone {
+  flex: none;
+}
+
+.crise-fundo {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: var(--esp-3);
+  background: rgb(0 0 0 / 55%);
+}
+
+.crise-caixa {
+  display: grid;
+  gap: var(--esp-4);
+  align-content: start;
+  width: min(100%, 36rem);
+  max-height: 100%;
+  padding: var(--esp-5) var(--esp-4);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: var(--borda-fina) solid var(--cor-borda);
+  border-radius: var(--raio);
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+}
+
+/* O foco chega à caixa por código (para o leitor de tela ler o título); o anel só vale nos botões. */
+.crise-caixa:focus {
+  outline: none;
+}
+
+.crise-topo {
+  display: flex;
+  gap: var(--esp-3);
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.crise-titulo {
+  margin: 0;
+  color: var(--cor-preto);
+  font-size: 1.375rem;
+  line-height: 1.25;
+}
+
+.crise-intro {
+  display: grid;
+  gap: var(--esp-3);
+  justify-items: start;
+}
+
+.crise-apoio {
+  margin: 0;
+}
+
+.crise-caixa .botao.pergunta-ouvir {
+  margin-bottom: 0;
+}
+
+/* O aviso fixo e o selo já trazem a própria margem; aqui o espaçamento é o do grid. */
+.crise-caixa .aviso-crise,
+.crise-caixa .secao-perfil-selo {
+  margin: 0;
+}
+
+/* Convite do dono sem respostas de crise (S15b): no lugar das respostas, com o link do questionário. */
+.crise-convite {
+  display: grid;
+  gap: var(--esp-3);
+  justify-items: start;
+  padding: var(--esp-4);
+  border: var(--borda-fina) solid var(--cor-borda);
+  border-radius: var(--raio-cartao);
+}
+
+.crise-convite p {
+  margin: 0;
+}
+
+.crise-convite-titulo {
+  margin: 0;
+  color: var(--cor-preto);
+  font-size: 1.125rem;
+}
+
+.crise-convite-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--alvo-conforto);
+  max-width: 100%;
+  text-decoration: none;
+}
+
+.crise-ajuda {
+  display: grid;
+  gap: var(--esp-2);
+  padding: var(--esp-4);
+  border-radius: var(--raio-cartao);
+  background: var(--cor-creme);
+}
+
+.crise-ajuda-titulo {
+  margin: 0;
+  color: var(--cor-preto);
+  font-size: 1.125rem;
+}
+
+.crise-ajuda-lista {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Número de telefone que se toca: negrito e sublinhado (a forma, não só a cor, diz que é link). O
+   link fica dentro da frase; a linha toda é folgada para o dedo acertar (alvo de 44 px). */
+.crise-ajuda-lista li {
+  padding-block: var(--esp-2);
+}
+
+.crise-ajuda-link {
+  color: var(--cor-preto);
+  font-weight: 700;
+  text-decoration: underline;
+}

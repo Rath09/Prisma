@@ -1,0 +1,25 @@
+node_modules
+dist
+.env
+.env.local
+.env.*.local
+.vercel
+.claude/settings.local.json
+.DS_Store
+# Material do Fundador: entrevistas e formulários reais (regra 11) e originais do mascote
+Documentos/
+
+# Anotações internas da equipe: ficam só no computador de quem desenvolve
+CLAUDE.local.md
+KANBAN.md
+EMPRESA.md
+RETOMAR-AQUI.md
+docs/agents/
+docs/capturas/
+docs/pitch/
+docs/plano.md
+docs/convite-testadores.md
+docs/evidencia-testes.md
+docs/roteiro-teste-terca.md
+docs/revisao-perguntas.md
+supabase/consultas/

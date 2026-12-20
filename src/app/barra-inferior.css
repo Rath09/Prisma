@@ -1,0 +1,90 @@
+/* Barra de navegação de baixo, só no celular (S38a, D26). Em tela larga some: a navegação do topo
+   basta. Só variáveis de src/styles.css. Foco: usa o anel global de :focus-visible. */
+
+.barra-inferior {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .pagina {
+    --barra-altura: 4rem;
+  }
+
+  /* S38c: a barra é o último item da coluna da página e fica "grudada" embaixo (sticky), em vez de
+     fixa. Assim ela ocupa o próprio espaço no fim da página e nunca cobre o rodapé "Precisa de ajuda
+     agora?" / "Isto não é prontuário", qualquer que seja a altura dela (fonte grande, "Meus perfis"
+     em 2 linhas, zoom). Nada de reserva em número fixo que a barra possa passar. */
+  .barra-inferior {
+    display: block;
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    padding-bottom: env(safe-area-inset-bottom, 0);
+    background: var(--cor-superficie);
+    border-top: 2px solid var(--cor-borda); /* S43: fio no lugar da sombra */
+  }
+
+  /* Elemento focado com o teclado não fica escondido atrás da barra (WCAG 2.4.11). A folga cobre a
+     barra mais alta (fonte grande, 2 linhas): 6,5 rem = 117 px com a fonte a 18 px. */
+  :root:has(.com-barra-inferior) {
+    scroll-padding-bottom: calc(6.5rem + var(--esp-5));
+  }
+}
+
+.barra-lista {
+  display: flex;
+  gap: 0.125rem;
+  margin: 0;
+  padding: var(--esp-1) 0.125rem var(--esp-2);
+  list-style: none;
+}
+
+/* Cada item cresce com o texto e nunca parte uma palavra no meio ("Compartil|har"): com a fonte
+   grande, só "Meus perfis" pode passar para a linha de baixo, entre as duas palavras. */
+.barra-item {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: min-content;
+}
+
+/* Todos os itens ficam da altura do mais alto (ex.: "Meus perfis" em 2 linhas): a faixa e o fundo
+   da página atual cobrem a barra inteira. */
+.barra-link {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.125rem;
+  min-height: var(--barra-altura, 4rem);
+  padding: var(--esp-1) 0;
+  border: 2px solid transparent;
+  border-radius: var(--raio-botao);
+  color: var(--cor-texto-suave);
+  font-family: var(--fonte-titulo);
+  font-size: 1rem;
+  /* 700 e não 800: o rótulo mais estreito ainda cabe em 320 px com a fonte grande (18 px). */
+  font-weight: 700;
+  line-height: 1.2;
+  /* Nunca corta palavra no meio, em nenhum modo de leitura. */
+  hyphens: none;
+  word-break: keep-all;
+  overflow-wrap: normal;
+  /* O espaçamento largo do modo "fonte grande" faria as palavras não caberem na barra. */
+  letter-spacing: 0;
+  word-spacing: 0;
+  text-align: center;
+  text-decoration: none;
+}
+
+/* Página atual (S43): bloco creme com contorno laranja-lábio (5,2:1 sobre creme, 6,3:1 sobre
+   branco) e texto preto (14,9:1). Cor, contorno e texto escuro: nunca só cor. */
+.barra-link[aria-current='page'] {
+  border-color: var(--cor-laranja-labio);
+  background: var(--cor-creme);
+  color: var(--cor-preto);
+}
+
+.barra-icone {
+  flex: none;
+}

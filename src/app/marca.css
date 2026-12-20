@@ -1,0 +1,18 @@
+/* Logo do topo (S52, D30): a palavra inteira na cor de texto forte do tema (preto; branco no contraste
+   alto) e um traço de cor de destaque embaixo. O traço é só enfeite (aria-hidden): o nome se lê sem
+   ele. Laranja nunca vira texto aqui. */
+
+.marca-texto {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.125rem;
+  line-height: 1.1;
+}
+
+.marca-traco {
+  display: block;
+  height: 0.3125rem;
+  border-radius: 999px;
+  background: var(--cor-laranja); /* no contraste alto o tema troca para o amarelo de destaque */
+}

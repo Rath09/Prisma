@@ -1,0 +1,537 @@
+/* Estilo dos componentes de src/ui (S06), copiado de docs/design/tela-pergunta.css (S05).
+   Cada componente importa este arquivo. Só usa variáveis de src/styles.css: nenhum valor solto,
+   nenhum modo conhecido aqui (os modos chegam pelos atributos na raiz).
+   Também traz as classes da moldura da tela (.pergunta, -titulo, -apoio, -aviso, -salvo) para a S08 reusar.
+   Guia com os nomes e as regras: docs/design/tela-pergunta.md */
+
+/* A tela da pergunta (S43): sem caixa e sem sombra; a tela é branca e quem pede destaque usa um
+   bloco de cor. */
+.pergunta {
+  width: 100%;
+  max-width: var(--leitura-largura);
+  margin: 0 auto;
+  padding: var(--esp-5) 1.25rem;
+  background: var(--cor-superficie);
+  border-radius: var(--raio);
+}
+
+/* ---------- Progresso: "Pergunta X de N" sempre visível, no topo do cartão ---------- */
+/* S43: barra de 16 px arredondada, trilha areia e enchimento laranja com um lábio mais escuro por
+   dentro (parece o botão). Texto pequeno (16 px, texto-suave 8,9:1). A barra é só desenho
+   (aria-hidden); quem informa a posição é o texto "Pergunta X de N", então a trilha clara não
+   precisa dos 3:1 de um controle. */
+.progresso {
+  margin-bottom: var(--esp-4);
+}
+
+.progresso-texto {
+  margin: 0 0 var(--esp-2);
+  font-size: var(--fonte-apoio);
+  font-weight: 700;
+  color: var(--cor-texto-suave);
+}
+
+.progresso-trilha {
+  height: 1rem;
+  background: var(--cor-trilha); /* trilha própria (S56): laranja-marca sobre ela 3,1:1 */
+  /* contorno 3,5:1 sobre branco, como sombra interna: a parte cheia pinta por cima dele */
+  box-shadow: inset 0 0 0 var(--borda-fina) var(--cor-trilha-borda);
+  border-radius: var(--raio-pilula);
+  overflow: hidden;
+}
+
+.progresso-preenchido {
+  height: 100%;
+  background: var(--cor-laranja);
+  border-radius: var(--raio-pilula);
+  box-shadow: inset 0 -4px 0 var(--cor-laranja-labio); /* lábio 6,3:1 sobre branco, 5,5:1 sobre areia */
+}
+
+/* ---------- Título da pergunta + Ouvir ---------- */
+.pergunta-titulo {
+  margin: 0 0 var(--esp-3);
+  font-size: var(--fonte-pergunta);
+  line-height: 1.3;
+  color: var(--cor-preto);
+}
+
+.pergunta-apoio {
+  margin: 0 0 var(--esp-4);
+  font-size: var(--fonte-apoio);
+  color: var(--cor-texto-suave);
+}
+
+/* "Ouvir a pergunta": pílula compacta com ícone, botão secundário (S39). Largura do conteúdo, nunca
+   a linha toda. No modo "ouvir" (--ouvir-altura) ela cresce para 56 px. */
+.botao.pergunta-ouvir {
+  align-self: flex-start;
+  margin-bottom: var(--esp-5);
+  min-height: var(--ouvir-altura, var(--alvo-minimo));
+  padding: 0 var(--esp-4) 0 var(--esp-3);
+  background: var(--cor-creme);
+  border-color: var(
+    --cor-laranja-labio
+  ); /* contorno inteiro 5,2:1 sobre creme, 6,3:1 sobre branco */
+  color: var(--cor-laranja-selo); /* 7,9:1 sobre creme */
+}
+
+.botao.pergunta-ouvir:hover {
+  background: var(--cor-pessego);
+}
+
+.pergunta-ouvir svg {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* ---------- Opções: rádio/checkbox desenhados como cartões ---------- */
+.opcoes {
+  display: grid;
+  grid-template-columns: repeat(var(--opcoes-colunas), minmax(0, 1fr));
+  gap: var(--opcao-gap);
+  margin: 0 0 var(--esp-5);
+  padding: 0;
+  border: 0;
+}
+
+.opcoes-escala {
+  /* Escala3: sempre três cartões lado a lado */
+  --opcoes-colunas: 3;
+}
+
+.opcao {
+  position: relative;
+}
+
+/* O input fica no DOM e recebe foco; só some da vista. Cobre o cartão inteiro (S46): ao receber foco o
+   navegador rola o cartão todo para a vista (respeitando o scroll-padding das barras fixas), e não só
+   um ponto de 1 px no canto. Sem eventos de ponteiro: o clique segue pelo rótulo (htmlFor). */
+.opcao-entrada {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+  /* A folga de rolagem vale para quem recebe o foco (o input): sobra espaço para o anel de foco
+     (contorno + halo) não ser cortado na borda da tela nem encostar no rodapé fixo. */
+  scroll-margin-block: var(--esp-3);
+}
+
+/* Cartão de opção (S43): sem sombra, borda de 2 px clara e "lábio" de 4 px embaixo, como o botão.
+   Quem identifica o controle e o estado é a marca (círculo/caixa de 2 px, 5,2:1), não a borda do
+   cartão. */
+.opcao-cartao {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+  height: 100%; /* cartões da mesma fileira ficam da mesma altura */
+  min-height: var(--opcao-altura);
+  padding: var(--opcao-padding);
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+  border: 2px solid var(--cor-borda-cartao); /* contorno inteiro ≥ 3:1 sobre branco (S43b) */
+  border-bottom-width: var(--labio); /* lábio de baixo, como o botão */
+  border-radius: var(--raio-cartao);
+  cursor: pointer;
+  font-size: 1.125rem;
+}
+
+.opcao-cartao:hover {
+  background: var(--cor-areia);
+  border-color: var(--cor-borda-forte);
+}
+
+/* Marcada: fundo creme + contorno laranja-lábio inteiro (5,2:1 sobre creme) + marca preenchida com
+   visto + texto em negrito. Quatro pistas, nenhuma só de cor. */
+.opcao-entrada:checked + .opcao-cartao {
+  background: var(--cor-creme);
+  border-color: var(--cor-laranja-labio);
+  font-weight: 700;
+}
+
+.opcao-entrada:focus-visible + .opcao-cartao {
+  outline: var(--foco);
+  outline-offset: var(--foco-distancia);
+  box-shadow: var(--foco-halo);
+}
+
+.opcao-marca {
+  flex: none;
+  position: relative;
+  width: 1.75rem;
+  height: 1.75rem;
+  background: var(--cor-superficie);
+  border: 2px solid var(--cor-borda-forte);
+  border-radius: 50%; /* rádio */
+}
+
+.opcao-entrada[type='checkbox'] + .opcao-cartao .opcao-marca {
+  border-radius: 8px;
+}
+
+.opcao-entrada:checked + .opcao-cartao .opcao-marca {
+  background: var(--cor-laranja-texto);
+  border-color: var(--cor-laranja-texto);
+}
+
+/* Rádio marcado: bolinha clara. Checkbox marcado: visto claro. */
+.opcao-entrada:checked + .opcao-cartao .opcao-marca::after {
+  content: '';
+  position: absolute;
+  inset: 0.25rem;
+  background: var(--cor-superficie);
+  border-radius: 50%;
+}
+
+.opcao-entrada[type='checkbox']:checked + .opcao-cartao .opcao-marca::after {
+  inset: 0.0625rem 0.375rem 0.25rem;
+  background: none;
+  border: solid var(--cor-superficie);
+  border-width: 0 3px 3px 0;
+  border-radius: 0;
+  transform: rotate(45deg);
+}
+
+.opcao-figura {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--figura-tamanho);
+  height: var(--figura-tamanho);
+}
+
+.opcao-figura img,
+.opcao-figura svg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.opcao-texto {
+  flex: 1;
+  min-width: 0; /* deixa o texto quebrar em vez de estourar o cartão */
+  overflow-wrap: anywhere;
+}
+
+/* Cartão da pergunta dentro de outro cartão: em tela estreita o espaço dos lados encolhe,
+   para o texto das opções não quebrar no meio da palavra. */
+@media (max-width: 30rem) {
+  .pergunta {
+    padding-inline: var(--esp-3);
+  }
+
+  /* Figuras grandes em tela estreita: figura em cima, texto embaixo (como no modo figuras). */
+  :root[data-figuras='todas']
+    .opcoes:not(.opcoes-escala)
+    .opcao-cartao:not(.opcao-cartao-sem-figura) {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    padding-top: var(--esp-6);
+  }
+
+  :root[data-figuras='todas']
+    .opcoes:not(.opcoes-escala)
+    .opcao-cartao:not(.opcao-cartao-sem-figura)
+    .opcao-marca {
+    position: absolute;
+    top: var(--esp-2);
+    left: var(--esp-2);
+  }
+}
+
+/* Modo figuras: figura em cima, texto embaixo, marca no canto. */
+:root[data-leitura='figuras'] .opcao-cartao {
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+
+:root[data-leitura='figuras'] .opcao-marca {
+  position: absolute;
+  top: var(--esp-2);
+  left: var(--esp-2);
+}
+
+/* Sem figura (opção sem pictograma, imagem que não existe ou figuras desligadas): o cartão volta
+   ao formato de lista, com a marca ao lado do texto, e não fica alto e vazio. A classe
+   `opcao-cartao-sem-figura` vem da Opcao; `nenhuma` esconde as figuras só por CSS. */
+:root[data-leitura='figuras'] .opcoes:not(.opcoes-escala) .opcao-cartao-sem-figura,
+:root[data-leitura='figuras'][data-figuras='nenhuma'] .opcoes:not(.opcoes-escala) .opcao-cartao {
+  flex-direction: row;
+  justify-content: flex-start;
+  min-height: var(--alvo-conforto);
+  text-align: left;
+}
+
+:root[data-leitura='figuras'] .opcoes:not(.opcoes-escala) .opcao-cartao-sem-figura .opcao-marca,
+:root[data-leitura='figuras'][data-figuras='nenhuma'] .opcoes:not(.opcoes-escala) .opcao-marca {
+  position: relative;
+  top: auto;
+  left: auto;
+}
+
+/* Grupo em que nenhuma opção tem figura: uma coluna só, como lista. */
+:root[data-leitura='figuras'] .opcoes:not(.opcoes-escala):not(:has(.opcao-figura)) {
+  --opcoes-colunas: 1;
+}
+
+/* Escala3: figura e texto empilhados também (cartão estreito). */
+.opcoes-escala .opcao-cartao {
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  /* Folga menor nas laterais: "Pouco" em texto maior + dislexia a 390 px não parte a palavra (S50). */
+  padding-inline: var(--esp-1);
+}
+
+/* ---------- Mascote (D21): esquilo em círculo, decorativo, sem animação ---------- */
+.mascote {
+  display: block;
+  flex: none;
+  max-width: 100%;
+  height: auto;
+  border-radius: 50%;
+}
+
+/* ---------- Avatar (D23/D25): círculo da cor com iniciais ou com um pictograma sobre disco branco.
+   O tamanho e a cor vêm de --avatar e --avatar-cor (o componente põe); texto branco em todas as cores. ---------- */
+.avatar {
+  --avatar: 6rem;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--avatar);
+  height: var(--avatar);
+  border-radius: 50%;
+  background: var(--avatar-cor, var(--cor-grafite));
+  color: var(--cor-superficie);
+  font-weight: 700;
+  font-size: calc(var(--avatar) * 0.36);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  user-select: none;
+}
+
+/* Cordão (D35, S55b): o desenho sai um pouco do círculo (a faixa passa sobre a borda) e o mosquetão
+   fica pendurado embaixo, então o avatar não corta o que transborda e reserva o espaço da ponta. */
+.avatar[data-cordao] {
+  position: relative;
+  overflow: visible;
+  margin-bottom: calc(var(--avatar) * 0.28);
+}
+
+.avatar-cordao {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 128%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* Contorno da faixa e do mosquetão: preto no tema normal, branco no contraste alto (--cor-preto). */
+.avatar-cordao-contorno {
+  stroke: var(--cor-preto);
+}
+
+/* Legenda escrita do cordão, perto do avatar grande ("Cordão azul: autismo"). */
+.cordao-legenda {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-2);
+  margin: 0;
+  color: var(--cor-texto);
+  font-size: var(--fonte-apoio);
+  font-weight: 700;
+  line-height: 1.35;
+  overflow-wrap: anywhere; /* zoom de texto a 200%: a legenda quebra em vez de sair do cartão */
+}
+
+/* Zoom a 200% (coluna estreita): a amostra fica em cima e o texto usa a linha toda. */
+@media (max-width: 21rem) {
+  .cordao-legenda {
+    flex-wrap: wrap;
+  }
+}
+
+/* Amostra da cor ao lado do texto: só enfeite, o texto diz tudo. Contorno para ver em qualquer fundo. */
+.cordao-legenda-amostra {
+  flex: none;
+  width: 1.25rem;
+  height: 0.5rem;
+  border: 2px solid var(--cor-preto);
+  border-radius: 999px;
+  background: var(--cordao-cor, transparent);
+}
+
+.avatar-figura {
+  width: 80%;
+  height: 80%;
+  padding: 3%;
+  border-radius: 50%;
+  background: var(--cor-superficie);
+  object-fit: contain;
+}
+
+/* Telas: o esquilo fica ao lado do título ou acima dele, sem empurrar o conteúdo para fora da
+   primeira tela no celular (96 a 140 px). */
+.mascote-linha {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-4);
+  margin: 0 0 var(--esp-4);
+}
+
+.mascote-linha > :not(.mascote) {
+  flex: 1;
+  min-width: 0;
+}
+
+.mascote-linha > :not(.mascote) > :first-child {
+  margin-top: 0;
+}
+
+/* "Falar o nome": botão de microfone abaixo do campo, com apoio e estado em texto. Sem animação. */
+.falar-nome {
+  display: grid;
+  justify-items: start;
+  gap: var(--esp-2);
+}
+
+.falar-nome-botao {
+  min-height: var(--alvo-conforto);
+}
+
+.falar-nome-apoio,
+.falar-nome-estado {
+  margin: 0;
+}
+
+.falar-nome-estado:empty {
+  display: none;
+}
+
+/* Carregando de tela inteira: esquilo e texto no meio da área da página. */
+.carregando {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--esp-4);
+  min-height: 60vh;
+  text-align: center;
+}
+
+.carregando-texto {
+  margin: 0;
+  font-size: var(--fonte-pergunta);
+  font-weight: 700;
+  color: var(--cor-preto);
+}
+
+/* Link para /creditos no rodapé: alvo de toque de pelo menos 44 px. */
+.rodape-creditos {
+  margin-top: 0.5rem;
+  margin-bottom: 0;
+}
+
+.rodape-creditos a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--alvo-minimo);
+}
+
+/* ---------- Aviso (erro e vazio): texto + ícone, nunca só cor ---------- */
+.pergunta-aviso {
+  display: flex;
+  gap: var(--esp-3);
+  margin: 0 0 var(--esp-5);
+  padding: var(--esp-3) var(--esp-4);
+  background: var(--cor-erro-fundo);
+  color: var(--cor-texto);
+  border: var(--borda-fina) solid var(--cor-erro);
+  border-left-width: 6px;
+  border-radius: var(--raio-medio);
+  font-weight: 700;
+}
+
+.pergunta-aviso-icone {
+  flex: none;
+  color: var(--cor-erro);
+}
+
+.pergunta-salvo {
+  margin: var(--esp-3) 0 0;
+  font-size: var(--fonte-apoio);
+  color: var(--cor-texto-suave);
+}
+
+/* ---------- Área fixa de navegação: sempre no fim do cartão, sempre na mesma ordem ----------
+   Ordem no DOM e na tela: Voltar, Não sei, Pular, Continuar.
+   Celular: os três secundários numa fileira e o Continuar embaixo, largura total.
+   Largura maior: tudo numa fileira, Continuar na ponta direita. */
+.pergunta-acoes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--esp-3);
+  margin-top: var(--esp-5);
+  padding-top: var(--esp-4);
+  border-top: 2px solid var(--cor-borda);
+}
+
+.pergunta-acoes .botao {
+  min-height: var(--alvo-conforto);
+  padding-inline: var(--esp-3);
+}
+
+.pergunta-acoes .botao-principal {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 40rem) {
+  .pergunta-acoes {
+    grid-template-columns: repeat(3, auto) 1fr;
+  }
+
+  .pergunta-acoes .botao-principal {
+    grid-column: 4;
+    justify-self: end;
+    min-width: 12rem;
+  }
+}
+
+/* Botão sem ação possível: marcado com aria-disabled, continua focável e explica o motivo.
+   Fundo areia, contorno tracejado em borda-forte e sem lábio (não afunda): a forma avisa. */
+.botao[aria-disabled='true'] {
+  background: var(--cor-areia);
+  border-style: dashed;
+  border-color: var(--cor-borda-forte);
+  border-bottom-width: 2px;
+  cursor: not-allowed;
+}
+
+/* "Não sei" ou "Pular" já escolhido nesta pergunta (aria-pressed): borda preta, fundo creme e o ✓
+   antes do texto. Não depende só de cor. */
+.pergunta-acoes .botao[aria-pressed='true'] {
+  background: var(--cor-creme);
+  border-color: var(--cor-preto);
+  box-shadow: inset 0 0 0 1px var(--cor-preto); /* engrossa a borda sem mexer no tamanho */
+}
+
+/* Cada ação tem a sua coluna: sem Voltar (ou sem Pular), o lugar fica vazio e os outros não andam. */
+.pergunta-acoes .acao-voltar {
+  grid-column: 1;
+}
+
+.pergunta-acoes .acao-nao-sei {
+  grid-column: 2;
+}
+
+.pergunta-acoes .acao-pular {
+  grid-column: 3;
+}

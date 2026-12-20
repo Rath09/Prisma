@@ -1,0 +1,98 @@
+/* Seção do perfil em bolinhas (S38a, D26). Importado depois de perfil.css de propósito: só cuida da
+   estrutura nova (selo dito uma vez, grupos por origem, bolinhas em linha). A pintura das bolinhas
+   fica em `:where()` (especificidade zero): quando o desenho final de `.bolha` estiver em perfil.css,
+   ele vale sozinho e esta parte vira só o plano B. Só variáveis de src/styles.css. */
+
+/* O selo da seção, uma vez, sob o título (S38c): legenda, não resposta. O desenho base (ponto +
+   negrito, sem fundo) vem de `.selo-perfil` em perfil.css. S43: sem linha embaixo; o selo da pessoa
+   é só o rótulo e o selo da família é um bloco azul (abaixo). */
+.secao-perfil-selo {
+  display: flex;
+  margin: 0 0 var(--esp-3);
+}
+
+/* "Família diz": bloco azul + losango + texto, nunca só cor (regra 3). Selo azul #1d4f7a sobre
+   azul-claro #e3eefa: 7,3:1. */
+.secao-perfil-selo[data-origem='familia'],
+.grupo-resposta[data-origem='familia'] .selo-perfil {
+  color: var(--cor-familia-texto);
+}
+
+.secao-perfil-selo[data-origem='familia'] {
+  width: fit-content;
+  max-width: 100%;
+  padding: var(--esp-1) var(--esp-3);
+  background: var(--cor-familia-fundo);
+  border-radius: var(--raio-pilula);
+}
+
+.secao-perfil-selo[data-origem='familia']::before,
+.grupo-resposta[data-origem='familia'] .selo-perfil::before {
+  background: var(--cor-familia-texto);
+  border-radius: 2px;
+  transform: rotate(45deg);
+}
+
+/* Os grupos de um item ficam empilhados: a resposta da pessoa primeiro, a da família logo abaixo,
+   cada uma com a sua origem. */
+.grupos-resposta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-3);
+}
+
+.grupo-resposta {
+  min-width: 0;
+}
+
+.grupo-resposta .selo-perfil {
+  margin-bottom: var(--esp-2);
+}
+
+/* O que vem da família é um bloco azul com o selo "Família diz" (losango + texto) dentro: a forma
+   e o texto dizem a origem, além da cor. Texto preto sobre azul-claro: 15,4:1. */
+.grupo-resposta[data-origem='familia'] {
+  padding: var(--esp-3);
+  background: var(--cor-familia-fundo);
+  border-radius: var(--raio-medio);
+}
+
+/* Bolinhas em linha, quebrando para a linha de baixo; sem rolagem lateral. */
+.bolhas.bolhas-secao {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bolhas-secao .bolha {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  max-width: 100%;
+  text-align: left;
+}
+
+:where(.bolhas-secao .bolha) {
+  padding: var(--esp-1) var(--esp-4);
+  background: var(--cor-superficie);
+  border-radius: var(--raio-pilula);
+  color: var(--cor-texto);
+}
+
+:where(.grupo-resposta[data-origem='familia'] .bolhas-secao .bolha) {
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+}
+
+/* Texto livre longo: parágrafo com a mesma medida de leitura. */
+.texto-livre-perfil {
+  margin: var(--esp-2) 0 0;
+  overflow-wrap: anywhere;
+}
+
+.bolhas-secao + .texto-livre-perfil {
+  margin-top: var(--esp-3);
+}

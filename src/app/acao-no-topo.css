@@ -1,0 +1,38 @@
+/* Lugar da ação da tela na barra do topo (S44b): entre a marca e as ações da conta, na mesma linha.
+   Só variáveis de src/styles.css. O botão em si usa `.topo-acao` (src/features/entrar/entrar.css). */
+
+.topo-direita {
+  display: flex;
+  flex: none;
+  gap: var(--esp-2);
+  align-items: center;
+}
+
+/* Sem ação da tela, o lugar some e não deixa vão entre a marca e a conta. */
+.topo-acao-pagina {
+  display: flex;
+  align-items: center;
+}
+
+.topo-acao-pagina:empty {
+  display: none;
+}
+
+/* Celular estreito (320 a 368 px): marca, "Ver como" e a navegação não cabem juntos com folga. */
+@media (max-width: 23rem) {
+  /* Botões do topo mais justos, para a marca inteira caber ao lado de "Ver como" e "Menu" em 320 px. */
+  .topo-direita {
+    gap: var(--esp-1);
+  }
+
+  .topo-direita .topo-acao {
+    padding-inline: var(--esp-2);
+  }
+}
+
+/* Sem o Layout (teste, página de exemplo): a ação fica no começo da tela, à direita. */
+.acao-no-topo-solta {
+  display: flex;
+  justify-content: flex-end;
+  margin: 0 0 var(--esp-3);
+}

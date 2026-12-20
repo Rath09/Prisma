@@ -1,0 +1,42 @@
+/* Confirmação de "Sair" no teste sem conta (S40). Só variáveis de src/styles.css. */
+
+.confirmar-fundo {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: var(--esp-4);
+  background: rgb(0 0 0 / 55%);
+}
+
+.confirmar-caixa {
+  display: grid;
+  gap: var(--esp-3);
+  width: min(100%, 28rem);
+  padding: var(--esp-5);
+  border: 2px solid transparent; /* S43: sem contorno visível (o fundo escuro separa); aparece em alto contraste */
+  border-radius: var(--raio);
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+}
+
+.confirmar-titulo {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.confirmar-apoio {
+  margin: 0;
+}
+
+.confirmar-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-3);
+  justify-content: flex-end;
+}
+
+.confirmar-acoes .botao {
+  flex: 1 1 8rem;
+}

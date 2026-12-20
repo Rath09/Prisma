@@ -1,0 +1,798 @@
+/* Tema Soft Skillo, proposta A "Duolingo sóbrio" (S42, aplicada na S43): tela branca, blocos de
+   cor chapada (creme, areia, pêssego, azul da família) no lugar da caixa branca com sombra, botões
+   gordinhos com "lábio" de 4 px embaixo, laranja só como destaque (botão, barra, ícone).
+   Fontes: Nunito só em títulos (h1–h3), botões e rótulos de aba e chip; Atkinson Hyperlegible
+   continua em todo texto de leitura (perguntas, opções, respostas, parágrafos).
+   Contraste conferido para WCAG 2.2 AA (texto: 4,5:1; borda e ícone: 3:1).
+   Pares novos da S43 (fórmula WCAG, texto 4,5:1; borda, foco e marca 3:1):
+   - texto / apoio sobre creme .... 14,9 / 7,3:1   - texto / apoio sobre areia ... 15,7 / 7,7:1
+   - texto / apoio sobre pêssego .. 13,4 / 6,6:1   - texto / selo azul sobre azul-claro .. 15,4 / 7,3:1
+   - preto sobre laranja-marca .... 5,3:1 (botão)  - laranja-selo sobre creme ............ 7,9:1
+   - borda-forte sobre branco ..... 5,2:1 (contorno inteiro do botão secundário)
+   - laranja-lábio sobre branco / creme ... 6,3 / 5,2:1 (lábio, aba ativa, opção marcada)
+   - laranja-marca sobre creme .... 2,8:1 → NÃO serve de contorno de aba; por isso o contorno
+     laranja usa laranja-lábio. Laranja-marca sobre areia dá 2,98:1: por isso a barra de progresso
+     tem trilha própria (--cor-trilha, 3,1:1) com contorno (S56, perto do bloco do contraste alto).
+   Pares medidos na S35 com a fórmula WCAG; resumo dos que importam:
+   - texto / texto-suave sobre fundo e superfície ..... 18,1 a 8,0:1
+   - preto sobre laranja-marca ........ 5,3:1 (botões)
+   - laranja-texto sobre fundo/superfície ........... 5,7 / 6,3:1 (links)
+   - selo "Eu digo" (S38c: sem pílula; texto sobre branco / fundo) .. 18,1 / 16,3:1, ponto 6,3:1
+   - selo "Família diz" (S38c: familia-texto sobre branco / fundo) .. 8,6 / 7,7:1
+   - bolinha de resposta (laranja-selo sobre laranja-suave) ... 8,3:1
+   - branco e laranja-claro sobre preto ......... 18,1 / 7,4:1 (rodapé)
+   - erro sobre erro-fundo ...................... 6,8:1
+   - borda-forte sobre fundo e superfície ........ 4,7 / 5,2:1 (borda de campo e de opção, vale 3:1)
+   - laranja-marca sobre fundo claro  3,4:1 (sobre branco) → só borda, faixa, ícone. NUNCA texto pequeno.
+   - borda (suave) sobre fundo ....... 1,3:1 → só enfeite; nada que se aperta usa ela.
+   S50: barra de adaptação (D34). Três modos novos, todos só variáveis: tamanho em 3 passos
+   (data-tamanho), contraste alto (data-contraste) e fonte para dislexia (data-dislexia). Os pares do
+   contraste alto (preto, branco e amarelo) estão medidos no bloco do tema, mais abaixo. */
+:root {
+  /* ---- Cores ---- */
+  --cor-fundo: #ffffff; /* S43: a tela é branca; quem dá a cor são os blocos (creme, areia, pêssego) */
+  --cor-superficie: #ffffff;
+  --cor-creme: #fde6cc; /* bloco de destaque: herói, aba ativa, opção marcada */
+  --cor-areia: #f4eee6; /* bloco neutro: cada item do perfil, cartão de lista */
+  --cor-pessego: #fbd8b9; /* bloco de apoio: dica, guia do convidado */
+  --cor-texto: #161618;
+  --cor-texto-suave: #4a4a4a;
+  --cor-preto: #161618; /* moletom */
+  --cor-grafite: #2b2e33; /* notebook */
+  --cor-laranja: #e8601c; /* pelo e faixa do logo: fundo de botão, faixa, borda */
+  --cor-laranja-claro: #f58a2a; /* destaques sobre preto */
+  --cor-laranja-texto: #a63e0a; /* o único laranja que pode virar texto em fundo claro */
+  --cor-laranja-labio: #a63e0a; /* lábio do botão laranja, contorno de aba ativa e de opção marcada (≥ 5:1) */
+  --cor-laranja-suave: #fdebd9; /* fundo de chip e do selo "Eu digo" */
+  --cor-laranja-selo: #7a2c04; /* texto sobre laranja-suave */
+  --cor-capa: #fbe2c8; /* capa do cartão de apresentação (S37) */
+  --cor-capa-onda: #f6cda4; /* faixa de trás da onda da capa (S38b): enfeite, sem texto em cima */
+  --cor-bolha-borda: #efc7a0; /* contorno da bolinha: enfeite; quem diz tudo é o texto */
+  --cor-familia-fundo: #e3eefa; /* selo "Família diz" */
+  --cor-familia-texto: #1d4f7a; /* texto e traço da família */
+  --cor-familia-cartao: #f1f6fc; /* fundo do cartão da resposta da família */
+  --cor-borda: #e6dfd5; /* só enfeite (divisor, cartão que não se aperta) */
+  --cor-borda-media: #cdbfae; /* contorno leve do cartão de opção (S39): a marca dentro dele é que vale 3:1 */
+  --cor-borda-cartao: #968671; /* contorno do cartão de opção: 3,5:1 sobre branco (S43b) */
+  --cor-borda-forte: #7a6a58; /* borda de tudo que se aperta: botão secundário, campo, marca da opção */
+  --cor-trilha: #f7f2eb; /* trilha da barra de progresso (S56): areia um tico mais clara, laranja-marca 3,1:1 */
+  --cor-trilha-borda: var(--cor-borda-cartao); /* contorno da trilha: 3,5:1 sobre branco (S56) */
+  --cor-erro: #a4160a;
+  --cor-erro-fundo: #fdeceb;
+  --cor-foco: var(--cor-preto);
+  /* S50: papéis que antes eram "preto" ou "branco" soltos. No contraste alto, --cor-preto vira a
+     tinta clara (texto e contorno sobre a tela preta); por isso o texto sobre laranja e o rodapé
+     têm variável própria. */
+  --cor-sobre-laranja: #161618; /* texto sobre botão laranja (5,3:1) */
+  --cor-rodape-fundo: #161618;
+  --cor-rodape-texto: #ffffff;
+  --cor-rodape-destaque: #f58a2a; /* título e links do rodapé */
+  --cor-rodape-linha: #2b2e33;
+  --cor-rodape-foco: #ffffff;
+  --cor-rodape-foco-halo: #161618;
+
+  /* ---- Forma, sombra e tamanho de toque ---- */
+  --raio: 24px; /* cartões (S38b: 20 → 24) */
+  --raio-medio: 16px; /* caixas dentro do cartão (14 → 16) */
+  --raio-grande: 20px; /* cartões de opção */
+  --raio-cartao: 18px; /* blocos de lista (item do perfil, opção, cartão de acesso) */
+  --raio-botao: 16px; /* S43: botão gordinho, deixa de ser pílula */
+  --labio: 4px; /* borda de baixo "gordinha" dos botões e das opções; afunda ao apertar */
+  --raio-campo: 16px; /* campos de texto */
+  --raio-pilula: 999px; /* chips e selos */
+  --borda-fina: 1.5px; /* contorno de botão e cartão de opção: leve, mas ≥ 3:1 com --cor-borda-forte */
+  /* S43: sem sombra. A hierarquia vem da cor chapada do bloco e do lábio do botão (calmo para quem
+     tem sensibilidade sensorial). As variáveis ficam para o código que ainda as usa. */
+  --sombra-cartao: none;
+  --sombra-botao: none;
+  --alvo-minimo: 44px; /* WCAG 2.5.8 pede 24; usamos 44 em todo lugar que se aperta */
+  --alvo-conforto: 56px; /* botões de navegação e cartões de opção (criança, toque) */
+
+  /* ---- Foco: anel preto de 4 px + 2 px de branco por dentro (vale em fundo claro e escuro) ---- */
+  --foco: 4px solid var(--cor-foco);
+  --foco-distancia: 2px;
+  --foco-halo: 0 0 0 var(--foco-distancia) var(--cor-superficie);
+
+  /* ---- Espaçamento (em rem: cresce junto com a fonte) ---- */
+  --esp-1: 0.25rem;
+  --esp-2: 0.5rem;
+  --esp-3: 0.75rem;
+  --esp-4: 1rem;
+  --esp-5: 1.5rem;
+  --esp-6: 2rem;
+  --esp-7: 3rem;
+
+  /* ---- Leitura (os modos data-fonte e data-leitura mudam estes valores) ---- */
+  --leitura-largura: 40rem; /* coluna de texto e de pergunta */
+  --fonte-corpo: 1rem; /* 16 px; 18 px no modo grande */
+  --fonte-apoio: 1rem; /* 16 px (18 px no modo grande): dica, crédito, "salvo" */
+  --fonte-pergunta: 1.75rem; /* título da pergunta */
+  --entrelinha: 1.55;
+  --espaco-letras: 0;
+  --espaco-palavras: 0;
+
+  /* ---- Opções de resposta (cartões) ---- */
+  --opcoes-colunas: 1;
+  --opcao-gap: var(--esp-3);
+  --opcao-altura: var(--alvo-conforto);
+  --opcao-padding: var(--esp-3) var(--esp-4);
+  --figura-tamanho: 4rem; /* pictograma ao lado do texto da opção */
+  --bolha-figura: 2rem; /* pictograma dentro da bolinha (S38b); cresce em "todas" e no modo figuras */
+
+  /* Onda da capa (S38b). Máscara de transparência: só o canal alfa conta, a cor é a de quem leva
+     a máscara. `--onda-capa` recorta a borda de baixo (cobre a caixa toda, esticada);
+     `--onda-capa-fundo` é a faixa de trás, com outra fase, para dar profundidade sem gradiente. */
+  --onda-capa: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100V82C86 96 70 97 54 88C38 79 18 76 0 90Z'/%3E%3C/svg%3E");
+  --onda-capa-fundo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 46C18 24 40 18 60 32C78 44 90 44 100 34V100H0Z'/%3E%3C/svg%3E");
+
+  /* Atkinson Hyperlegible (Braille Institute), auto-hospedada via @fontsource (import em main.tsx):
+     letras desenhadas para não se confundirem; nada é pedido ao Google. Fica em todo texto de
+     leitura. Só tem os pesos 400 e 700.
+     Nunito (variável, @fontsource-variable/nunito, também auto-hospedada) só nos títulos (h1–h3),
+     nos botões e nos rótulos de aba e chip: letras redondas que dão a cara de app. */
+  --fonte: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --fonte-titulo:
+    'Nunito Variable', 'Nunito', ui-rounded, 'Arial Rounded MT Bold', system-ui, sans-serif;
+  --peso-corpo: 400; /* texto de leitura (Atkinson) */
+  --peso-forte: 700; /* destaque dentro do texto (Atkinson) */
+  --peso-titulo: 900; /* h1–h3 (Nunito) */
+  --peso-botao: 800; /* botão e rótulo de aba e chip (Nunito) */
+  font-family: var(--fonte);
+  font-size: 100%; /* respeita o tamanho de fonte escolhido no navegador */
+  line-height: var(--entrelinha);
+  letter-spacing: var(--espaco-letras);
+  word-spacing: var(--espaco-palavras);
+  color: var(--cor-texto);
+  background: var(--cor-fundo);
+}
+
+/* ================= Modos de apresentação =================
+   O app liga cada modo com um atributo em <html> (document.documentElement),
+   a partir das preferências (Prefs, docs/arquitetura.md §4.2):
+     data-fonte="grande"                      Prefs.fonte (ausente = tamanho do navegador)
+     data-figuras="todas|algumas|nenhuma"     Prefs.pictogramas (ausente = algumas)
+     data-leitura="ler|ouvir|figuras"         Prefs.modoLeitura (ausente = ler)
+   S50, barra de adaptação (D34), guardados no aparelho e vencem o preset do questionário:
+     data-tamanho="normal|grande|maior"       100% / 112,5% / 125% (ausente = segue data-fonte)
+     data-contraste="alto"                    preto, branco e amarelo (ausente = tema normal)
+     data-dislexia="sim"                      espaçamento da WCAG 1.4.12 (ausente = normal)
+   Os modos só trocam variáveis (e escondem pictograma em "nenhuma"): componente
+   nenhum precisa saber qual modo está ligado. Use sempre var(--...) no CSS dos componentes. */
+
+/* Fonte grande: 18 px e espaçamento de leitura fácil (dislexia).
+   Subir o tamanho da raiz escala tudo que está em rem, inclusive alvos e espaços.
+   S39: o espaçamento fica bem abaixo do teto da WCAG 1.4.12 (letras 0,12em, palavras 0,16em,
+   linha 1,5), porque 0,05em / 0,16em / 1,8 deixava as letras soltas ("T r o c a r"):
+   letras 0,02em, palavras 0,08em, linha 1,5. */
+:root[data-fonte='grande'] {
+  font-size: 112.5%; /* 18 px */
+  --fonte-pergunta: 1.875rem; /* --fonte-apoio fica em 1rem = 18 px aqui */
+  --entrelinha: 1.5;
+  --espaco-letras: 0.02em;
+  --espaco-palavras: 0.08em;
+  --leitura-largura: 38rem; /* ~68 caracteres por linha: mantém a linha curta */
+  --opcao-gap: var(--esp-4);
+  --opcao-padding: var(--esp-4) var(--esp-3); /* S50: era esp-5; ver nota do "maior" */
+}
+
+/* ---------- Barra de adaptação (S50, D34): tamanho, dislexia e contraste alto ----------
+   Tamanho em 3 passos, atributo próprio `data-tamanho` na raiz. Ele vem DEPOIS de `data-fonte` e
+   tem a mesma força, então a escolha da barra vence o preset do questionário (que continua pondo
+   data-fonte="grande" sozinho); ausente, vale o que o preset mandou.
+   - normal ... 100% (16 px)    - grande ... 112,5% (18 px, igual a data-fonte="grande")
+   - maior .... 125% (20 px)
+   Cada passo escreve todas as variáveis de leitura, para "normal" desfazer o preset "grande".
+   Os modos de figuras e de leitura (abaixo) vêm depois e continuam valendo por cima. */
+:root[data-tamanho='normal'] {
+  font-size: 100%;
+  --fonte-pergunta: 1.75rem;
+  --entrelinha: 1.55;
+  --espaco-letras: 0;
+  --espaco-palavras: 0;
+  --leitura-largura: 40rem;
+  --opcao-gap: var(--esp-3);
+  --opcao-padding: var(--esp-3) var(--esp-4);
+}
+
+:root[data-tamanho='grande'] {
+  font-size: 112.5%; /* 18 px */
+  --fonte-pergunta: 1.875rem;
+  --entrelinha: 1.5;
+  --espaco-letras: 0.02em;
+  --espaco-palavras: 0.08em;
+  --leitura-largura: 38rem;
+  --opcao-gap: var(--esp-4);
+  --opcao-padding: var(--esp-4) var(--esp-3); /* ver nota do "maior" */
+}
+
+/* Maior: 20 px. O título da pergunta fica em 1,75 rem (35 px) para não estourar a linha a 390 px. */
+:root[data-tamanho='maior'] {
+  font-size: 125%; /* 20 px */
+  --fonte-pergunta: 1.75rem;
+  --entrelinha: 1.5;
+  --espaco-letras: 0.02em;
+  --espaco-palavras: 0.08em;
+  --leitura-largura: 36rem; /* ~65 caracteres por linha */
+  --opcao-gap: var(--esp-4);
+  /* Folga lateral menor nos cartões de opção (esp-3 no grande, esp-2 no maior; antes esp-5): a escala
+     de três cartões lado a lado a 390 px partia "Pouco" em "Pou|co" já no 18 px. Com a folga curta
+     cabe a palavra inteira, também com o espaçamento de dislexia ligado. */
+  --opcao-padding: var(--esp-4) var(--esp-2);
+}
+
+/* Fonte para dislexia: a letra já é a Atkinson Hyperlegible; aqui vem o espaço. Chega ao mínimo da
+   WCAG 1.4.12: letras 0,12 em, palavras 0,16 em, linha 1,5 (aqui 1,6) e parágrafo 2 em. Vem depois
+   do tamanho, então vale em qualquer um dos três passos. Botões, abas e o topo têm espaçamento
+   próprio (nunca cortam palavra) e ficam como estão. O espaço de parágrafo usa `:where()`
+   (especificidade zero): só vale em parágrafo solto, sem margem própria; um componente que já
+   define a margem do seu texto (balão, selo, botão) mantém a dele. */
+:root[data-dislexia='sim'] {
+  --entrelinha: 1.6;
+  --espaco-letras: 0.12em;
+  --espaco-palavras: 0.16em;
+}
+
+:where(:root[data-dislexia='sim']) :where(main p) {
+  margin-block-end: 2em;
+}
+
+/* Contraste alto: preto, branco e amarelo. Troca só as VARIÁVEIS do tema (nenhum componente sabe
+   que o modo existe). Ideia: a tela vira preta; `--cor-preto` (a "tinta forte" dos títulos, do
+   contorno e do texto de botão) vira branca; o laranja-marca vira amarelo; os blocos de cor
+   chapada viram cinzas bem escuros (ou um oliva escuro, para os blocos de destaque), e o contorno
+   de tudo que se aperta fica branco. Pares medidos com a fórmula da WCAG (alvo: texto ≥ 7:1,
+   interface ≥ 3:1):
+   - branco / apoio (#ebebeb) sobre preto ........ 21,0 / 17,6:1
+   - branco sobre areia / pêssego / creme / capa . 17,4 / 15,1 / 15,2 / 16,5:1
+   - apoio sobre areia / pêssego / creme ......... 14,6 / 12,7 / 12,8:1
+   - amarelo (link, marca) sobre preto / areia / creme / pêssego .. 14,7 / 12,2 / 10,6 / 10,6:1
+   - botão principal: preto sobre amarelo / amarelo-claro ........ 14,7 / 18,2:1
+   - amarelo-selo sobre creme ("Eu digo", chip, "Ouvir") ......... 12,0:1
+   - "Família diz": branco sobre bloco da família ................. 15,1:1
+   - erro (#ffb4a8) sobre fundo de erro / sobre preto ............ 10,4 / 12,3:1
+   - interface: contorno branco 21,0; contorno de opção 11,2; foco amarelo 14,7 (10,6 sobre creme)
+   - fio divisor (enfeite) sobre preto ........................... 6,2:1
+   A forma continua dizendo o que a cor dizia (círculo "Eu digo", losango "Família diz", lábio do
+   botão, visto da opção marcada), e o foco é um anel amarelo de 4 px com 3 px de preto no vão. */
+:root[data-contraste='alto'] {
+  color-scheme: dark; /* campos, barras de rolagem e caixas nativas também escuros */
+
+  --cor-fundo: #000000;
+  --cor-superficie: #000000;
+  --cor-creme: #2b2600; /* bloco de destaque: aba ativa, opção marcada, aviso de crise */
+  --cor-areia: #1a1a1a; /* bloco neutro: item do perfil, cartão de lista */
+  --cor-pessego: #262626; /* bloco de apoio: dica, guia do convidado */
+  --cor-texto: #ffffff;
+  --cor-texto-suave: #ebebeb;
+  --cor-preto: #ffffff; /* tinta forte: título, marca, contorno, texto de botão */
+  --cor-grafite: #404040;
+  --cor-laranja: #ffd400; /* amarelo: botão cheio, faixa, barra de progresso */
+  --cor-laranja-claro: #fff27a; /* amarelo de toque (hover) */
+  --cor-laranja-texto: #ffd400; /* link e destaque em texto */
+  --cor-laranja-labio: #ffd400; /* contorno da opção marcada e da aba atual */
+  --cor-laranja-suave: #2b2600; /* fundo do chip e do selo "Eu digo" */
+  --cor-laranja-selo: #ffe45c; /* texto sobre creme e sobre laranja-suave */
+  --cor-capa: #1f1f1f;
+  --cor-capa-onda: #333333;
+  --cor-bolha-borda: #bdbdbd;
+  --cor-familia-fundo: #262626;
+  --cor-familia-texto: #ffffff;
+  --cor-familia-cartao: #1a1a1a;
+  --cor-borda: #8c8c8c;
+  --cor-borda-media: #ffffff;
+  --cor-borda-cartao: #bdbdbd;
+  --cor-borda-forte: #ffffff;
+  --cor-trilha: #1a1a1a; /* amarelo da barra sobre ela: 12,2:1 */
+  --cor-trilha-borda: #bdbdbd; /* contorno da trilha sobre preto: 11,2:1 */
+  --cor-erro: #ffb4a8;
+  --cor-erro-fundo: #330a06;
+  --cor-foco: #ffd400;
+  --foco-distancia: 3px;
+
+  --cor-sobre-laranja: #000000; /* texto preto sobre o botão amarelo */
+  --cor-rodape-fundo: #000000;
+  --cor-rodape-texto: #ffffff;
+  --cor-rodape-destaque: #ffd400;
+  --cor-rodape-linha: #ffffff;
+  --cor-rodape-foco: #ffd400;
+  --cor-rodape-foco-halo: #000000;
+}
+
+/* Única exceção por classe: o botão "Entrar" do topo (entrar.css) pinta o texto com --cor-preto, que
+   no contraste alto é branco, sobre o botão amarelo. Quando o entrar.css passar a usar
+   --cor-sobre-laranja, esta regra pode sair. */
+:root[data-contraste='alto'] .topo-acao-destaque {
+  color: var(--cor-sobre-laranja);
+}
+
+/* Outras exceções (três), pelo mesmo motivo (os componentes usam --cor-superficie como "branco"):
+   - Pictograma (ARASAAC) é traço preto em fundo transparente: precisa do disco branco por baixo,
+     senão some na tela preta (bolinha, título da seção, opção, avatar com figura).
+   - Iniciais do avatar: texto branco sobre a cor escolhida (D23), não preto. */
+:root[data-contraste='alto'] :is(.bolha-figura, .ajuda-titulo-icone, .avatar-figura) {
+  background: #ffffff;
+}
+
+:root[data-contraste='alto'] .opcao-figura img {
+  background: #ffffff;
+  border-radius: var(--raio-medio);
+}
+
+:root[data-contraste='alto'] .avatar {
+  color: #ffffff;
+}
+
+/* - Botão sem ação possível (aria-disabled): o fundo vira areia e o texto continuaria preto (o
+     "texto sobre laranja"); volta a ser texto claro, de modo que a frase se lê. */
+:root[data-contraste='alto'] .botao[aria-disabled='true'] {
+  color: var(--cor-texto);
+}
+
+/* Barra de progresso (S56, WCAG 1.4.11): a parte cheia precisa de 3:1 contra o que encosta nela e a
+   trilha precisa aparecer contra a página, senão não se vê "quanto falta".
+   - laranja-marca sobre a trilha ......... 3,1:1 (era 2,98:1 sobre areia)
+   - contorno da trilha sobre branco ...... 3,5:1 (a trilha areia sozinha dava 1,15:1)
+   - contraste alto: amarelo sobre trilha 12,2:1; contorno cinza sobre preto 11,2:1
+   O contorno é sombra interna: a parte cheia pinta por cima dele, então a barra cheia continua do
+   mesmo tamanho e com o mesmo lábio. A regra mora aqui só até o ui.css (S55b) trocar
+   `background: var(--cor-areia)` por `var(--cor-trilha)` e levar o contorno; aí ela sai.
+   `:root` na frente só para ganhar do ui.css, que carrega depois. */
+:root .progresso-trilha {
+  background: var(--cor-trilha);
+  box-shadow: inset 0 0 0 var(--borda-fina) var(--cor-trilha-borda);
+}
+
+/* Figuras: quanto de pictograma aparece nas opções. */
+:root[data-figuras='todas'] {
+  --figura-tamanho: 6rem;
+  --opcao-altura: 6.5rem;
+  --bolha-figura: 2.5rem;
+}
+
+:root[data-figuras='nenhuma'] {
+  --figura-tamanho: 0rem;
+}
+
+:root[data-figuras='nenhuma'] .opcao-figura {
+  display: none;
+}
+
+/* Modo figuras: o pictograma lidera; cartões em 2 colunas, figura em cima do texto. */
+:root[data-leitura='figuras'] {
+  --opcoes-colunas: 2;
+  --figura-tamanho: 7rem;
+  --opcao-gap: var(--esp-4);
+  --opcao-altura: 10rem;
+  --opcao-padding: var(--esp-4);
+  --bolha-figura: 3rem;
+}
+
+/* Modo ouvir: o botão Ouvir cresce e vira o jeito principal de ler. */
+:root[data-leitura='ouvir'] {
+  --ouvir-altura: var(--alvo-conforto);
+}
+
+/* Em "figuras" sem pictograma (nenhuma) os cartões voltam a uma coluna. */
+:root[data-leitura='figuras'][data-figuras='nenhuma'] {
+  --opcoes-colunas: 1;
+  --opcao-altura: var(--alvo-conforto);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-size: var(--fonte-corpo); /* 16 px no padrão do navegador; a raiz já cresce no modo grande */
+}
+
+a {
+  color: var(--cor-laranja-texto);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 2px;
+}
+
+/* Texto só para leitor de tela (legenda de grupo, rótulo que o desenho já mostra). */
+.so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* O atributo hidden vale mesmo em elemento que define display (ex.: aviso com flex). */
+[hidden] {
+  display: none !important;
+}
+
+/* Foco forte: anel de 4 px afastado 2 px, com 2 px de branco no vão.
+   Em fundo escuro o anel preto some, mas o branco aparece (e há regra própria abaixo). */
+:focus-visible {
+  outline: var(--foco);
+  outline-offset: var(--foco-distancia);
+  box-shadow: var(--foco-halo);
+}
+
+/* Texto escolhido pelo usuário (Prefs.fonte) vale também para campos e botões. */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  letter-spacing: inherit;
+  word-spacing: inherit;
+}
+
+/* Sem animação para quem pediu menos movimento no sistema. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.pagina {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.pular-para-conteudo {
+  position: absolute;
+  left: 0.5rem;
+  top: -100px;
+  padding: 0.75rem 1rem;
+  background: var(--cor-laranja);
+  color: var(--cor-sobre-laranja);
+  font-family: var(--fonte-titulo);
+  font-weight: var(--peso-botao);
+  border-radius: var(--raio-botao);
+  z-index: 10;
+}
+
+.pular-para-conteudo:focus {
+  top: 0.5rem;
+}
+
+/* Topo de app (S39, D27): uma linha só, em qualquer modo e tela (marca à esquerda, ações à direita),
+   com um fio embaixo (S43: sem sombra). O desenho do logo (palavra + traço) mora em app/marca.css
+   (S52); aqui fica só a caixa da marca. Os modos de leitura não mexem nele. */
+.topo {
+  background: var(--cor-superficie);
+  border-bottom: 2px solid var(--cor-borda);
+  padding: 0.25rem 1rem;
+  letter-spacing: 0;
+  word-spacing: 0;
+}
+
+.topo-conteudo {
+  max-width: 44rem;
+  margin: 0 auto;
+}
+
+.marca {
+  display: inline-flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  min-height: var(--alvo-minimo);
+  font-family: var(--fonte-titulo);
+  font-weight: var(--peso-titulo);
+  font-size: 1.25rem;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  color: var(--cor-preto);
+  text-decoration: none;
+}
+
+/* Em fundo preto (rodapé): anel branco com o vão preto (no contraste alto, anel amarelo). */
+.rodape :focus-visible {
+  outline: 4px solid var(--cor-rodape-foco);
+  box-shadow: 0 0 0 var(--foco-distancia) var(--cor-rodape-foco-halo);
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 2.5rem;
+}
+
+/* O <main> e o título <h1> recebem foco só por código (tabindex -1), a cada troca de tela, e não são
+   controles: nada se aperta neles. S39: o anel preto grosso do h1 dava cara de formulário (e
+   aparecia em toda pergunta). Agora o h1 não tem anel; só quando o foco chegou pelo teclado
+   (:focus-visible) ele ganha um sublinhado laranja-texto (5,7:1) de 3 px, discreto, que mostra
+   onde o leitor está sem competir com o texto. Controles (botão, link, campo, opção) seguem com o
+   anel forte global de :focus-visible. */
+main:focus {
+  outline: none;
+}
+
+h1[tabindex='-1']:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+h1[tabindex='-1']:focus-visible {
+  text-decoration: underline;
+  text-decoration-color: var(--cor-laranja-texto);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.2em;
+}
+
+h1 {
+  font-size: 2rem;
+  line-height: 1.2;
+  margin-top: 0.5rem;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--fonte-titulo);
+  font-weight: var(--peso-titulo);
+}
+
+h1,
+h2 {
+  color: var(--cor-preto);
+}
+
+.destaque {
+  font-size: 1.25rem;
+}
+
+.lista-beneficios {
+  padding-left: 0;
+  list-style: none;
+}
+
+/* Cartão: agrupa conteúdo sem caixa e sem sombra (S43): a tela é branca e quem pede destaque usa um
+   bloco de cor (areia, creme, pêssego). Use em qualquer bloco que agrupa conteúdo (a tela decide o
+   espaço interno com --esp-*). O item da lista de benefícios é um bloco areia. */
+.cartao {
+  background: var(--cor-superficie);
+  border-radius: var(--raio);
+}
+
+.lista-beneficios li {
+  background: var(--cor-areia);
+  border-radius: var(--raio-cartao);
+}
+
+.cartao {
+  padding: var(--esp-5) 1.25rem;
+}
+
+.lista-beneficios li {
+  margin-bottom: 0.75rem;
+  padding: 0.75rem 1rem;
+}
+
+/* Chip: pílula pequena de destaque (ex.: "o que me ajuda"). Alvo ≥ 44 px se for apertável. */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-2);
+  min-height: var(--alvo-minimo);
+  padding: var(--esp-1) var(--esp-4);
+  border-radius: var(--raio-pilula);
+  background: var(--cor-laranja-suave);
+  color: var(--cor-laranja-selo);
+  font-family: var(--fonte-titulo);
+  font-weight: var(--peso-botao);
+}
+
+.chip-neutro {
+  background: var(--cor-areia);
+  color: var(--cor-texto);
+}
+
+/* Botões gordinhos (S43, proposta A): 56 px de altura, contorno de 2 px e "lábio" de 4 px embaixo,
+   letra Nunito 800. Ao apertar o botão afunda (veja o bloco de movimento mais abaixo).
+   - principal: laranja cheio, letra preta (5,3:1), lábio laranja-lábio (6,3:1 sobre branco);
+   - secundário: branco, contorno INTEIRO em borda-forte (5,2:1 sobre branco, vale ≥ 3:1 nos quatro
+     lados, não só no lábio) e letra preta.
+   O botão não depende só de cor: tem forma, lábio e texto. */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: var(--alvo-conforto);
+  min-width: var(--alvo-minimo);
+  padding: 0.625rem var(--esp-5);
+  font: inherit;
+  font-family: var(--fonte-titulo);
+  font-weight: var(--peso-botao);
+  letter-spacing: 0.01em;
+  line-height: 1.3;
+  border-radius: var(--raio-botao);
+  border: 2px solid var(--cor-borda-forte);
+  border-bottom-width: var(--labio);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+/* Botão menor (44 px) para ações secundárias dentro de listas e do topo. */
+.botao-menor {
+  min-height: var(--alvo-minimo);
+  padding-inline: var(--esp-4);
+}
+
+.botao-principal {
+  background: var(--cor-laranja);
+  border-color: var(--cor-laranja);
+  border-bottom-color: var(--cor-laranja-labio);
+  color: var(--cor-sobre-laranja);
+}
+
+.botao-principal:hover {
+  background: var(--cor-laranja-claro);
+  border-color: var(--cor-laranja-claro);
+  border-bottom-color: var(--cor-laranja-labio);
+}
+
+.botao-secundario {
+  background: var(--cor-superficie);
+  border-color: var(--cor-borda-forte);
+  color: var(--cor-preto);
+}
+
+.botao-secundario:hover {
+  background: var(--cor-creme);
+}
+
+/* O "afundar": a borda de baixo some pela metade e o botão desce 2 px. Só para quem não pediu
+   menos movimento: com `prefers-reduced-motion: reduce` o botão fica parado (o estado de apertado
+   ainda aparece no foco e na cor). A altura mínima não muda, então nada ao redor se mexe. */
+@media (prefers-reduced-motion: no-preference) {
+  .botao {
+    transition: transform 0.08s ease-out;
+  }
+
+  .botao:active:not([aria-disabled='true']) {
+    border-bottom-width: 2px;
+    transform: translateY(2px);
+  }
+}
+
+/* ---------- Avisos do app (S39): chips pequenos, no lugar das caixas grandes ----------
+   Faixa logo abaixo do topo, sem fundo próprio: só os chips (pílula pêssego, ícone ⓘ, texto de 16 px).
+   Texto laranja-selo sobre creme: 8,7:1. Quando nenhum aviso vale, a faixa some. */
+.avisos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--esp-2);
+  padding: var(--esp-2) var(--esp-4) 0;
+}
+
+.avisos:empty {
+  display: none;
+}
+
+/* Fora do app (telas de exemplo): o chip aparece onde foi posto. */
+.avisos-solto {
+  justify-content: flex-start;
+  padding: 0 0 var(--esp-3);
+}
+
+.chip-aviso {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0.1875rem var(--esp-3) 0.1875rem 0.625rem;
+  border-radius: var(--raio-pilula);
+  background: var(--cor-creme);
+  color: var(--cor-laranja-selo);
+  font-family: var(--fonte-titulo);
+  font-size: var(--fonte-apoio);
+  font-weight: var(--peso-botao);
+  line-height: 1.35;
+}
+
+.chip-aviso-icone {
+  flex: none;
+}
+
+/* Cabeçalho curvo das telas principais (Meus perfis, Compartilhar), no motivo da onda do cartão
+   do perfil e do herói do Início (S38b): capa pêssego com a borda de baixo em onda e uma faixa de
+   trás mais escura. Só enfeite de fundo (máscara de --onda-capa*): texto escuro sobre pêssego
+   (15,6:1) e título/apoio sempre acima da onda (reserva de 3,25 rem embaixo). Sem animação. */
+.cabecalho-onda {
+  position: relative;
+  margin: 0 0 var(--esp-5);
+  padding: var(--esp-5) var(--esp-5) 3.25rem;
+  background: var(--cor-capa);
+  border-radius: var(--raio);
+  -webkit-mask: var(--onda-capa) center / 100% 100% no-repeat;
+  mask: var(--onda-capa) center / 100% 100% no-repeat;
+}
+
+.cabecalho-onda::before {
+  content: '';
+  position: absolute;
+  inset: 60% 0 0;
+  background: var(--cor-capa-onda);
+  -webkit-mask: var(--onda-capa-fundo) center / 100% 100% no-repeat;
+  mask: var(--onda-capa-fundo) center / 100% 100% no-repeat;
+}
+
+.cabecalho-onda > * {
+  position: relative;
+}
+
+.cabecalho-onda h1 {
+  margin: 0;
+  font-size: 1.875rem;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.cabecalho-onda-apoio {
+  max-width: var(--leitura-largura);
+  margin: var(--esp-2) 0 0;
+  color: var(--cor-texto);
+}
+
+/* Rodapé fica no fim de cada página (não usa position: fixed, para não cobrir
+   o conteúdo em telas pequenas ou com zoom alto — critério de refluxo da WCAG). */
+.rodape {
+  background: var(--cor-rodape-fundo);
+  border-top: 6px solid var(--cor-laranja);
+  color: var(--cor-rodape-texto);
+  padding: 1.25rem 1rem;
+}
+
+.rodape > * {
+  max-width: 44rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.rodape h2 {
+  font-size: 1.125rem;
+  margin: 0 0 0.5rem;
+  color: var(--cor-rodape-destaque);
+}
+
+.rodape ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.rodape li {
+  display: list-item;
+}
+
+/* O alvo de toque é o próprio link (inclusive tel:188 e tel:192), não o <li>. */
+.rodape a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--alvo-minimo);
+  color: var(--cor-rodape-destaque);
+  font-weight: 700;
+}
+
+.rodape-aviso {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--cor-rodape-linha);
+  font-size: 1rem; /* 16 px; 18 px no modo grande */
+}

@@ -1,0 +1,77 @@
+<!doctype html>
+<!-- S56: bancada de captura e medida. Abrir pelo `npm run dev`:
+     /docs/design/s56/captura.html?contraste=alto       barra de progresso real (styles.css + ui.css)
+     /docs/design/s56/captura.html?pagina=/exemplo-perfil.html&tamanho=maior&dislexia=sim[&zoom=200]
+     A barra usa a mesma marcação de src/ui/Progresso.tsx e as mesmas folhas de estilo do app.
+     Com ?pagina=, a página real abre num quadro de 390 px e o resultado da medida (o que passa da
+     largura e o que fica cortado) aparece em <pre id="resultado">. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>S56 captura</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+    <link rel="stylesheet" href="/src/ui/ui.css" />
+    <link rel="stylesheet" href="/src/features/questionario/questionario.css" />
+    <style>
+      body {
+        margin: 0;
+        width: 390px;
+        background: var(--cor-fundo);
+        color: var(--cor-texto);
+        font-family: var(--fonte);
+      }
+      .bancada {
+        padding: 1rem;
+        display: grid;
+        gap: 1.5rem;
+      }
+      .bancada h2 {
+        margin: 0;
+        font-size: 1rem;
+      }
+      iframe {
+        border: 0;
+        width: 390px;
+        display: block;
+      }
+    </style>
+    <script src="captura.js"></script>
+  </head>
+  <body>
+    <div class="bancada" id="bancada">
+      <section>
+        <h2>Pergunta solta (ui.css)</h2>
+        <div class="progresso">
+          <p class="progresso-texto">Pergunta 3 de 12</p>
+          <div class="progresso-trilha" aria-hidden="true">
+            <div class="progresso-preenchido" style="width: 25%"></div>
+          </div>
+        </div>
+      </section>
+      <section>
+        <h2>Cabeçalho fixo da pergunta (questionario.css)</h2>
+        <div class="pergunta-cabeca">
+          <button type="button" class="pergunta-fechar botao botao-secundario botao-menor">
+            X
+          </button>
+          <div class="progresso">
+            <p class="progresso-texto">Pergunta 7 de 12</p>
+            <div class="progresso-trilha" aria-hidden="true">
+              <div class="progresso-preenchido" style="width: 58%"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section>
+        <h2>Começo (0 de 12)</h2>
+        <div class="progresso">
+          <p class="progresso-texto">Pergunta 1 de 12</p>
+          <div class="progresso-trilha" aria-hidden="true">
+            <div class="progresso-preenchido" style="width: 0%"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

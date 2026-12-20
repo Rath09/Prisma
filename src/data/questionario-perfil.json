@@ -1,0 +1,4067 @@
+{
+  "versao": "0.1.0",
+  "nome": "Perfil de apresentação - questionário único",
+  "papeis_visualizacao": {
+    "professor": "Professores, coordenação, monitores de estudo",
+    "saude": "Médicos, enfermagem, dentista, hospital",
+    "terapeuta": "Psicólogo, TO, fono, psicopedagogo",
+    "trabalho": "Gestor, RH, colega de referência",
+    "lazer": "Treinador, instrutor, líder de grupo",
+    "cuidador": "Babá, cuidador, acompanhante",
+    "familia": "Familiares convidados (não o dono)"
+  },
+  "tipos": [
+    "auto",
+    "unica",
+    "multipla",
+    "escala3",
+    "texto_curto"
+  ],
+  "showIf_sintaxe": {
+    "condicao": {
+      "campo": "id da pergunta",
+      "op": "igual|em|inclui|inclui_algum|respondida",
+      "valor": "valor ou lista"
+    },
+    "combinadores": {
+      "todos": "lista de condições (E)",
+      "algum": "lista de condições (OU)"
+    },
+    "valores_especiais": [
+      "_nao_sei",
+      "_pulou",
+      "_outro"
+    ],
+    "opcoes": "Uma opção pode ter showIf próprio (ex.: 'trabalho' some para criança)."
+  },
+  "regras_texto": {
+    "modo_eu_e_eu_com_ajuda": "usa texto_eu (ou texto_eu_infantil se AU09=infantil e existir)",
+    "modo_familia": "usa texto_familia e rotulo_familia (quando existir, senão rotulo); [nome] = A03_nome",
+    "perfil_final": "usa perfil_titulo (sempre 1a pessoa) + selo de origem por resposta"
+  },
+  "modelo_resposta": {
+    "pergunta_id": "string",
+    "valores": "lista de valores",
+    "texto_outro": "string|null",
+    "origem": "eu | eu_com_ajuda | familia",
+    "autor_conta_id": "uuid",
+    "ajudante_relacao": "A02 ou null",
+    "e_acrescimo": "true quando é a família acrescentando ao que a pessoa disse (não apaga a original)",
+    "criado_em": "timestamp",
+    "aprovado_pela_pessoa": "bool|null"
+  },
+  "secoes": [
+    {
+      "id": "automatico",
+      "titulo": "Dados automáticos",
+      "conta_no_contador": false
+    },
+    {
+      "id": "abertura",
+      "titulo": "Antes de começar",
+      "conta_no_contador": false
+    },
+    {
+      "id": "nucleo",
+      "titulo": "Sobre mim",
+      "conta_no_contador": true
+    },
+    {
+      "id": "escola",
+      "titulo": "Escola e estudo",
+      "ligada_por": "A07_contextos_fazer=escola"
+    },
+    {
+      "id": "trabalho",
+      "titulo": "Trabalho",
+      "ligada_por": "A07_contextos_fazer=trabalho"
+    },
+    {
+      "id": "lazer",
+      "titulo": "Esporte e lazer",
+      "ligada_por": "A07_contextos_fazer=lazer"
+    },
+    {
+      "id": "saude",
+      "titulo": "Exames e consultas",
+      "ligada_por": "A08_contextos_cuidado=saude"
+    },
+    {
+      "id": "terapia",
+      "titulo": "Terapia",
+      "ligada_por": "A08_contextos_cuidado=terapia"
+    },
+    {
+      "id": "casa",
+      "titulo": "Casa e cuidadores",
+      "ligada_por": "A08_contextos_cuidado=casa"
+    },
+    {
+      "id": "crise",
+      "titulo": "Momentos de crise",
+      "ligada_por": "A08_contextos_cuidado=crise"
+    },
+    {
+      "id": "opcional_sensivel",
+      "titulo": "Saúde (opcional)",
+      "ligada_por": "X00_quer_saude=sim"
+    }
+  ],
+  "perguntas": [
+    {
+      "id": "AU01_criado_em",
+      "secao": "automatico",
+      "tipo": "auto",
+      "texto_eu": "Data de criação do perfil",
+      "texto_familia": "Data de criação do perfil",
+      "opcoes": [],
+      "permite_outro": false,
+      "showIf": null,
+      "obrigatoria": false,
+      "sensivel": false,
+      "visibilidade_padrao": [],
+      "faixa_etaria": [
+        "crianca",
+        "adolescente",
+        "adulto"
+      ],
+      "derivacao": "agora() ao salvar a 1a resposta"
+    },
+    {
+      "id": "AU02_atualizado_em",
+      "secao": "automatico",
+      "tipo": "auto",
+      "texto_eu": "Data da última alteração",
+      "texto_familia": "Data da última alteração",
+      "opcoes": [],
+      "permite_outro": false,
+      "showIf": null,
+      "obrigatoria": false,
+      "sensivel": false,
+      "visibilidade_padrao": [],
+      "faixa_etaria": [
+        "crianca",
+        "adolescente",
+        "adulto"
+      ],
+      "derivacao": "agora() a cada salvamento automático"
+    },
+    {
+      "id": "AU03_respondente",
+      "secao": "automatico",
+      "tipo": "auto",
+      "texto_eu": "Conta que está respondendo (id e nome)",
+      "texto_familia": "Conta que está respondendo (id e nome)",
+      "opcoes": [],
+      "permite_outro": false,
+      "showIf": null,
+      "obrigatoria": false,
+      "sensivel": false,
+      "visibilidade_padrao": [],
+      "faixa_etaria": [
+        "crianca",
+        "adolescente",
+        "adulto"
+      ],
+      "derivacao": "sessão Supabase Auth"
+    },
+    {
+      "id": "AU04_modo",
+      "secao": "automatico",
+      "tipo": "auto",
+      "texto_eu": "Modo de resposta: eu | eu_com_ajuda | familia",
+      "texto_familia": "Modo de resposta: eu | eu_com_ajuda | familia",
+      "opcoes": [],
+      "permite_outro": false,
+      "showIf": null,
+      "obrigatoria": false,
+      "sensivel": false,
+      "visibilidade_padrao": [],
+      "faixa_etaria": [
+        "crianca",
+        "adolescente",
+        "adulto"
+      ],
+      "derivacao": "valor de A01_quem_responde"
+    },
+    {
+      "id": "AU05_faixa_etaria",
+      "secao": "automatico",
+      "tipo": "auto",
+      "texto_eu": "crianca (<12) | adolescente (12-17) | adulto (18+)",
+      "texto_familia": "crianca (<12) | adolescente (12-17) | adulto (18+)",
+      "opcoes": [],
+      "permite_outro": false,
+      "showIf": null,
+      "obrigatoria": false,
+      "sensivel": false,
+      "visibilidade_padrao": [],
+      "faixa_etaria": [
+        "crianca",
+        "adolescente",
+        "adulto"
+      ],
+      "derivacao": "valor de A04_faixa"
+    },
+    {
+      "id": "AU06_dono",
+      "secao": "automatico",
+      "tipo": "auto",
+      "texto_eu": "Quem controla o perfil: pessoa | responsavel",
+      "texto_familia": "Quem controla o perfil: pessoa | responsavel",
+      "opcoes": [],
+      "permite_outro": false,
+      "showIf": null,
+      "obrigatoria": false,
+      "sensivel": false,
+      "visibilidade_padrao": [],
+      "faixa_etaria": [
+        "crianca",
+        "adolescente",
+        "adulto"
+      ],
+      "derivacao": "adulto -> pessoa; crianca/adolescente -> responsavel; adulto + A06='nao_consegue' -> responsavel_apoio (marcado e revisável)"
+    },
+    {
+      "id": "AU07_secoes_ativas",
+      "secao": "automatico",
+      "tipo": "auto",
+      "texto_eu": "Lista de seções ligadas",
+      "texto_familia": "Lista de seções ligadas",
+      "opcoes": [],
+      "permite_outro": false,
+      "showIf": null,
+      "obrigatoria": false,
+      "sensivel": false,
+      "visibilidade_padrao": [],
+      "faixa_etaria": [
+        "crianca",
+        "adolescente",
+        "adulto"
+      ],
+      "derivacao": "nucleo + contextos marcados em A07/A08 + opcional se X00='sim'"
+    },
+    {
+      "id": "AU08_usou_ouvir",
+      "secao": "automatico",
+      "tipo": "auto",
+      "texto_eu": "Se o botão Ouvir foi usado (contagem)",
+      "texto_familia": "Se o botão Ouvir foi usado (contagem)",
+      "opcoes": [],
+      "permite_outro": false,
+      "showIf": null,
+      "obrigatoria": false,
+      "sensivel": false,
+      "visibilidade_padrao": [],
+      "faixa_etaria": [
+        "crianca",
+        "adolescente",
+        "adulto"
+      ],
+      "derivacao": "evento do botão Ouvir"
+    },
+    {
+      "id": "AU09_nivel_leitura",
+      "secao": "automatico",
+      "tipo": "auto",
+      "texto_eu": "padrao | infantil",
+      "texto_familia": "padrao | infantil",
+      "opcoes": [],
+      "permite_outro": false,
+      "showIf": null,
+      "obrigatoria": false,
+      "sensivel": false,
+      "visibilidade_padrao": [],
+      "faixa_etaria": [
+        "crianca",
+        "adolescente",
+        "adulto"
+      ],
+      "derivacao": "crianca -> infantil (usa texto_eu_infantil quando existir)"
+    },
+    {
+      "id": "AU10_consentimento",
+      "secao": "automatico",
+      "tipo": "auto",
+      "texto_eu": "Registro do consentimento do responsável (conta, data, versão do termo)",
+      "texto_familia": "Registro do consentimento do responsável (conta, data, versão do termo)",
+      "opcoes": [],
+      "permite_outro": false,
+      "showIf": null,
+      "obrigatoria": false,
+      "sensivel": false,
+      "visibilidade_padrao": [],
+      "faixa_etaria": [
+        "crianca",
+        "adolescente",
+        "adulto"
+      ],
+      "derivacao": "resposta de A05_consentimento"
+    },
+    {
+      "id": "AU11_status_aprovacao",
+      "secao": "automatico",
+      "tipo": "auto",
+      "texto_eu": "rascunho | aguardando_pessoa | aprovado | pessoa_nao_pode_revisar",
+      "texto_familia": "rascunho | aguardando_pessoa | aprovado | pessoa_nao_pode_revisar",
+      "opcoes": [],
+      "permite_outro": false,
+      "showIf": null,
+      "obrigatoria": false,
+      "sensivel": false,
+      "visibilidade_padrao": [],
+      "faixa_etaria": [
+        "crianca",
+        "adolescente",
+        "adulto"
+      ],
+      "derivacao": "tela de resumo + A06"
+    },
+    {
+      "id": "AU12_versao_questionario",
+      "secao": "automatico",
+      "tipo": "auto",
+      "texto_eu": "Versão do esquema usada",
+      "texto_familia": "Versão do esquema usada",
+      "opcoes": [],
+      "permite_outro": false,
+      "showIf": null,
+      "obrigatoria": false,
+      "sensivel": false,
+      "visibilidade_padrao": [],
+      "faixa_etaria": [
+        "crianca",
+        "adolescente",
+        "adulto"
+      ],
+      "derivacao": "constante do arquivo JSON"
+    },
+    {
+      "id": "AU13_tempo_gasto",
+      "secao": "automatico",
+      "tipo": "auto",
+      "texto_eu": "Tempo total gasto respondendo",
+      "texto_familia": "Tempo total gasto respondendo",
+      "opcoes": [],
+      "permite_outro": false,
+      "showIf": null,
+      "obrigatoria": false,
+      "sensivel": false,
+      "visibilidade_padrao": [],
+      "faixa_etaria": [
+        "crianca",
+        "adolescente",
+        "adulto"
+      ],
+      "derivacao": "soma dos intervalos ativos"
+    },
+    {
+      "id": "A01_quem_responde",
+      "secao": "abertura",
+      "tipo": "unica",
+      "texto_eu": "Quem está respondendo?",
+      "texto_familia": "Quem está respondendo?",
+      "opcoes": [
+        {
+          "valor": "eu",
+          "rotulo": "Só eu",
+          "pictograma": {
+            "busca_arasaac_pt": "pessoa"
+          }
+        },
+        {
+          "valor": "eu_com_ajuda",
+          "rotulo": "Eu, com ajuda",
+          "pictograma": {
+            "busca_arasaac_pt": "ajudar"
+          }
+        },
+        {
+          "valor": "familia",
+          "rotulo": "Família, no lugar da pessoa",
+          "pictograma": {
+            "busca_arasaac_pt": "família"
+          }
+        }
+      ],
+      "permite_outro": false,
+      "showIf": null,
+      "obrigatoria": true,
+      "sensivel": false,
+      "visibilidade_padrao": [],
+      "faixa_etaria": [
+        "crianca",
+        "adolescente",
+        "adulto"
+      ],
+      "permite_nao_sei": true,
+      "permite_pular": false,
+      "conta_no_contador": false,
+      "tempo_estimado_seg": 20,
+      "nota": "Define AU04_modo. eu/eu_com_ajuda usam texto_eu; familia usa texto_familia."
+    },
+    {
+      "id": "A11_como_prefere",
+      "secao": "abertura",
+      "tipo": "unica",
+      "texto_eu": "Você prefere ler, ouvir ou ver figuras?",
+      "texto_familia": "Você prefere ler, ouvir ou ver figuras?",
+      "texto_eu_infantil": "Você quer ler, ouvir ou ver figuras?",
+      "texto_curto": "Ler, ouvir ou figuras?",
+      "texto_curto_familia": "Ler, ouvir ou figuras?",
+      "opcoes": [
+        {
+          "valor": "ler",
+          "rotulo": "Lendo",
+          "texto_curto": "Ler",
+          "pictograma": {
+            "busca_arasaac_pt": "ler"
+          }
+        },
+        {
+          "valor": "ouvir",
+          "rotulo": "Ouvindo em voz alta",
+          "texto_curto": "Ouvir",
+          "pictograma": {
+            "busca_arasaac_pt": "ouvir"
+          }
+        },
+        {
+          "valor": "figuras",
+          "rotulo": "Com figuras",
+          "texto_curto": "Figuras",
+          "pictograma": {
+            "busca_arasaac_pt": "desenho"
+          }
+        }
+      ],
+      "permite_outro": false,
+      "showIf": null,
+      "obrigatoria": false,
+      "sensivel": false,
+      "visibilidade_padrao": [],
+      "faixa_etaria": [
+        "crianca",
+        "adolescente",
+        "adulto"
+      ],
+      "permite_nao_sei": true,
+      "permite_pular": true,
+      "conta_no_contador": false,
+      "tempo_estimado_seg": 15,
+      "nota": "Camada 2: vira Prefs.modoLeitura (mesmos valores). Sobrescreve o preset."
+    },
+    {
+      "id": "A12_texto",
+      "secao": "abertura",
+      "tipo": "unica",
+      "texto_eu": "Você prefere textos curtos ou completos?",
+      "texto_familia": "Você prefere textos curtos ou completos?",
+      "texto_eu_infantil": "Você prefere textos curtos ou completos?",
+      "texto_curto": "Texto curto ou completo?",
+      "texto_curto_familia": "Texto curto ou completo?",
+      "opcoes": [
+        {
+          "valor": "curto",
+          "rotulo": "Curtos, só o principal",
+          "texto_curto": "Curto",
+          "pictograma": {
+            "busca_arasaac_pt": "curto"
+          }
+        },
+        {
+          "valor": "completo",
+          "rotulo": "Completos, com mais detalhes",
+          "texto_curto": "Completo",
+          "pictograma": {
+            "busca_arasaac_pt": "longo"
+          }
+        }
+      ],
+      "permite_outro": false,
+      "showIf": null,
+      "obrigatoria": false,
+      "sensivel": false,
+      "visibilidade_padrao": [],
+      "faixa_etaria": [
+        "crianca",
+        "adolescente",
+        "adulto"
+      ],
+      "permite_nao_sei": true,
+      "permite_pular": true,
+      "conta_no_contador": false,
+      "tempo_estimado_seg": 10,
+      "nota": "Camada 2: curto -> Prefs.textoCurto=true; completo -> false. Valor 'completo' de propósito: evita termo proibido pela regra 6."
+    },
+    {
+      "id": "A13_ritmo",
+      "secao": "abertura",
+      "tipo": "unica",
+      "texto_eu": "Quer pausas para descansar?",
+      "texto_familia": "Quer pausas para descansar?",
+      "texto_eu_infantil": "Quer pausas para descansar?",
+      "texto_curto": "Quer pausas para descansar?",
+      "texto_curto_familia": "Quer pausas para descansar?",
+      "opcoes": [
+        {
+          "valor": "com_pausas",
+          "rotulo": "Com pausas para descansar",
+          "texto_curto": "Sim, com pausas",
+          "pictograma": {
+            "busca_arasaac_pt": "descansar"
+          }
+        },
+        {
+          "valor": "tudo_bem",
+          "rotulo": "Tudo bem seguir sem pausas",
+          "texto_curto": "Sem pausas, tudo bem",
+          "pictograma": {
+            "busca_arasaac_pt": "continuar"
+          }
+        }
+      ],
+      "permite_outro": false,
+      "showIf": null,
+      "obrigatoria": false,
+      "sensivel": false,
+      "visibilidade_padrao": [],
+      "faixa_etaria": [
+        "crianca",
+        "adolescente",
+        "adulto"
+      ],
+      "permite_nao_sei": true,
+      "permite_pular": true,
+      "conta_no_contador": false,
+      "tempo_estimado_seg": 10,
+      "nota": "Camada 2: com_pausas -> Prefs.pausaACada (valor do preset); tudo_bem -> null."
+    },
+    {
+      "id": "A02_relacao_ajudante",
+      "secao": "abertura",
+      "tipo": "unica",
+      "texto_eu": "Quem está me ajudando?",
+      "texto_familia": "Qual é a sua relação com a pessoa?",
+      "opcoes": [
+        {
+          "valor": "mae_pai",
+          "rotulo": "Mãe ou pai",
+          "pictograma": {
+            "busca_arasaac_pt": "pais"
+          }
+        },
+        {
+          "valor": "avo",
+          "rotulo": "Avó ou avô",
+          "pictograma": {
+            "busca_arasaac_pt": "avós"
+          }
+        },
+        {
+          "valor": "irmao",
+          "rotulo": "Irmã ou irmão",
+          "pictograma": {
+            "busca_arasaac_pt": "irmãos"
+          }
+        },
+        {
+          "valor": "outro_familiar",
+          "rotulo": "Outro familiar",
+          "pictograma": {
+            "busca_arasaac_pt": "família"
+          }
+        },
+        {
+          "valor": "cuidador_prof",
+          "rotulo": "Cuidador ou profissional",
+          "pictograma": {
+            "busca_arasaac_pt": "cuidador"
+          }
+        }
+      ],
+      "permite_outro": false,
+      "showIf": {
+        "campo": "A01_quem_responde",
+        "op": "em",
+        "valor": [
+          "eu_com_ajuda",
+          "familia"
+        ]
+      },
+      "obrigatoria": true,
+      "sensivel": false,
+      "visibilidade_padrao": [],
+      "faixa_etaria": [
+        "crianca",
+        "adolescente",
+        "adulto"
+      ],
+      "permite_nao_sei": true,
+      "permite_pular": false,
+      "conta_no_contador": false,
+      "tempo_estimado_seg": 15
+    },
+    {
+      "id": "A03_nome",
+      "secao": "abertura",
+      "tipo": "texto_curto",
+      "texto_eu": "Meu nome ou apelido",
+      "texto_familia": "Nome ou apelido da pessoa",
+      "opcoes": [],
+      "permite_outro": false,
+      "showIf": null,
+      "obrigatoria": true,
+      "sensivel": false,
+      "visibilidade_padrao": [
+        "professor",
+        "saude",
+        "terapeuta",
+        "trabalho",
+        "lazer",
+        "cuidador",
+        "familia"
+      ],
+      "faixa_etaria": [
+        "crianca",
+        "adolescente",
+        "adulto"
+      ],
+      "permite_nao_sei": true,
+      "permite_pular": false,
+      "conta_no_contador": false,
+      "tempo_estimado_seg": 20,
+      "perfil_titulo": "Meu nome",
+      "nota": "Substitui [nome] em texto_familia e no perfil."
+    },
+    {
+      "id": "A04_faixa",
+      "secao": "abertura",
+      "tipo": "unica",
+      "texto_eu": "Minha idade",
+      "texto_familia": "Qual é a idade de [nome]?",
+      "opcoes": [
+        {
+          "valor": "crianca",
+          "rotulo": "Até 11 anos",
+          "pictograma": {
+            "busca_arasaac_pt": "criança"
+          }
+        },
+        {
+          "valor": "adolescente",
+          "rotulo": "12 a 17 anos",
+          "pictograma": {
+            "busca_arasaac_pt": "adolescente"
+          }
+        },
+        {
+          "valor": "adulto",
+          "rotulo": "18 anos ou mais",
+          "pictograma": {
+            "busca_arasaac_pt": "adulto"
+          }
+        }
+      ],
+      "permite_outro": false,
+      "showIf": null,
+      "obrigatoria": true,
+      "sensivel": false,
+      "visibilidade_padrao": [],
+      "faixa_etaria": [
+        "crianca",
+        "adolescente",
+        "adulto"
+      ],
+      "permite_nao_sei": true,
+      "permite_pular": false,
+      "conta_no_contador": false,
+      "tempo_estimado_seg": 15,
+      "nota": "Decisão de design: faixa em vez de data de nascimento (minimiza dados). Gera AU05."
+    },
+    {
+      "id": "A05_consentimento",
+      "secao": "abertura",
+      "tipo": "unica",
+      "texto_eu": "Chame um adulto responsável para esta parte.",
+      "texto_familia": "Você é responsável legal por [nome] e autoriza guardar estes dados? Só vê quem você liberar.",
+      "opcoes": [
+        {
+          "valor": "autorizo",
+          "rotulo": "Sim, autorizo",
+          "pictograma": {
+            "busca_arasaac_pt": "sim"
+          }
+        },
+        {
+          "valor": "nao_agora",
+          "rotulo": "Agora não",
+          "pictograma": {
+            "busca_arasaac_pt": "não"
+          }
+        }
+      ],
+      "permite_outro": false,
+      "showIf": {
+        "campo": "A04_faixa",
+        "op": "em",
+        "valor": [
+          "crianca"
+        ]
+      },
+      "obrigatoria": true,
+      "sensivel": false,
+      "visibilidade_padrao": [],
+      "faixa_etaria": [
+        "crianca",
+        "adolescente",
+        "adulto"
+      ],
+      "permite_nao_sei": true,
+      "permite_pular": false,
+      "conta_no_contador": false,
+      "tempo_estimado_seg": 30,
+      "nota": "LGPD art. 14 §1º. Sempre exibida em texto_familia e destacada; exige conta do responsável logada. 'nao_agora' encerra sem salvar."
+    },
+    {
+      "id": "A06_concordancia_adulto",
+      "secao": "abertura",
+      "tipo": "unica",
+      "texto_eu": "",
+      "texto_familia": "[nome] autorizou você a montar este perfil? Vale qualquer jeito: fala, escrita, CAA, gesto ou figura.",
+      "texto_curto": "[nome] autorizou este perfil?",
+      "texto_curto_familia": "[nome] autorizou este perfil?",
+      "opcoes": [
+        {
+          "valor": "sim",
+          "rotulo": "Sim, autorizou",
+          "texto_curto": "Sim, autorizou",
+          "pictograma": {
+            "busca_arasaac_pt": "sim"
+          }
+        },
+        {
+          "valor": "nao_consegue",
+          "rotulo": "Não conseguiu autorizar, mesmo com apoio",
+          "texto_curto": "Não conseguiu, mesmo com apoio",
+          "pictograma": {
+            "busca_arasaac_pt": "pensar"
+          }
+        },
+        {
+          "valor": "nao_perguntado",
+          "rotulo": "Ainda não perguntamos",
+          "texto_curto": "Ainda não perguntamos",
+          "pictograma": {
+            "busca_arasaac_pt": "pergunta"
+          }
+        }
+      ],
+      "permite_outro": false,
+      "showIf": {
+        "todos": [
+          {
+            "campo": "A04_faixa",
+            "op": "em",
+            "valor": [
+              "adulto"
+            ]
+          },
+          {
+            "campo": "A01_quem_responde",
+            "op": "em",
+            "valor": [
+              "familia"
+            ]
+          }
+        ]
+      },
+      "obrigatoria": true,
+      "sensivel": false,
+      "visibilidade_padrao": [],
+      "faixa_etaria": [
+        "adulto"
+      ],
+      "permite_nao_sei": true,
+      "permite_pular": false,
+      "conta_no_contador": false,
+      "tempo_estimado_seg": 20,
+      "nota": "nao_perguntado -> AU11=aguardando_pessoa e perfil não pode ser compartilhado até a pessoa aprovar. nao_consegue -> perfil marcado 'não autorizado pela pessoa' e sem compartilhar (regra 1). sim -> A06a registra o meio usado."
+    },
+    {
+      "id": "A06a_meio_autorizacao",
+      "secao": "abertura",
+      "tipo": "multipla",
+      "texto_eu": "",
+      "texto_familia": "Como [nome] mostrou que autoriza? Pode marcar mais de um.",
+      "texto_curto": "Como [nome] autorizou?",
+      "texto_curto_familia": "Como [nome] autorizou?",
+      "opcoes": [
+        {
+          "valor": "fala",
+          "rotulo": "Falando",
+          "texto_curto": "Falando",
+          "pictograma": {
+            "busca_arasaac_pt": "falar"
+          }
+        },
+        {
+          "valor": "escrita",
+          "rotulo": "Escrevendo ou digitando",
+          "texto_curto": "Escrevendo",
+          "pictograma": {
+            "busca_arasaac_pt": "escrever"
+          }
+        },
+        {
+          "valor": "caa",
+          "rotulo": "Com CAA (app ou prancha)",
+          "texto_curto": "Com CAA",
+          "pictograma": {
+            "busca_arasaac_pt": "comunicador"
+          }
+        },
+        {
+          "valor": "gesto",
+          "rotulo": "Com um gesto ou sinal",
+          "texto_curto": "Gesto ou sinal",
+          "pictograma": {
+            "busca_arasaac_pt": "língua gestual"
+          }
+        },
+        {
+          "valor": "figuras",
+          "rotulo": "Escolhendo uma figura na tela",
+          "texto_curto": "Escolhendo uma figura",
+          "pictograma": {
+            "busca_arasaac_pt": "escolher"
+          }
+        }
+      ],
+      "permite_outro": true,
+      "showIf": {
+        "campo": "A06_concordancia_adulto",
+        "op": "igual",
+        "valor": "sim"
+      },
+      "obrigatoria": true,
+      "sensivel": false,
+      "visibilidade_padrao": [],
+      "faixa_etaria": [
+        "adulto"
+      ],
+      "permite_nao_sei": false,
+      "permite_pular": false,
+      "conta_no_contador": false,
+      "tempo_estimado_seg": 20,
+      "nota": "Regra 1: registra o meio da autorização da pessoa. 'Não conseguiu autorizar' fica em A06 (nao_consegue)."
+    },
+    {
+      "id": "A07_contextos_fazer",
+      "secao": "abertura",
+      "tipo": "multipla",
+      "texto_eu": "Onde eu quero usar meu perfil: aprender e fazer",
+      "texto_familia": "Onde o perfil vai ajudar [nome]: aprender e fazer",
+      "opcoes": [
+        {
+          "valor": "escola",
+          "rotulo": "Escola ou estudo",
+          "pictograma": {
+            "busca_arasaac_pt": "escola"
+          }
+        },
+        {
+          "valor": "trabalho",
+          "rotulo": "Trabalho",
+          "pictograma": {
+            "busca_arasaac_pt": "trabalhar"
+          },
+          "showIf": {
+            "campo": "A04_faixa",
+            "op": "em",
+            "valor": [
+              "adolescente",
+              "adulto"
+            ]
+          }
+        },
+        {
+          "valor": "lazer",
+          "rotulo": "Esporte ou lazer",
+          "pictograma": {
+            "busca_arasaac_pt": "futebol"
+          }
+        },
+        {
+          "valor": "nenhum",
+          "rotulo": "Nenhum destes",
+          "pictograma": {
+            "busca_arasaac_pt": "nada"
+          }
+        }
+      ],
+      "permite_outro": false,
+      "showIf": null,
+      "obrigatoria": true,
+      "sensivel": false,
+      "visibilidade_padrao": [],
+      "faixa_etaria": [
+        "crianca",
+        "adolescente",
+        "adulto"
+      ],
+      "permite_nao_sei": true,
+      "permite_pular": false,
+      "conta_no_contador": false,
+      "tempo_estimado_seg": 20
+    },
+    {
+      "id": "A08_contextos_cuidado",
+      "secao": "abertura",
+      "tipo": "multipla",
+      "texto_eu": "Onde eu quero usar meu perfil: cuidado",
+      "texto_familia": "Onde o perfil vai ajudar [nome]: cuidado",
+      "opcoes": [
+        {
+          "valor": "saude",
+          "rotulo": "Saúde e consultas",
+          "pictograma": {
+            "busca_arasaac_pt": "médico"
+          }
+        },
+        {
+          "valor": "terapia",
+          "rotulo": "Terapia",
+          "pictograma": {
+            "busca_arasaac_pt": "psicólogo"
+          }
+        },
+        {
+          "valor": "casa",
+          "rotulo": "Casa e cuidadores",
+          "pictograma": {
+            "busca_arasaac_pt": "casa"
+          }
+        },
+        {
+          "valor": "crise",
+          "rotulo": "Momentos de crise",
+          "pictograma": {
+            "busca_arasaac_pt": "ajuda"
+          }
+        },
+        {
+          "valor": "nenhum",
+          "rotulo": "Nenhum destes",
+          "pictograma": {
+            "busca_arasaac_pt": "nada"
+          }
+        }
+      ],
+      "permite_outro": false,
+      "showIf": null,
+      "obrigatoria": true,
+      "sensivel": false,
+      "visibilidade_padrao": [],
+      "faixa_etaria": [
+        "crianca",
+        "adolescente",
+        "adulto"
+      ],
+      "permite_nao_sei": true,
+      "permite_pular": false,
+      "conta_no_contador": false,
+      "tempo_estimado_seg": 20,
+      "nota": "Ao fim de A08 a tela mostra: 'Seu perfil tem N perguntas. Cerca de M minutos. Dá para parar e continuar depois.'"
+    },
+    {
+      "id": "A09_condicao",
+      "secao": "abertura",
+      "tipo": "multipla",
+      "texto_eu": "Quer contar alguma destas condições? Só adapta as perguntas. Só aparece no perfil se você quiser.",
+      "texto_familia": "Quer contar alguma condição de [nome]? Só adapta as perguntas. Só aparece no perfil se vocês quiserem.",
+      "texto_eu_infantil": "Quer contar se é autista, tem TDAH ou outra coisa? Pode pular. Seu adulto pode ajudar.",
+      "texto_curto": "Alguma condição? Para adaptar o questionário",
+      "texto_curto_familia": "Condição de [nome]? Para adaptar o questionário",
+      "opcoes": [
+        {
+          "valor": "autismo",
+          "rotulo": "Sou autista",
+          "texto_curto": "Autismo",
+          "pictograma": {
+            "busca_arasaac_pt": "autismo"
+          },
+          "rotulo_familia": "É autista"
+        },
+        {
+          "valor": "tdah",
+          "rotulo": "Tenho TDAH",
+          "texto_curto": "TDAH",
+          "pictograma": {
+            "busca_arasaac_pt": "atenção"
+          },
+          "rotulo_familia": "Tem TDAH"
+        },
+        {
+          "valor": "dislexia",
+          "rotulo": "Tenho dislexia",
+          "texto_curto": "Dislexia",
+          "pictograma": {
+            "busca_arasaac_pt": "dislexia"
+          },
+          "rotulo_familia": "Tem dislexia"
+        },
+        {
+          "valor": "outra_neurodivergencia",
+          "rotulo": "Tenho outra neurodivergência",
+          "texto_curto": "Outra neurodivergência",
+          "pictograma": {
+            "busca_arasaac_pt": "cérebro"
+          },
+          "rotulo_familia": "Tem outra neurodivergência"
+        },
+        {
+          "valor": "deficiencia_visual",
+          "rotulo": "Tenho deficiência visual",
+          "texto_curto": "Deficiência visual",
+          "pictograma": {
+            "busca_arasaac_pt": "cego"
+          },
+          "rotulo_familia": "Tem deficiência visual"
+        },
+        {
+          "valor": "deficiencia_auditiva",
+          "rotulo": "Tenho deficiência auditiva",
+          "texto_curto": "Deficiência auditiva",
+          "pictograma": {
+            "busca_arasaac_pt": "surdo"
+          },
+          "rotulo_familia": "Tem deficiência auditiva"
+        },
+        {
+          "valor": "deficiencia_fisica",
+          "rotulo": "Tenho deficiência física",
+          "texto_curto": "Deficiência física",
+          "pictograma": {
+            "busca_arasaac_pt": "cadeira de rodas"
+          },
+          "rotulo_familia": "Tem deficiência física"
+        },
+        {
+          "valor": "deficiencia_intelectual",
+          "rotulo": "Tenho deficiência intelectual",
+          "texto_curto": "Deficiência intelectual",
+          "pictograma": {
+            "busca_arasaac_pt": "cérebro"
+          },
+          "rotulo_familia": "Tem deficiência intelectual"
+        },
+        {
+          "valor": "prefiro_nao_dizer",
+          "rotulo": "Prefiro não dizer",
+          "texto_curto": "Prefiro não dizer",
+          "pictograma": {
+            "busca_arasaac_pt": "segredo"
+          },
+          "exclusiva": true
+        }
+      ],
+      "permite_outro": true,
+      "showIf": null,
+      "obrigatoria": false,
+      "sensivel": true,
+      "visibilidade_padrao": [],
+      "faixa_etaria": [
+        "crianca",
+        "adolescente",
+        "adulto"
+      ],
+      "permite_nao_sei": true,
+      "permite_pular": true,
+      "conta_no_contador": false,
+      "tempo_estimado_seg": 25,
+      "nota": "Regra 4: opcional, só adapta o questionário (presets de docs/arquitetura.md §4.2). Não vai para o perfil, a não ser que A10 = mostrar. 'exclusiva': marcar desmarca as outras."
+    },
+    {
+      "id": "A10_mostrar_condicao",
+      "secao": "abertura",
+      "tipo": "unica",
+      "texto_eu": "Mostrar sua condição no seu perfil? Se não, só adapta as perguntas.",
+      "texto_familia": "Mostrar a condição no perfil de [nome]? Se não, só adapta as perguntas.",
+      "texto_eu_infantil": "Mostrar o que você marcou no seu perfil? Se não, fica só no app.",
+      "texto_curto": "Mostrar no meu perfil?",
+      "texto_curto_familia": "Mostrar no perfil de [nome]?",
+      "opcoes": [
+        {
+          "valor": "so_adaptar",
+          "rotulo": "Não, só para adaptar",
+          "texto_curto": "Não, só para adaptar",
+          "pictograma": {
+            "busca_arasaac_pt": "cadeado"
+          }
+        },
+        {
+          "valor": "mostrar",
+          "rotulo": "Sim, e eu escolho quem vê",
+          "texto_curto": "Sim, pode aparecer",
+          "pictograma": {
+            "busca_arasaac_pt": "mostrar"
+          },
+          "rotulo_familia": "Sim, e vocês escolhem quem vê"
+        }
+      ],
+      "permite_outro": false,
+      "showIf": {
+        "campo": "A09_condicao",
+        "op": "inclui_algum",
+        "valor": [
+          "autismo",
+          "tdah",
+          "dislexia",
+          "outra_neurodivergencia",
+          "deficiencia_visual",
+          "deficiencia_auditiva",
+          "deficiencia_fisica",
+          "deficiencia_intelectual",
+          "_outro"
+        ]
+      },
+      "obrigatoria": false,
+      "sensivel": true,
+      "visibilidade_padrao": [],
+      "faixa_etaria": [
+        "crianca",
+        "adolescente",
+        "adulto"
+      ],
+      "permite_nao_sei": true,
+      "permite_pular": true,
+      "conta_no_contador": false,
+      "valor_padrao": "so_adaptar",
+      "tempo_estimado_seg": 15,
+      "nota": "Regra 4: padrão so_adaptar. 'mostrar' não libera para nenhum papel; a seção de diagnóstico segue desligada para todos até o dono escolher quem vê."
+    },
+    {
+      "id": "N01_gosto",
+      "secao": "nucleo",
+      "bloco": "essencial",
+      "tipo": "multipla",
+      "texto_eu": "Coisas que eu gosto",
+      "texto_familia": "Coisas que [nome] gosta",
+      "texto_curto": "Do que eu gosto",
+      "texto_curto_familia": "Do que [nome] gosta",
+      "opcoes": [
+        {
+          "valor": "jogos",
+          "rotulo": "Jogos e videogame",
+          "texto_curto": "Jogos e videogame",
+          "pictograma": {
+            "busca_arasaac_pt": "videogame"
+          }
+        },
+        {
+          "valor": "artes",
+          "rotulo": "Desenhar e artes",
+          "texto_curto": "Desenho e artes",
+          "pictograma": {
+            "busca_arasaac_pt": "desenhar"
+          }
+        },
+        {
+          "valor": "musica",
+          "rotulo": "Música",
+          "texto_curto": "Música",
+          "pictograma": {
+            "busca_arasaac_pt": "música"
+          }
+        },
+        {
+          "valor": "natureza",
+          "rotulo": "Animais e natureza",
+          "texto_curto": "Animais e natureza",
+          "pictograma": {
+            "busca_arasaac_pt": "animais"
+          }
+        },
+        {
+          "valor": "movimento",
+          "rotulo": "Esportes e movimento",
+          "texto_curto": "Esportes e movimento",
+          "pictograma": {
+            "busca_arasaac_pt": "correr"
+          }
+        }
+      ],
+      "permite_outro": true,
+      "showIf": null,
+      "obrigatoria": false,
+      "sensivel": false,
+      "visibilidade_padrao": [
+        "professor",
+        "saude",
+        "terapeuta",
+        "trabalho",
+        "lazer",
+        "cuidador",
+        "familia"
+      ],
+      "faixa_etaria": [
+        "crianca",
+        "adolescente",
+        "adulto"
+      ],
+      "permite_nao_sei": true,
+      "permite_pular": true,
+      "conta_no_contador": true,
+      "tempo_estimado_seg": 35,
+      "perfil_titulo": "Coisas que eu gosto"
+    },
+    {
+      "id": "N02_admiram",
+      "secao": "nucleo",
+      "bloco": "mais_sobre_mim",
+      "tipo": "multipla",
+      "texto_eu": "O que as pessoas admiram em mim",
+      "texto_familia": "O que vocês admiram em [nome]",
+      "texto_curto": "O que admiram em mim",
+      "texto_curto_familia": "O que admiram em [nome]",
+      "opcoes": [
+        {
+          "valor": "memoria",
+          "rotulo": "Minha memória",
+          "texto_curto": "Memória",
+          "pictograma": {
+            "busca_arasaac_pt": "memória"
+          },
+          "rotulo_familia": "Memória"
+        },
+        {
+          "valor": "criatividade",
+          "rotulo": "Minha criatividade",
+          "texto_curto": "Criatividade",
+          "pictograma": {
+            "busca_arasaac_pt": "ideia"
+          },
+          "rotulo_familia": "Criatividade"
+        },
+        {
+          "valor": "honestidade",
+          "rotulo": "Minha honestidade",
+          "texto_curto": "Honestidade",
+          "pictograma": {
+            "busca_arasaac_pt": "verdade"
+          },
+          "rotulo_familia": "Honestidade"
+        },
+        {
+          "valor": "ajudar",
+          "rotulo": "Meu jeito de ajudar",
+          "texto_curto": "Jeito de ajudar",
+          "pictograma": {
+            "busca_arasaac_pt": "ajudar"
+          },
+          "rotulo_familia": "Jeito de ajudar"
+        },
+        {
+          "valor": "conhecimento",
+          "rotulo": "O que eu sei sobre o que gosto",
+          "texto_curto": "Saber muito do que gosto",
+          "pictograma": {
+            "busca_arasaac_pt": "saber"
+          },
+          "rotulo_familia": "O que sabe sobre o que gosta"
+        }
+      ],
+      "permite_outro": true,
+      "showIf": null,
+      "obrigatoria": false,
+      "sensivel": false,
+      "visibilidade_padrao": [
+        "professor",
+        "saude",
+        "terapeuta",
+        "trabalho",
+        "lazer",
+        "cuidador",
+        "familia"
+      ],
+      "faixa_etaria": [
+        "crianca",
+        "adolescente",
+        "adulto"
+      ],
+      "permite_nao_sei": true,
+      "permite_pular": true,
+      "conta_no_contador": true,
+      "tempo_estimado_seg": 35,
+      "perfil_titulo": "O que admiram em mim"
+    },
+    {
+      "id": "N03_comunico",
+      "secao": "nucleo",
+      "bloco": "essencial",
+      "tipo": "multipla",
+      "texto_eu": "Como eu me comunico melhor",
+      "texto_familia": "Como [nome] se comunica melhor",
+      "texto_curto": "Como eu me comunico",
+      "texto_curto_familia": "Como [nome] se comunica",
+      "opcoes": [
+        {
+          "valor": "falando",
+          "rotulo": "Falando",
+          "texto_curto": "Falando",
+          "pictograma": {
+            "busca_arasaac_pt": "falar"
+          }
+        },
+        {
+          "valor": "escrevendo",
+          "rotulo": "Escrevendo ou digitando",
+          "texto_curto": "Escrevendo ou digitando",
+          "pictograma": {
+            "busca_arasaac_pt": "escrever"
+          }
+        },
+        {
+          "valor": "figuras",
+          "rotulo": "Com figuras ou apontando",
+          "texto_curto": "Figuras ou apontando",
+          "pictograma": {
+            "busca_arasaac_pt": "apontar"
+          }
+        },
+        {
+          "valor": "gestos",
+          "rotulo": "Com gestos",
+          "texto_curto": "Gestos",
+          "pictograma": {
+            "busca_arasaac_pt": "língua gestual"
+          }
+        },
+        {
+          "valor": "sim_nao",
+          "rotulo": "Com perguntas de sim ou não",
+          "texto_curto": "Perguntas de sim ou não",
+          "pictograma": {
+            "busca_arasaac_pt": "sim"
+          }
+        }
+      ],
+      "permite_outro": true,
+      "showIf": null,
+      "obrigatoria": false,
+      "sensivel": false,
+      "visibilidade_padrao": [
+        "professor",
+        "saude",
+        "terapeuta",
+        "trabalho",
+        "lazer",
+        "cuidador",
+        "familia"
+      ],
+      "faixa_etaria": [
+        "crianca",
+        "adolescente",
+        "adulto"
+      ],
+      "permite_nao_sei": true,
+      "permite_pular": true,
+      "conta_no_contador": true,
+      "tempo_estimado_seg": 35,
+      "perfil_titulo": "Como eu me comunico"
+    },
+    {
+      "id": "N03a_caa",
+      "secao": "nucleo",
+      "bloco": "essencial",
+      "tipo": "texto_curto",
+      "texto_eu": "Qual app ou prancha eu uso?",
+      "texto_familia": "Qual app ou prancha [nome] usa?",
+      "texto_curto": "Meu app ou prancha",
+      "texto_curto_familia": "App ou prancha de [nome]",
+      "opcoes": [],
+      "permite_outro": false,
+      "showIf": {
+        "campo": "N03_comunico",
+        "op": "inclui_algum",
+        "valor": [
+          "figuras",
+          "gestos"
+        ]
+      },
+      "obrigatoria": false,
+      "sensivel": false,
+      "visibilidade_padrao": [
+        "professor",
+        "saude",
+        "terapeuta",
+        "trabalho",
+        "lazer",
+        "cuidador",
+        "familia"
+      ],
+      "faixa_etaria": [
+        "crianca",
+        "adolescente",
+        "adulto"
+      ],
+      "permite_nao_sei": true,
+      "permite_pular": true,
+      "conta_no_contador": false,
+      "tempo_estimado_seg": 20,
+      "aprofundamento_de": "N03_comunico",
+      "aviso_antes": "Mais 1 pergunta sobre isso",
+      "perfil_titulo": "Recurso de comunicação que eu uso"
+    },
+    {
+      "id": "N04_explicar",
+      "secao": "nucleo",
+      "bloco": "mais_sobre_mim",
+      "tipo": "multipla",
+      "texto_eu": "Como eu entendo melhor uma explicação",
+      "texto_familia": "Como [nome] entende melhor uma explicação",
+      "texto_curto": "Como eu entendo melhor",
+      "texto_curto_familia": "Como [nome] entende melhor",
+      "opcoes": [
+        {
+          "valor": "escrita",
+          "rotulo": "Por escrito",
+          "texto_curto": "Por escrito",
+          "pictograma": {
+            "busca_arasaac_pt": "escrever"
+          }
+        },
+        {
+          "valor": "figura",
+          "rotulo": "Com figura ou exemplo",
+          "texto_curto": "Figura ou exemplo",
+          "pictograma": {
+            "busca_arasaac_pt": "desenho"
+          }
+        },
+        {
+          "valor": "mostrar",
+          "rotulo": "Mostrando como se faz",
+          "texto_curto": "Mostrando como se faz",
+          "pictograma": {
+            "busca_arasaac_pt": "mostrar"
+          }
+        },
+        {
+          "valor": "um_passo",
+          "rotulo": "Uma coisa de cada vez",
+          "texto_curto": "Uma coisa por vez",
+          "pictograma": {
+            "busca_arasaac_pt": "um"
+          }
+        },
+        {
+          "valor": "devagar",
+          "rotulo": "Falando devagar e repetindo",
+          "texto_curto": "Devagar e repetindo",
+          "pictograma": {
+            "busca_arasaac_pt": "devagar"
+          }
+        }
+      ],
+      "permite_outro": true,
+      "showIf": null,
+      "obrigatoria": false,
+      "sensivel": false,
+      "visibilidade_padrao": [
+        "professor",
+        "saude",
+        "terapeuta",
+        "trabalho",
+        "lazer",
+        "cuidador",
+        "familia"
+      ],
+      "faixa_etaria": [
+        "crianca",
+        "adolescente",
+        "adulto"
+      ],
+      "permite_nao_sei": true,
+      "permite_pular": true,
+      "conta_no_contador": true,
+      "tempo_estimado_seg": 35,
+      "texto_eu_infantil": "Como eu entendo uma explicação",
+      "perfil_titulo": "Como me explicar algo"
+    },
+    {
+      "id": "N05_incomoda",
+      "secao": "nucleo",
+      "bloco": "essencial",
+      "tipo": "multipla",
+      "texto_eu": "O que me incomoda muito",
+      "texto_familia": "O que incomoda muito [nome]",
+      "texto_curto": "O que me incomoda",
+      "texto_curto_familia": "O que incomoda [nome]",
+      "opcoes": [
+        {
+          "valor": "barulho",
+          "rotulo": "Barulho",
+          "texto_curto": "Barulho",
+          "pictograma": {
+            "busca_arasaac_pt": "ruidoso"
+          }
+        },
+        {
+          "valor": "luz",
+          "rotulo": "Luz forte",
+          "texto_curto": "Luz forte",
+          "pictograma": {
+            "busca_arasaac_pt": "luz"
+          }
+        },
+        {
+          "valor": "cheiro",
+          "rotulo": "Cheiros",
+          "texto_curto": "Cheiros",
+          "pictograma": {
+            "busca_arasaac_pt": "cheirar"
+          }
+        },
+        {
+          "valor": "toque",
+          "rotulo": "Toque sem avisar",
+          "texto_curto": "Toque sem avisar",
+          "pictograma": {
+            "busca_arasaac_pt": "tocar"
+          }
+        },
+        {
+          "valor": "multidao",
+          "rotulo": "Lugar cheio de gente",
+          "texto_curto": "Muita gente junta",
+          "pictograma": {
+            "busca_arasaac_pt": "multidão"
+          }
+        },
+        {
+          "valor": "nada",
+          "rotulo": "Nada disso",
+          "texto_curto": "Nada disso",
+          "pictograma": {
+            "busca_arasaac_pt": "nada"
+          }
+        }
+      ],
+      "permite_outro": true,
+      "showIf": null,
+      "obrigatoria": false,
+      "sensivel": false,
+      "visibilidade_padrao": [
+        "professor",
+        "saude",
+        "terapeuta",
+        "trabalho",
+        "lazer",
+        "cuidador",
+        "familia"
+      ],
+      "faixa_etaria": [
+        "crianca",
+        "adolescente",
+        "adulto"
+      ],
+      "permite_nao_sei": true,
+      "permite_pular": true,
+      "conta_no_contador": true,
+      "tempo_estimado_seg": 35,
+      "perfil_titulo": "O que me incomoda muito"
+    },
+    {
+      "id": "N05a_ajuda_sensorial",
+      "secao": "nucleo",
+      "bloco": "essencial",
+      "tipo": "multipla",
+      "texto_eu": "O que me ajuda com isso",
+      "texto_familia": "O que ajuda [nome] com isso",
+      "texto_curto": "O que me ajuda nisso",
+      "texto_curto_familia": "O que ajuda [nome] nisso",
+      "opcoes": [
+        {
+          "valor": "fone",
+          "rotulo": "Fone abafador",
+          "texto_curto": "Fone abafador",
+          "pictograma": {
+            "busca_arasaac_pt": "fone de ouvido"
+          }
+        },
+        {
+          "valor": "pausa",
+          "rotulo": "Ir um pouco a um lugar calmo",
+          "texto_curto": "Ir a um lugar calmo",
+          "pictograma": {
+            "busca_arasaac_pt": "sair"
+          }
+        },
+        {
+          "valor": "oculos",
+          "rotulo": "Óculos escuros ou boné",
+          "texto_curto": "Óculos escuros ou boné",
+          "pictograma": {
+            "busca_arasaac_pt": "óculos de sol"
+          }
+        },
+        {
+          "valor": "avisar_toque",
+          "rotulo": "Avisar antes de tocar",
+          "texto_curto": "Avisar antes de tocar",
+          "pictograma": {
+            "busca_arasaac_pt": "avisar"
+          }
+        },
+        {
+          "valor": "perto_saida",
+          "rotulo": "Ficar perto da porta",
+          "texto_curto": "Ficar perto da porta",
+          "pictograma": {
+            "busca_arasaac_pt": "porta"
+          }
+        }
+      ],
+      "permite_outro": true,
+      "showIf": {
+        "campo": "N05_incomoda",
+        "op": "inclui_algum",
+        "valor": [
+          "barulho",
+          "luz",
+          "cheiro",
+          "toque",
+          "multidao",
+          "_outro"
+        ]
+      },
+      "obrigatoria": false,
+      "sensivel": false,
+      "visibilidade_padrao": [
+        "professor",
+        "saude",
+        "terapeuta",
+        "trabalho",
+        "lazer",
+        "cuidador",
+        "familia"
+      ],
+      "faixa_etaria": [
+        "crianca",
+        "adolescente",
+        "adulto"
+      ],
+      "permite_nao_sei": true,
+      "permite_pular": true,
+      "conta_no_contador": false,
+      "tempo_estimado_seg": 25,
+      "aprofundamento_de": "N05_incomoda",
+      "aviso_antes": "Mais 1 pergunta sobre isso",
+      "perfil_titulo": "O que me ajuda com isso"
+    },
+    {
+      "id": "N06_mudanca",
+      "secao": "nucleo",
+      "bloco": "mais_sobre_mim",
+      "tipo": "escala3",
+      "texto_eu": "Quando o plano muda de repente, para mim é",
+      "texto_familia": "Quando o plano muda de repente, para [nome] é",
+      "texto_curto": "Mudança de repente, para mim é",
+      "texto_curto_familia": "Mudança de repente, para [nome] é",
+      "opcoes": [
+        {
+          "valor": "tranquilo",
+          "rotulo": "Tranquilo",
+          "texto_curto": "Tranquilo",
+          "pictograma": {
+            "busca_arasaac_pt": "bem"
+          }
+        },
+        {
+          "valor": "um_pouco",
+          "rotulo": "Um pouco difícil",
+          "texto_curto": "Um pouco difícil",
+          "pictograma": {
+            "busca_arasaac_pt": "pouco"
+          }
+        },
+        {
+          "valor": "muito",
+          "rotulo": "Muito difícil",
+          "texto_curto": "Muito difícil",
+          "pictograma": {
+            "busca_arasaac_pt": "difícil"
+          }
+        }
+      ],
+      "permite_outro": false,
+      "showIf": null,
+      "obrigatoria": false,
+      "sensivel": false,
+      "visibilidade_padrao": [
+        "professor",
+        "saude",
+        "terapeuta",
+        "trabalho",
+        "lazer",
+        "cuidador",
+        "familia"
+      ],
+      "faixa_etaria": [
+        "crianca",
+        "adolescente",
+        "adulto"
+      ],
+      "permite_nao_sei": true,
+      "permite_pular": true,
+      "conta_no_contador": true,
+      "tempo_estimado_seg": 25,
+      "perfil_titulo": "Mudança de plano de repente"
+    },
+    {
+      "id": "N06a_avisos",
+      "secao": "nucleo",
+      "bloco": "mais_sobre_mim",
+      "tipo": "multipla",
+      "texto_eu": "Como eu prefiro receber avisos",
+      "texto_familia": "Como [nome] prefere receber avisos",
+      "texto_curto": "Como me avisar",
+      "texto_curto_familia": "Como avisar [nome]",
+      "opcoes": [
+        {
+          "valor": "antes",
+          "rotulo": "Com antecedência",
+          "texto_curto": "Com antecedência",
+          "pictograma": {
+            "busca_arasaac_pt": "calendário"
+          }
+        },
+        {
+          "valor": "escrito",
+          "rotulo": "Por escrito ou mensagem",
+          "texto_curto": "Por escrito ou mensagem",
+          "pictograma": {
+            "busca_arasaac_pt": "mensagem"
+          }
+        },
+        {
+          "valor": "agenda",
+          "rotulo": "Com agenda de figuras",
+          "texto_curto": "Agenda de figuras",
+          "pictograma": {
+            "busca_arasaac_pt": "agenda"
+          }
+        },
+        {
+          "valor": "motivo",
+          "rotulo": "Me contando o motivo",
+          "texto_curto": "Contando o motivo",
+          "pictograma": {
+            "busca_arasaac_pt": "explicar"
+          },
+          "rotulo_familia": "Contando o motivo"
+        },
+        {
+          "valor": "depois",
+          "rotulo": "Dizendo o que vem depois",
+          "texto_curto": "Dizendo o que vem depois",
+          "pictograma": {
+            "busca_arasaac_pt": "depois"
+          }
+        }
+      ],
+      "permite_outro": true,
+      "showIf": {
+        "campo": "N06_mudanca",
+        "op": "em",
+        "valor": [
+          "um_pouco",
+          "muito"
+        ]
+      },
+      "obrigatoria": false,
+      "sensivel": false,
+      "visibilidade_padrao": [
+        "professor",
+        "saude",
+        "terapeuta",
+        "trabalho",
+        "lazer",
+        "cuidador",
+        "familia"
+      ],
+      "faixa_etaria": [
+        "crianca",
+        "adolescente",
+        "adulto"
+      ],
+      "permite_nao_sei": true,
+      "permite_pular": true,
+      "conta_no_contador": false,
+      "tempo_estimado_seg": 25,
+      "aprofundamento_de": "N06_mudanca",
+      "aviso_antes": "Mais 1 pergunta sobre isso",
+      "perfil_titulo": "Como me avisar"
+    },
+    {
+      "id": "N07_sinais",
+      "secao": "nucleo",
+      "bloco": "mais_sobre_mim",
+      "tipo": "multipla",
+      "texto_eu": "Sinais de que está demais para mim",
+      "texto_familia": "Sinais de que está demais para [nome]",
+      "texto_curto": "Quando está demais para mim",
+      "texto_curto_familia": "Quando está demais para [nome]",
+      "opcoes": [
+        {
+          "valor": "silencio",
+          "rotulo": "Ficar em silêncio",
+          "texto_curto": "Ficar em silêncio",
+          "pictograma": {
+            "busca_arasaac_pt": "silêncio"
+          }
+        },
+        {
+          "valor": "cobrir",
+          "rotulo": "Cobrir ouvidos ou olhos",
+          "texto_curto": "Cobrir ouvidos ou olhos",
+          "pictograma": {
+            "busca_arasaac_pt": "tapar os ouvidos"
+          }
+        },
+        {
+          "valor": "mexer",
+          "rotulo": "Mexer mais o corpo",
+          "texto_curto": "Mexer mais o corpo",
+          "pictograma": {
+            "busca_arasaac_pt": "balançar"
+          }
+        },
+        {
+          "valor": "chorar_gritar",
+          "rotulo": "Chorar ou gritar",
+          "texto_curto": "Chorar ou gritar",
+          "pictograma": {
+            "busca_arasaac_pt": "chorar"
+          }
+        },
+        {
+          "valor": "sair",
+          "rotulo": "Sair do lugar",
+          "texto_curto": "Sair do lugar",
+          "pictograma": {
+            "busca_arasaac_pt": "sair"
+          }
+        }
+      ],
+      "permite_outro": true,
+      "showIf": null,
+      "obrigatoria": false,
+      "sensivel": false,
+      "visibilidade_padrao": [
+        "professor",
+        "saude",
+        "terapeuta",
+        "trabalho",
+        "lazer",
+        "cuidador",
+        "familia"
+      ],
+      "faixa_etaria": [
+        "crianca",
+        "adolescente",
+        "adulto"
+      ],
+      "permite_nao_sei": true,
+      "permite_pular": true,
+      "conta_no_contador": true,
+      "tempo_estimado_seg": 35,
+      "perfil_titulo": "Sinais de que está demais para mim"
+    },
+    {
+      "id": "N08_acalma",
+      "secao": "nucleo",
+      "bloco": "essencial",
+      "tipo": "multipla",
+      "texto_eu": "O que me acalma",
+      "texto_familia": "O que acalma [nome]",
+      "texto_curto": "O que me acalma",
+      "texto_curto_familia": "O que acalma [nome]",
+      "opcoes": [
+        {
+          "valor": "lugar_calmo",
+          "rotulo": "Lugar calmo",
+          "texto_curto": "Lugar calmo",
+          "pictograma": {
+            "busca_arasaac_pt": "tranquilo"
+          }
+        },
+        {
+          "valor": "musica",
+          "rotulo": "Música ou fone",
+          "texto_curto": "Música ou fone",
+          "pictograma": {
+            "busca_arasaac_pt": "música"
+          }
+        },
+        {
+          "valor": "objeto",
+          "rotulo": "Um objeto que eu gosto",
+          "texto_curto": "Objeto favorito",
+          "pictograma": {
+            "busca_arasaac_pt": "brinquedo"
+          },
+          "rotulo_familia": "Um objeto que gosta"
+        },
+        {
+          "valor": "respirar",
+          "rotulo": "Respirar devagar ou contar",
+          "texto_curto": "Respirar devagar ou contar",
+          "pictograma": {
+            "busca_arasaac_pt": "respirar"
+          }
+        },
+        {
+          "valor": "alguem",
+          "rotulo": "Alguém de confiança perto",
+          "texto_curto": "Alguém de confiança perto",
+          "pictograma": {
+            "busca_arasaac_pt": "amigo"
+          }
+        }
+      ],
+      "permite_outro": true,
+      "showIf": null,
+      "obrigatoria": false,
+      "sensivel": false,
+      "visibilidade_padrao": [
+        "professor",
+        "saude",
+        "terapeuta",
+        "trabalho",
+        "lazer",
+        "cuidador",
+        "familia"
+      ],
+      "faixa_etaria": [
+        "crianca",
+        "adolescente",
+        "adulto"
+      ],
+      "permite_nao_sei": true,
+      "permite_pular": true,
+      "conta_no_contador": true,
+      "tempo_estimado_seg": 35,
+      "perfil_titulo": "O que me acalma"
+    },
+    {
+      "id": "N09_nao_ajuda",
+      "secao": "nucleo",
+      "bloco": "mais_sobre_mim",
+      "tipo": "multipla",
+      "texto_eu": "O que não me favorece quando estou mal",
+      "texto_familia": "O que não favorece [nome] quando está mal",
+      "texto_curto": "O que não me ajuda",
+      "texto_curto_familia": "O que não favorece [nome]",
+      "opcoes": [
+        {
+          "valor": "perguntas",
+          "rotulo": "Muitas perguntas juntas",
+          "texto_curto": "Muitas perguntas juntas",
+          "pictograma": {
+            "busca_arasaac_pt": "pergunta"
+          }
+        },
+        {
+          "valor": "tocar",
+          "rotulo": "Me tocar sem avisar",
+          "texto_curto": "Tocar sem avisar",
+          "pictograma": {
+            "busca_arasaac_pt": "tocar"
+          },
+          "rotulo_familia": "Tocar sem avisar"
+        },
+        {
+          "valor": "falar_alto",
+          "rotulo": "Falar alto comigo",
+          "texto_curto": "Falar alto",
+          "pictograma": {
+            "busca_arasaac_pt": "gritar"
+          },
+          "rotulo_familia": "Falar alto"
+        },
+        {
+          "valor": "mandar_calmar",
+          "rotulo": "Mandar eu me acalmar",
+          "texto_curto": "Mandar se acalmar",
+          "pictograma": {
+            "busca_arasaac_pt": "proibido"
+          },
+          "rotulo_familia": "Mandar se acalmar"
+        },
+        {
+          "valor": "plateia",
+          "rotulo": "Gente olhando",
+          "texto_curto": "Gente olhando",
+          "pictograma": {
+            "busca_arasaac_pt": "olhar"
+          }
+        }
+      ],
+      "permite_outro": true,
+      "showIf": null,
+      "obrigatoria": false,
+      "sensivel": false,
+      "visibilidade_padrao": [
+        "professor",
+        "saude",
+        "terapeuta",
+        "trabalho",
+        "lazer",
+        "cuidador",
+        "familia"
+      ],
+      "faixa_etaria": [
+        "crianca",
+        "adolescente",
+        "adulto"
+      ],
+      "permite_nao_sei": true,
+      "permite_pular": true,
+      "conta_no_contador": true,
+      "tempo_estimado_seg": 35,
+      "perfil_titulo": "O que não me favorece"
+    },
+    {
+      "id": "N10_pedir_ajuda",
+      "secao": "nucleo",
+      "bloco": "essencial",
+      "tipo": "unica",
+      "texto_eu": "Como eu peço ajuda",
+      "texto_familia": "Como [nome] pede ajuda",
+      "texto_curto": "Como eu peço ajuda",
+      "texto_curto_familia": "Como [nome] pede ajuda",
+      "opcoes": [
+        {
+          "valor": "falo",
+          "rotulo": "Falo direto",
+          "texto_curto": "Falando direto",
+          "pictograma": {
+            "busca_arasaac_pt": "falar"
+          },
+          "rotulo_familia": "Fala direto"
+        },
+        {
+          "valor": "sinal",
+          "rotulo": "Uso um sinal ou cartão",
+          "texto_curto": "Sinal ou cartão",
+          "pictograma": {
+            "busca_arasaac_pt": "cartão"
+          },
+          "rotulo_familia": "Usa um sinal ou cartão"
+        },
+        {
+          "valor": "mensagem",
+          "rotulo": "Escrevo ou mando mensagem",
+          "texto_curto": "Escrita ou mensagem",
+          "pictograma": {
+            "busca_arasaac_pt": "mensagem"
+          },
+          "rotulo_familia": "Escreve ou manda mensagem"
+        },
+        {
+          "valor": "nao_consigo",
+          "rotulo": "Às vezes não consigo: me pergunte",
+          "texto_curto": "Às vezes não dá: pergunte",
+          "pictograma": {
+            "busca_arasaac_pt": "pergunta"
+          },
+          "rotulo_familia": "Às vezes não consegue: pergunte"
+        }
+      ],
+      "permite_outro": true,
+      "showIf": null,
+      "obrigatoria": false,
+      "sensivel": false,
+      "visibilidade_padrao": [
+        "professor",
+        "saude",
+        "terapeuta",
+        "trabalho",
+        "lazer",
+        "cuidador",
+        "familia"
+      ],
+      "faixa_etaria": [
+        "crianca",
+        "adolescente",
+        "adulto"
+      ],
+      "permite_nao_sei": true,
+      "permite_pular": true,
+      "conta_no_contador": true,
+      "tempo_estimado_seg": 30,
+      "perfil_titulo": "Como eu peço ajuda"
+    },
+    {
+      "id": "N10a_sinal",
+      "secao": "nucleo",
+      "bloco": "essencial",
+      "tipo": "texto_curto",
+      "texto_eu": "Qual é o meu sinal?",
+      "texto_familia": "Qual é o sinal de [nome]?",
+      "texto_curto": "Meu sinal de ajuda",
+      "texto_curto_familia": "Sinal de ajuda de [nome]",
+      "opcoes": [],
+      "permite_outro": false,
+      "showIf": {
+        "campo": "N10_pedir_ajuda",
+        "op": "em",
+        "valor": [
+          "sinal"
+        ]
+      },
+      "obrigatoria": false,
+      "sensivel": false,
+      "visibilidade_padrao": [
+        "professor",
+        "saude",
+        "terapeuta",
+        "trabalho",
+        "lazer",
+        "cuidador",
+        "familia"
+      ],
+      "faixa_etaria": [
+        "crianca",
+        "adolescente",
+        "adulto"
+      ],
+      "permite_nao_sei": true,
+      "permite_pular": true,
+      "conta_no_contador": false,
+      "tempo_estimado_seg": 20,
+      "aprofundamento_de": "N10_pedir_ajuda",
+      "aviso_antes": "Mais 1 pergunta sobre isso",
+      "perfil_titulo": "Meu sinal de ajuda"
+    },
+    {
+      "id": "N11_importante",
+      "secao": "nucleo",
+      "bloco": "essencial",
+      "tipo": "multipla",
+      "texto_eu": "O que é importante para mim",
+      "texto_familia": "O que é importante para [nome]",
+      "texto_curto": "O que é importante para mim",
+      "texto_curto_familia": "O que importa para [nome]",
+      "opcoes": [
+        {
+          "valor": "saber",
+          "rotulo": "Saber o que vai acontecer",
+          "texto_curto": "Saber o que vem",
+          "pictograma": {
+            "busca_arasaac_pt": "agenda"
+          }
+        },
+        {
+          "valor": "tempo",
+          "rotulo": "Ter tempo para responder",
+          "texto_curto": "Tempo para responder",
+          "pictograma": {
+            "busca_arasaac_pt": "relógio"
+          }
+        },
+        {
+          "valor": "acreditar",
+          "rotulo": "Acreditarem quando digo que é difícil",
+          "texto_curto": "Acreditarem quando é difícil",
+          "pictograma": {
+            "busca_arasaac_pt": "acreditar"
+          },
+          "rotulo_familia": "Acreditarem quando diz que é difícil"
+        },
+        {
+          "valor": "pausas",
+          "rotulo": "Ter pausas",
+          "texto_curto": "Ter pausas",
+          "pictograma": {
+            "busca_arasaac_pt": "descansar"
+          }
+        },
+        {
+          "valor": "meu_ritmo",
+          "rotulo": "Fazer no meu ritmo",
+          "texto_curto": "Fazer no próprio ritmo",
+          "pictograma": {
+            "busca_arasaac_pt": "tartaruga"
+          },
+          "rotulo_familia": "Fazer no próprio ritmo"
+        }
+      ],
+      "permite_outro": true,
+      "showIf": null,
+      "obrigatoria": false,
+      "sensivel": false,
+      "visibilidade_padrao": [
+        "professor",
+        "saude",
+        "terapeuta",
+        "trabalho",
+        "lazer",
+        "cuidador",
+        "familia"
+      ],
+      "faixa_etaria": [
+        "crianca",
+        "adolescente",
+        "adulto"
+      ],
+      "permite_nao_sei": true,
+      "permite_pular": true,
+      "conta_no_contador": true,
+      "tempo_estimado_seg": 35,
+      "perfil_titulo": "O que é importante para mim"
+    },
+    {
+      "id": "N12_recado",
+      "secao": "nucleo",
+      "bloco": "essencial",
+      "tipo": "texto_curto",
+      "texto_eu": "O que todos devem saber sobre mim",
+      "texto_familia": "O que todos devem saber sobre [nome]",
+      "texto_curto": "Um recado sobre mim",
+      "texto_curto_familia": "Um recado sobre [nome]",
+      "opcoes": [],
+      "permite_outro": false,
+      "showIf": null,
+      "obrigatoria": false,
+      "sensivel": false,
+      "visibilidade_padrao": [
+        "professor",
+        "saude",
+        "terapeuta",
+        "trabalho",
+        "lazer",
+        "cuidador",
+        "familia"
+      ],
+      "faixa_etaria": [
+        "crianca",
+        "adolescente",
+        "adulto"
+      ],
+      "permite_nao_sei": true,
+      "permite_pular": true,
+      "conta_no_contador": true,
+      "tempo_estimado_seg": 45,
+      "perfil_titulo": "Meu recado",
+      "nota": "Mostra 3 exemplos editáveis (ex.: 'Eu leio bem, mas isso não quer dizer que tudo é fácil'). Opcional."
+    },
+    {
+      "id": "N13_mais",
+      "secao": "nucleo",
+      "bloco": "essencial",
+      "tipo": "texto_curto",
+      "linhas": 4,
+      "texto_eu": "Quer contar mais alguma coisa?",
+      "texto_familia": "Quer contar mais alguma coisa sobre [nome]?",
+      "texto_curto": "Mais alguma coisa",
+      "texto_curto_familia": "Mais alguma coisa sobre [nome]",
+      "apoio_eu": "O que mais ajuda quem convive com você? Não precisa falar de diagnóstico.",
+      "apoio_familia": "O que mais ajuda quem convive com [nome]? Não precisa falar de diagnóstico.",
+      "opcoes": [],
+      "permite_outro": false,
+      "showIf": null,
+      "obrigatoria": false,
+      "sensivel": false,
+      "visibilidade_padrao": [
+        "professor",
+        "saude",
+        "terapeuta",
+        "trabalho",
+        "lazer",
+        "cuidador",
+        "familia"
+      ],
+      "faixa_etaria": [
+        "crianca",
+        "adolescente",
+        "adulto"
+      ],
+      "permite_nao_sei": false,
+      "permite_pular": true,
+      "conta_no_contador": true,
+      "tempo_estimado_seg": 60,
+      "perfil_titulo": "Mais uma coisa sobre mim",
+      "nota": "Espaço aberto opcional (D28): a pessoa conta o que mais achar importante. Sempre com Pular."
+    },
+    {
+      "id": "E01_sentar",
+      "secao": "escola",
+      "tipo": "unica",
+      "texto_eu": "Onde eu gosto de sentar",
+      "texto_familia": "Onde [nome] gosta de sentar",
+      "opcoes": [
+        {
+          "valor": "frente",
+          "rotulo": "Na frente",
+          "pictograma": {
+            "busca_arasaac_pt": "à frente"
+          }
+        },
+        {
+          "valor": "porta",
+          "rotulo": "Perto da porta",
+          "pictograma": {
+            "busca_arasaac_pt": "porta"
+          }
+        },
+        {
+          "valor": "longe_barulho",
+          "rotulo": "Longe do barulho",
+          "pictograma": {
+            "busca_arasaac_pt": "silêncio"
+          }
+        },
+        {
+          "valor": "colega",
+          "rotulo": "Perto de um colega que ajuda",
+          "pictograma": {
+            "busca_arasaac_pt": "colega"
+          }
+        },
+        {
+          "valor": "tanto_faz",
+          "rotulo": "Tanto faz",
+          "pictograma": {
+            "busca_arasaac_pt": "igual"
+          }
+        }
+      ],
+      "permite_outro": false,
+      "showIf": {
+        "campo": "A07_contextos_fazer",
+        "op": "inclui",
+        "valor": "escola"
+      },
+      "obrigatoria": false,
+      "sensivel": false,
+      "visibilidade_padrao": [
+        "professor",
+        "terapeuta",
+        "familia"
+      ],
+      "faixa_etaria": [
+        "crianca",
+        "adolescente",
+        "adulto"
+      ],
+      "permite_nao_sei": true,
+      "permite_pular": true,
+      "conta_no_contador": true,
+      "tempo_estimado_seg": 30,
+      "perfil_titulo": "Onde eu gosto de sentar"
+    },
+    {
+      "id": "E02_tarefa_longa",
+      "secao": "escola",
+      "tipo": "multipla",
+      "texto_eu": "O que me ajuda numa tarefa longa",
+      "texto_familia": "O que ajuda [nome] numa tarefa longa",
+      "opcoes": [
+        {
+          "valor": "partes",
+          "rotulo": "Dividir em partes",
+          "pictograma": {
+            "busca_arasaac_pt": "dividir"
+          }
+        },
+        {
+          "valor": "lista",
+          "rotulo": "Lista de passos escrita",
+          "pictograma": {
+            "busca_arasaac_pt": "lista"
+          }
+        },
+        {
+          "valor": "mais_tempo",
+          "rotulo": "Mais tempo",
+          "pictograma": {
+            "busca_arasaac_pt": "relógio"
+          }
+        },
+        {
+          "valor": "pausas",
+          "rotulo": "Pausas curtas",
+          "pictograma": {
+            "busca_arasaac_pt": "descansar"
+          }
+        },
+        {
+          "valor": "quanto_falta",
+          "rotulo": "Saber quanto falta",
+          "pictograma": {
+            "busca_arasaac_pt": "temporizador"
+          }
+        }
+      ],
+      "permite_outro": true,
+      "showIf": {
+        "campo": "A07_contextos_fazer",
+        "op": "inclui",
+        "valor": "escola"
+      },
+      "obrigatoria": false,
+      "sensivel": false,
+      "visibilidade_padrao": [
+        "professor",
+        "terapeuta",
+        "familia"
+      ],
+      "faixa_etaria": [
+        "crianca",
+        "adolescente",
+        "adulto"
+      ],
+      "permite_nao_sei": true,
+      "permite_pular": true,
+      "conta_no_contador": true,
+      "tempo_estimado_seg": 35,
+      "perfil_titulo": "Tarefa longa"
+    },
+    {
+      "id": "E03_ler_voz_alta",
+      "secao": "escola",
+      "tipo": "escala3",
+      "texto_eu": "Ler em voz alta na turma, para mim é",
+      "texto_familia": "Ler em voz alta na turma, para [nome] é",
+      "opcoes": [
+        {
+          "valor": "tranquilo",
+          "rotulo": "Tranquilo",
+          "pictograma": {
+            "busca_arasaac_pt": "bem"
+          }
+        },
+        {
+          "valor": "se_escolher",
+          "rotulo": "Só se eu escolher",
+          "pictograma": {
+            "busca_arasaac_pt": "escolher"
+          },
+          "rotulo_familia": "Só se escolher"
+        },
+        {
+          "valor": "prefiro_nao",
+          "rotulo": "Prefiro não",
+          "pictograma": {
+            "busca_arasaac_pt": "não"
+          }
+        }
+      ],
+      "permite_outro": false,
+      "showIf": {
+        "campo": "A07_contextos_fazer",
+        "op": "inclui",
+        "valor": "escola"
+      },
+      "obrigatoria": false,
+      "sensivel": false,
+      "visibilidade_padrao": [
+        "professor",
+        "terapeuta",
+        "familia"
+      ],
+      "faixa_etaria": [
+        "crianca",
+        "adolescente",
+        "adulto"
+      ],
+      "permite_nao_sei": true,
+      "permite_pular": true,
+      "conta_no_contador": true,
+      "tempo_estimado_seg": 25,
+      "perfil_titulo": "Ler em voz alta"
+    },
+    {
+      "id": "E04_provas",
+      "secao": "escola",
+      "tipo": "multipla",
+      "texto_eu": "O que me ajuda em provas",
+      "texto_familia": "O que ajuda [nome] em provas",
+      "opcoes": [
+        {
+          "valor": "sala_calma",
+          "rotulo": "Sala mais calma",
+          "pictograma": {
+            "busca_arasaac_pt": "silêncio"
+          }
+        },
+        {
+          "valor": "mais_tempo",
+          "rotulo": "Mais tempo",
+          "pictograma": {
+            "busca_arasaac_pt": "relógio"
+          }
+        },
+        {
+          "valor": "ler_para_mim",
+          "rotulo": "Lerem as perguntas para mim",
+          "pictograma": {
+            "busca_arasaac_pt": "ler"
+          },
+          "rotulo_familia": "Lerem as perguntas"
+        },
+        {
+          "valor": "uma_por_vez",
+          "rotulo": "Uma pergunta por vez",
+          "pictograma": {
+            "busca_arasaac_pt": "um"
+          }
+        },
+        {
+          "valor": "responder_falando",
+          "rotulo": "Responder falando",
+          "pictograma": {
+            "busca_arasaac_pt": "falar"
+          }
+        }
+      ],
+      "permite_outro": true,
+      "showIf": {
+        "campo": "A07_contextos_fazer",
+        "op": "inclui",
+        "valor": "escola"
+      },
+      "obrigatoria": false,
+      "sensivel": false,
+      "visibilidade_padrao": [
+        "professor",
+        "terapeuta",
+        "familia"
+      ],
+      "faixa_etaria": [
+        "crianca",
+        "adolescente",
+        "adulto"
+      ],
+      "permite_nao_sei": true,
+      "permite_pular": true,
+      "conta_no_contador": true,
+      "tempo_estimado_seg": 35,
+      "perfil_titulo": "Provas e avaliações"
+    },
+    {
+      "id": "S01_antes_consulta",
+      "secao": "saude",
+      "tipo": "multipla",
+      "texto_eu": "O que me ajuda antes de uma consulta",
+      "texto_familia": "O que ajuda [nome] antes de uma consulta",
+      "opcoes": [
+        {
+          "valor": "passo_a_passo",
+          "rotulo": "Saber o passo a passo",
+          "pictograma": {
+            "busca_arasaac_pt": "passos"
+          }
+        },
+        {
+          "valor": "foto",
+          "rotulo": "Ver foto do lugar ou da pessoa",
+          "pictograma": {
+            "busca_arasaac_pt": "foto"
+          }
+        },
+        {
+          "valor": "horario",
+          "rotulo": "Primeiro horário do dia",
+          "pictograma": {
+            "busca_arasaac_pt": "manhã"
+          }
+        },
+        {
+          "valor": "esperar_fora",
+          "rotulo": "Esperar fora até me chamarem",
+          "pictograma": {
+            "busca_arasaac_pt": "esperar"
+          },
+          "rotulo_familia": "Esperar fora até chamarem"
+        },
+        {
+          "valor": "objeto",
+          "rotulo": "Levar meu objeto",
+          "pictograma": {
+            "busca_arasaac_pt": "brinquedo"
+          },
+          "rotulo_familia": "Levar o objeto favorito"
+        }
+      ],
+      "permite_outro": true,
+      "showIf": {
+        "campo": "A08_contextos_cuidado",
+        "op": "inclui",
+        "valor": "saude"
+      },
+      "obrigatoria": false,
+      "sensivel": false,
+      "visibilidade_padrao": [
+        "saude",
+        "familia",
+        "cuidador"
+      ],
+      "faixa_etaria": [
+        "crianca",
+        "adolescente",
+        "adulto"
+      ],
+      "permite_nao_sei": true,
+      "permite_pular": true,
+      "conta_no_contador": true,
+      "tempo_estimado_seg": 35,
+      "perfil_titulo": "Antes da consulta"
+    },
+    {
+      "id": "S02_exame",
+      "secao": "saude",
+      "tipo": "multipla",
+      "texto_eu": "O que me ajuda num exame",
+      "texto_familia": "O que ajuda [nome] num exame",
+      "opcoes": [
+        {
+          "valor": "explicar_antes",
+          "rotulo": "Explicar antes de tocar",
+          "pictograma": {
+            "busca_arasaac_pt": "explicar"
+          }
+        },
+        {
+          "valor": "mostrar",
+          "rotulo": "Mostrar o instrumento antes",
+          "pictograma": {
+            "busca_arasaac_pt": "estetoscópio"
+          }
+        },
+        {
+          "valor": "um_passo",
+          "rotulo": "Uma coisa de cada vez",
+          "pictograma": {
+            "busca_arasaac_pt": "um"
+          }
+        },
+        {
+          "valor": "sinal_parar",
+          "rotulo": "Um sinal para parar",
+          "pictograma": {
+            "busca_arasaac_pt": "parar"
+          }
+        },
+        {
+          "valor": "falar_comigo",
+          "rotulo": "Falar comigo, não só com o acompanhante",
+          "pictograma": {
+            "busca_arasaac_pt": "conversar"
+          },
+          "rotulo_familia": "Falar com [nome], não só com o acompanhante"
+        }
+      ],
+      "permite_outro": true,
+      "showIf": {
+        "campo": "A08_contextos_cuidado",
+        "op": "inclui",
+        "valor": "saude"
+      },
+      "obrigatoria": false,
+      "sensivel": false,
+      "visibilidade_padrao": [
+        "saude",
+        "familia",
+        "cuidador"
+      ],
+      "faixa_etaria": [
+        "crianca",
+        "adolescente",
+        "adulto"
+      ],
+      "permite_nao_sei": true,
+      "permite_pular": true,
+      "conta_no_contador": true,
+      "tempo_estimado_seg": 35,
+      "perfil_titulo": "Durante o exame"
+    },
+    {
+      "id": "S03_dor",
+      "secao": "saude",
+      "tipo": "multipla",
+      "texto_eu": "Como eu mostro que algo dói",
+      "texto_familia": "Como [nome] mostra que algo dói",
+      "opcoes": [
+        {
+          "valor": "falo",
+          "rotulo": "Falo",
+          "pictograma": {
+            "busca_arasaac_pt": "falar"
+          },
+          "rotulo_familia": "Fala"
+        },
+        {
+          "valor": "aponto",
+          "rotulo": "Aponto numa figura do corpo",
+          "pictograma": {
+            "busca_arasaac_pt": "corpo"
+          },
+          "rotulo_familia": "Aponta numa figura do corpo"
+        },
+        {
+          "valor": "fico_diferente",
+          "rotulo": "Mudo meu jeito de sempre",
+          "pictograma": {
+            "busca_arasaac_pt": "triste"
+          },
+          "rotulo_familia": "Muda o jeito de sempre"
+        },
+        {
+          "valor": "nao_percebo",
+          "rotulo": "Às vezes não percebo: me pergunte",
+          "pictograma": {
+            "busca_arasaac_pt": "pergunta"
+          },
+          "rotulo_familia": "Às vezes não percebe: pergunte"
+        }
+      ],
+      "permite_outro": true,
+      "showIf": {
+        "campo": "A08_contextos_cuidado",
+        "op": "inclui",
+        "valor": "saude"
+      },
+      "obrigatoria": false,
+      "sensivel": false,
+      "visibilidade_padrao": [
+        "saude",
+        "familia",
+        "cuidador"
+      ],
+      "faixa_etaria": [
+        "crianca",
+        "adolescente",
+        "adulto"
+      ],
+      "permite_nao_sei": true,
+      "permite_pular": true,
+      "conta_no_contador": true,
+      "tempo_estimado_seg": 35,
+      "perfil_titulo": "Como eu mostro dor"
+    },
+    {
+      "id": "S04_com_quem_falar",
+      "secao": "saude",
+      "tipo": "unica",
+      "texto_eu": "Com quem o profissional deve falar",
+      "texto_familia": "Com quem o profissional deve falar",
+      "opcoes": [
+        {
+          "valor": "comigo",
+          "rotulo": "Comigo",
+          "pictograma": {
+            "busca_arasaac_pt": "eu"
+          },
+          "rotulo_familia": "Com [nome]"
+        },
+        {
+          "valor": "acompanhante",
+          "rotulo": "Com quem me acompanha",
+          "pictograma": {
+            "busca_arasaac_pt": "acompanhar"
+          },
+          "rotulo_familia": "Com quem acompanha"
+        },
+        {
+          "valor": "os_dois",
+          "rotulo": "Com os dois",
+          "pictograma": {
+            "busca_arasaac_pt": "nós"
+          }
+        }
+      ],
+      "permite_outro": false,
+      "showIf": {
+        "campo": "A08_contextos_cuidado",
+        "op": "inclui",
+        "valor": "saude"
+      },
+      "obrigatoria": false,
+      "sensivel": false,
+      "visibilidade_padrao": [
+        "saude",
+        "familia",
+        "cuidador"
+      ],
+      "faixa_etaria": [
+        "crianca",
+        "adolescente",
+        "adulto"
+      ],
+      "permite_nao_sei": true,
+      "permite_pular": true,
+      "conta_no_contador": true,
+      "tempo_estimado_seg": 20,
+      "perfil_titulo": "Com quem falar na consulta"
+    },
+    {
+      "id": "T01_objetivos",
+      "secao": "terapia",
+      "tipo": "multipla",
+      "texto_eu": "O que eu quero trabalhar na terapia",
+      "texto_familia": "O que [nome] quer trabalhar na terapia",
+      "opcoes": [
+        {
+          "valor": "mudancas",
+          "rotulo": "Lidar com mudanças",
+          "pictograma": {
+            "busca_arasaac_pt": "mudar"
+          }
+        },
+        {
+          "valor": "sentimentos",
+          "rotulo": "Entender o que sinto",
+          "pictograma": {
+            "busca_arasaac_pt": "sentimentos"
+          }
+        },
+        {
+          "valor": "amizades",
+          "rotulo": "Amizades e conversas",
+          "pictograma": {
+            "busca_arasaac_pt": "amigos"
+          }
+        },
+        {
+          "valor": "organizacao",
+          "rotulo": "Organizar minha rotina",
+          "pictograma": {
+            "busca_arasaac_pt": "organizar"
+          }
+        },
+        {
+          "valor": "medo",
+          "rotulo": "Medo e preocupação",
+          "pictograma": {
+            "busca_arasaac_pt": "medo"
+          }
+        }
+      ],
+      "permite_outro": true,
+      "showIf": {
+        "campo": "A08_contextos_cuidado",
+        "op": "inclui",
+        "valor": "terapia"
+      },
+      "obrigatoria": false,
+      "sensivel": false,
+      "visibilidade_padrao": [
+        "terapeuta",
+        "familia"
+      ],
+      "faixa_etaria": [
+        "crianca",
+        "adolescente",
+        "adulto"
+      ],
+      "permite_nao_sei": true,
+      "permite_pular": true,
+      "conta_no_contador": true,
+      "tempo_estimado_seg": 35,
+      "perfil_titulo": "O que eu quero trabalhar"
+    },
+    {
+      "id": "T02_sentimentos",
+      "secao": "terapia",
+      "tipo": "multipla",
+      "texto_eu": "Como falo melhor do que sinto",
+      "texto_familia": "Como [nome] fala melhor do que sente",
+      "opcoes": [
+        {
+          "valor": "cartoes",
+          "rotulo": "Escolhendo figuras ou cartões",
+          "pictograma": {
+            "busca_arasaac_pt": "cartão"
+          }
+        },
+        {
+          "valor": "desenhando",
+          "rotulo": "Desenhando",
+          "pictograma": {
+            "busca_arasaac_pt": "desenhar"
+          }
+        },
+        {
+          "valor": "escrevendo",
+          "rotulo": "Escrevendo",
+          "pictograma": {
+            "busca_arasaac_pt": "escrever"
+          }
+        },
+        {
+          "valor": "jogando",
+          "rotulo": "Conversando enquanto jogo",
+          "pictograma": {
+            "busca_arasaac_pt": "jogar"
+          },
+          "rotulo_familia": "Conversando enquanto joga"
+        },
+        {
+          "valor": "depois",
+          "rotulo": "Prefiro não falar no começo",
+          "pictograma": {
+            "busca_arasaac_pt": "esperar"
+          },
+          "rotulo_familia": "Prefere não falar no começo"
+        }
+      ],
+      "permite_outro": true,
+      "showIf": {
+        "campo": "A08_contextos_cuidado",
+        "op": "inclui",
+        "valor": "terapia"
+      },
+      "obrigatoria": false,
+      "sensivel": false,
+      "visibilidade_padrao": [
+        "terapeuta",
+        "familia"
+      ],
+      "faixa_etaria": [
+        "crianca",
+        "adolescente",
+        "adulto"
+      ],
+      "permite_nao_sei": true,
+      "permite_pular": true,
+      "conta_no_contador": true,
+      "tempo_estimado_seg": 35,
+      "perfil_titulo": "Como eu falo do que sinto"
+    },
+    {
+      "id": "T03_sessao",
+      "secao": "terapia",
+      "tipo": "multipla",
+      "texto_eu": "Eu gosto quando a sessão",
+      "texto_familia": "[nome] gosta quando a sessão",
+      "opcoes": [
+        {
+          "valor": "mesma_ordem",
+          "rotulo": "Tem sempre a mesma ordem",
+          "pictograma": {
+            "busca_arasaac_pt": "sequência"
+          }
+        },
+        {
+          "valor": "comeca_gosto",
+          "rotulo": "Começa com algo que eu gosto",
+          "pictograma": {
+            "busca_arasaac_pt": "gostar"
+          },
+          "rotulo_familia": "Começa com algo que gosta"
+        },
+        {
+          "valor": "pausas",
+          "rotulo": "Tem pausas",
+          "pictograma": {
+            "busca_arasaac_pt": "descansar"
+          }
+        },
+        {
+          "valor": "resumo",
+          "rotulo": "Termina com resumo escrito",
+          "pictograma": {
+            "busca_arasaac_pt": "relatório"
+          }
+        }
+      ],
+      "permite_outro": true,
+      "showIf": {
+        "campo": "A08_contextos_cuidado",
+        "op": "inclui",
+        "valor": "terapia"
+      },
+      "obrigatoria": false,
+      "sensivel": false,
+      "visibilidade_padrao": [
+        "terapeuta",
+        "familia"
+      ],
+      "faixa_etaria": [
+        "crianca",
+        "adolescente",
+        "adulto"
+      ],
+      "permite_nao_sei": true,
+      "permite_pular": true,
+      "conta_no_contador": true,
+      "tempo_estimado_seg": 35,
+      "perfil_titulo": "Como eu gosto da sessão"
+    },
+    {
+      "id": "W01_instrucoes",
+      "secao": "trabalho",
+      "tipo": "multipla",
+      "texto_eu": "Como eu prefiro receber tarefas",
+      "texto_familia": "Como [nome] prefere receber tarefas",
+      "opcoes": [
+        {
+          "valor": "escrito",
+          "rotulo": "Por escrito",
+          "pictograma": {
+            "busca_arasaac_pt": "escrever"
+          }
+        },
+        {
+          "valor": "prazo",
+          "rotulo": "Com prazo claro",
+          "pictograma": {
+            "busca_arasaac_pt": "calendário"
+          }
+        },
+        {
+          "valor": "um_pedido",
+          "rotulo": "Um pedido por vez",
+          "pictograma": {
+            "busca_arasaac_pt": "um"
+          }
+        },
+        {
+          "valor": "exemplo",
+          "rotulo": "Com um exemplo pronto",
+          "pictograma": {
+            "busca_arasaac_pt": "mostrar"
+          }
+        },
+        {
+          "valor": "resumo_reuniao",
+          "rotulo": "Resumo depois da reunião",
+          "pictograma": {
+            "busca_arasaac_pt": "relatório"
+          }
+        }
+      ],
+      "permite_outro": true,
+      "showIf": {
+        "campo": "A07_contextos_fazer",
+        "op": "inclui",
+        "valor": "trabalho"
+      },
+      "obrigatoria": false,
+      "sensivel": false,
+      "visibilidade_padrao": [
+        "trabalho"
+      ],
+      "faixa_etaria": [
+        "adolescente",
+        "adulto"
+      ],
+      "permite_nao_sei": true,
+      "permite_pular": true,
+      "conta_no_contador": true,
+      "tempo_estimado_seg": 35,
+      "perfil_titulo": "Como me passar tarefas"
+    },
+    {
+      "id": "W02_ambiente",
+      "secao": "trabalho",
+      "tipo": "multipla",
+      "texto_eu": "O que me ajuda no lugar de trabalho",
+      "texto_familia": "O que ajuda [nome] no lugar de trabalho",
+      "opcoes": [
+        {
+          "valor": "silencioso",
+          "rotulo": "Lugar mais silencioso",
+          "pictograma": {
+            "busca_arasaac_pt": "silêncio"
+          }
+        },
+        {
+          "valor": "fone",
+          "rotulo": "Usar fone",
+          "pictograma": {
+            "busca_arasaac_pt": "fone de ouvido"
+          }
+        },
+        {
+          "valor": "remoto",
+          "rotulo": "Trabalhar de casa às vezes",
+          "pictograma": {
+            "busca_arasaac_pt": "casa"
+          }
+        },
+        {
+          "valor": "horario_fixo",
+          "rotulo": "Horário fixo",
+          "pictograma": {
+            "busca_arasaac_pt": "relógio"
+          }
+        },
+        {
+          "valor": "pausas",
+          "rotulo": "Pausas curtas",
+          "pictograma": {
+            "busca_arasaac_pt": "descansar"
+          }
+        }
+      ],
+      "permite_outro": true,
+      "showIf": {
+        "campo": "A07_contextos_fazer",
+        "op": "inclui",
+        "valor": "trabalho"
+      },
+      "obrigatoria": false,
+      "sensivel": false,
+      "visibilidade_padrao": [
+        "trabalho"
+      ],
+      "faixa_etaria": [
+        "adolescente",
+        "adulto"
+      ],
+      "permite_nao_sei": true,
+      "permite_pular": true,
+      "conta_no_contador": true,
+      "tempo_estimado_seg": 35,
+      "perfil_titulo": "Meu lugar de trabalho"
+    },
+    {
+      "id": "W03_feedback",
+      "secao": "trabalho",
+      "tipo": "multipla",
+      "texto_eu": "Como eu prefiro receber retorno",
+      "texto_familia": "Como [nome] prefere receber retorno",
+      "opcoes": [
+        {
+          "valor": "direto",
+          "rotulo": "Direto e específico",
+          "pictograma": {
+            "busca_arasaac_pt": "alvo"
+          }
+        },
+        {
+          "valor": "escrito",
+          "rotulo": "Por escrito",
+          "pictograma": {
+            "busca_arasaac_pt": "escrever"
+          }
+        },
+        {
+          "valor": "particular",
+          "rotulo": "Em particular",
+          "pictograma": {
+            "busca_arasaac_pt": "conversar"
+          }
+        },
+        {
+          "valor": "exemplo",
+          "rotulo": "Com exemplo do que mudar",
+          "pictograma": {
+            "busca_arasaac_pt": "mostrar"
+          }
+        }
+      ],
+      "permite_outro": true,
+      "showIf": {
+        "campo": "A07_contextos_fazer",
+        "op": "inclui",
+        "valor": "trabalho"
+      },
+      "obrigatoria": false,
+      "sensivel": false,
+      "visibilidade_padrao": [
+        "trabalho"
+      ],
+      "faixa_etaria": [
+        "adolescente",
+        "adulto"
+      ],
+      "permite_nao_sei": true,
+      "permite_pular": true,
+      "conta_no_contador": true,
+      "tempo_estimado_seg": 35,
+      "perfil_titulo": "Como me dar retorno"
+    },
+    {
+      "id": "W04_social",
+      "secao": "trabalho",
+      "tipo": "multipla",
+      "texto_eu": "No trabalho, eu prefiro",
+      "texto_familia": "No trabalho, [nome] prefere",
+      "opcoes": [
+        {
+          "valor": "mensagem",
+          "rotulo": "Mensagem em vez de ligação",
+          "pictograma": {
+            "busca_arasaac_pt": "mensagem"
+          }
+        },
+        {
+          "valor": "aviso_reuniao",
+          "rotulo": "Aviso antes de reuniões",
+          "pictograma": {
+            "busca_arasaac_pt": "reunião"
+          }
+        },
+        {
+          "valor": "pauta",
+          "rotulo": "Reunião com pauta",
+          "pictograma": {
+            "busca_arasaac_pt": "lista"
+          }
+        },
+        {
+          "valor": "eventos_opcionais",
+          "rotulo": "Eventos sociais opcionais",
+          "pictograma": {
+            "busca_arasaac_pt": "festa"
+          }
+        }
+      ],
+      "permite_outro": true,
+      "showIf": {
+        "campo": "A07_contextos_fazer",
+        "op": "inclui",
+        "valor": "trabalho"
+      },
+      "obrigatoria": false,
+      "sensivel": false,
+      "visibilidade_padrao": [
+        "trabalho"
+      ],
+      "faixa_etaria": [
+        "adolescente",
+        "adulto"
+      ],
+      "permite_nao_sei": true,
+      "permite_pular": true,
+      "conta_no_contador": true,
+      "tempo_estimado_seg": 35,
+      "perfil_titulo": "Conversas e reuniões"
+    },
+    {
+      "id": "L01_aprender_movimento",
+      "secao": "lazer",
+      "tipo": "multipla",
+      "texto_eu": "Como eu aprendo um movimento ou jogada",
+      "texto_familia": "Como [nome] aprende um movimento ou jogada",
+      "opcoes": [
+        {
+          "valor": "vendo",
+          "rotulo": "Vendo alguém fazer",
+          "pictograma": {
+            "busca_arasaac_pt": "olhar"
+          }
+        },
+        {
+          "valor": "junto",
+          "rotulo": "Fazendo junto, devagar",
+          "pictograma": {
+            "busca_arasaac_pt": "cooperar"
+          }
+        },
+        {
+          "valor": "passo",
+          "rotulo": "Explicação curta, um passo",
+          "pictograma": {
+            "busca_arasaac_pt": "um"
+          }
+        },
+        {
+          "valor": "video",
+          "rotulo": "Com figura ou vídeo",
+          "pictograma": {
+            "busca_arasaac_pt": "vídeo"
+          }
+        }
+      ],
+      "permite_outro": true,
+      "showIf": {
+        "campo": "A07_contextos_fazer",
+        "op": "inclui",
+        "valor": "lazer"
+      },
+      "obrigatoria": false,
+      "sensivel": false,
+      "visibilidade_padrao": [
+        "lazer",
+        "familia",
+        "cuidador"
+      ],
+      "faixa_etaria": [
+        "crianca",
+        "adolescente",
+        "adulto"
+      ],
+      "permite_nao_sei": true,
+      "permite_pular": true,
+      "conta_no_contador": true,
+      "tempo_estimado_seg": 35,
+      "perfil_titulo": "Como eu aprendo no esporte"
+    },
+    {
+      "id": "L02_perder",
+      "secao": "lazer",
+      "tipo": "escala3",
+      "texto_eu": "Perder ou mudar a regra, para mim é",
+      "texto_familia": "Perder ou mudar a regra, para [nome] é",
+      "opcoes": [
+        {
+          "valor": "tranquilo",
+          "rotulo": "Tranquilo",
+          "pictograma": {
+            "busca_arasaac_pt": "bem"
+          }
+        },
+        {
+          "valor": "um_pouco",
+          "rotulo": "Um pouco difícil",
+          "pictograma": {
+            "busca_arasaac_pt": "pouco"
+          }
+        },
+        {
+          "valor": "muito",
+          "rotulo": "Muito difícil",
+          "pictograma": {
+            "busca_arasaac_pt": "difícil"
+          }
+        }
+      ],
+      "permite_outro": false,
+      "showIf": {
+        "campo": "A07_contextos_fazer",
+        "op": "inclui",
+        "valor": "lazer"
+      },
+      "obrigatoria": false,
+      "sensivel": false,
+      "visibilidade_padrao": [
+        "lazer",
+        "familia",
+        "cuidador"
+      ],
+      "faixa_etaria": [
+        "crianca",
+        "adolescente",
+        "adulto"
+      ],
+      "permite_nao_sei": true,
+      "permite_pular": true,
+      "conta_no_contador": true,
+      "tempo_estimado_seg": 25,
+      "perfil_titulo": "Perder ou mudar a regra"
+    },
+    {
+      "id": "L03_treino",
+      "secao": "lazer",
+      "tipo": "multipla",
+      "texto_eu": "O que me ajuda no treino",
+      "texto_familia": "O que ajuda [nome] no treino",
+      "opcoes": [
+        {
+          "valor": "posicao",
+          "rotulo": "Saber minha posição antes",
+          "pictograma": {
+            "busca_arasaac_pt": "lugar"
+          },
+          "rotulo_familia": "Saber a posição antes"
+        },
+        {
+          "valor": "lugar_pausa",
+          "rotulo": "Um lugar combinado para pausa",
+          "pictograma": {
+            "busca_arasaac_pt": "sentar"
+          }
+        },
+        {
+          "valor": "falar_perto",
+          "rotulo": "Falar comigo de perto, sem gritar",
+          "pictograma": {
+            "busca_arasaac_pt": "conversar"
+          },
+          "rotulo_familia": "Falar de perto, sem gritar"
+        },
+        {
+          "valor": "colega",
+          "rotulo": "Um colega de referência",
+          "pictograma": {
+            "busca_arasaac_pt": "colega"
+          }
+        }
+      ],
+      "permite_outro": true,
+      "showIf": {
+        "campo": "A07_contextos_fazer",
+        "op": "inclui",
+        "valor": "lazer"
+      },
+      "obrigatoria": false,
+      "sensivel": false,
+      "visibilidade_padrao": [
+        "lazer",
+        "familia",
+        "cuidador"
+      ],
+      "faixa_etaria": [
+        "crianca",
+        "adolescente",
+        "adulto"
+      ],
+      "permite_nao_sei": true,
+      "permite_pular": true,
+      "conta_no_contador": true,
+      "tempo_estimado_seg": 35,
+      "perfil_titulo": "No treino"
+    },
+    {
+      "id": "L04_contato",
+      "secao": "lazer",
+      "tipo": "escala3",
+      "texto_eu": "Abraço ou contato no jogo, para mim é",
+      "texto_familia": "Abraço ou contato no jogo, para [nome] é",
+      "opcoes": [
+        {
+          "valor": "gosto",
+          "rotulo": "Gosto",
+          "pictograma": {
+            "busca_arasaac_pt": "abraçar"
+          },
+          "rotulo_familia": "Gosta"
+        },
+        {
+          "valor": "se_avisar",
+          "rotulo": "Só se avisarem",
+          "pictograma": {
+            "busca_arasaac_pt": "avisar"
+          }
+        },
+        {
+          "valor": "prefiro_nao",
+          "rotulo": "Prefiro sem",
+          "pictograma": {
+            "busca_arasaac_pt": "não"
+          },
+          "rotulo_familia": "Prefere sem"
+        }
+      ],
+      "permite_outro": false,
+      "showIf": {
+        "campo": "A07_contextos_fazer",
+        "op": "inclui",
+        "valor": "lazer"
+      },
+      "obrigatoria": false,
+      "sensivel": false,
+      "visibilidade_padrao": [
+        "lazer",
+        "familia",
+        "cuidador"
+      ],
+      "faixa_etaria": [
+        "crianca",
+        "adolescente",
+        "adulto"
+      ],
+      "permite_nao_sei": true,
+      "permite_pular": true,
+      "conta_no_contador": true,
+      "tempo_estimado_seg": 25,
+      "perfil_titulo": "Contato físico no jogo"
+    },
+    {
+      "id": "C01_rotina",
+      "secao": "casa",
+      "tipo": "multipla",
+      "texto_eu": "O que me ajuda na rotina de casa",
+      "texto_familia": "O que ajuda [nome] na rotina de casa",
+      "opcoes": [
+        {
+          "valor": "horarios",
+          "rotulo": "Horários fixos",
+          "pictograma": {
+            "busca_arasaac_pt": "relógio"
+          }
+        },
+        {
+          "valor": "agenda",
+          "rotulo": "Agenda com figuras",
+          "pictograma": {
+            "busca_arasaac_pt": "agenda"
+          }
+        },
+        {
+          "valor": "aviso_visitas",
+          "rotulo": "Aviso antes de visitas",
+          "pictograma": {
+            "busca_arasaac_pt": "visita"
+          }
+        },
+        {
+          "valor": "tempo_sozinho",
+          "rotulo": "Um tempo quieto, só para mim",
+          "pictograma": {
+            "busca_arasaac_pt": "descansar"
+          },
+          "rotulo_familia": "Um tempo quieto, só para si"
+        }
+      ],
+      "permite_outro": true,
+      "showIf": {
+        "campo": "A08_contextos_cuidado",
+        "op": "inclui",
+        "valor": "casa"
+      },
+      "obrigatoria": false,
+      "sensivel": false,
+      "visibilidade_padrao": [
+        "cuidador",
+        "familia"
+      ],
+      "faixa_etaria": [
+        "crianca",
+        "adolescente",
+        "adulto"
+      ],
+      "permite_nao_sei": true,
+      "permite_pular": true,
+      "conta_no_contador": true,
+      "tempo_estimado_seg": 35,
+      "perfil_titulo": "Minha rotina"
+    },
+    {
+      "id": "C02_comida",
+      "secao": "casa",
+      "tipo": "multipla",
+      "texto_eu": "Sobre comida, é bom saber",
+      "texto_familia": "Sobre comida, é bom saber que [nome]",
+      "opcoes": [
+        {
+          "valor": "poucas",
+          "rotulo": "Como poucas comidas",
+          "pictograma": {
+            "busca_arasaac_pt": "prato"
+          },
+          "rotulo_familia": "Come poucas comidas"
+        },
+        {
+          "valor": "separado",
+          "rotulo": "Comida separada no prato",
+          "pictograma": {
+            "busca_arasaac_pt": "separar"
+          }
+        },
+        {
+          "valor": "textura",
+          "rotulo": "Algumas texturas incomodam",
+          "pictograma": {
+            "busca_arasaac_pt": "rugoso"
+          }
+        },
+        {
+          "valor": "lembrete",
+          "rotulo": "Preciso de lembrete para comer ou beber",
+          "pictograma": {
+            "busca_arasaac_pt": "beber"
+          },
+          "rotulo_familia": "Precisa de lembrete para comer ou beber"
+        },
+        {
+          "valor": "tudo",
+          "rotulo": "Como de tudo",
+          "pictograma": {
+            "busca_arasaac_pt": "comer"
+          },
+          "rotulo_familia": "Come de tudo"
+        }
+      ],
+      "permite_outro": true,
+      "showIf": {
+        "campo": "A08_contextos_cuidado",
+        "op": "inclui",
+        "valor": "casa"
+      },
+      "obrigatoria": false,
+      "sensivel": false,
+      "visibilidade_padrao": [
+        "cuidador",
+        "familia"
+      ],
+      "faixa_etaria": [
+        "crianca",
+        "adolescente",
+        "adulto"
+      ],
+      "permite_nao_sei": true,
+      "permite_pular": true,
+      "conta_no_contador": true,
+      "tempo_estimado_seg": 35,
+      "texto_eu_infantil": "Sobre a minha comida",
+      "perfil_titulo": "Sobre comida"
+    },
+    {
+      "id": "C03_dia_a_dia",
+      "secao": "casa",
+      "tipo": "multipla",
+      "texto_eu": "O que me ajuda no banho e a me vestir",
+      "texto_familia": "O que ajuda [nome] no banho e a se vestir",
+      "opcoes": [
+        {
+          "valor": "passos_figura",
+          "rotulo": "Lista de passos com figura",
+          "pictograma": {
+            "busca_arasaac_pt": "lista"
+          }
+        },
+        {
+          "valor": "lembrete",
+          "rotulo": "Lembrete no celular",
+          "pictograma": {
+            "busca_arasaac_pt": "celular"
+          }
+        },
+        {
+          "valor": "junto",
+          "rotulo": "Fazer junto",
+          "pictograma": {
+            "busca_arasaac_pt": "cooperar"
+          }
+        },
+        {
+          "valor": "roupa_sem_etiqueta",
+          "rotulo": "Roupa sem etiqueta",
+          "pictograma": {
+            "busca_arasaac_pt": "camiseta"
+          }
+        }
+      ],
+      "permite_outro": true,
+      "showIf": {
+        "campo": "A08_contextos_cuidado",
+        "op": "inclui",
+        "valor": "casa"
+      },
+      "obrigatoria": false,
+      "sensivel": false,
+      "visibilidade_padrao": [
+        "cuidador",
+        "familia"
+      ],
+      "faixa_etaria": [
+        "crianca",
+        "adolescente",
+        "adulto"
+      ],
+      "permite_nao_sei": true,
+      "permite_pular": true,
+      "conta_no_contador": true,
+      "tempo_estimado_seg": 35,
+      "perfil_titulo": "No dia a dia"
+    },
+    {
+      "id": "K01_durante",
+      "secao": "crise",
+      "tipo": "multipla",
+      "texto_eu": "Numa crise, o que os outros devem fazer",
+      "texto_familia": "Numa crise de [nome], o que fazer",
+      "opcoes": [
+        {
+          "valor": "falar_pouco",
+          "rotulo": "Falar pouco e devagar",
+          "pictograma": {
+            "busca_arasaac_pt": "silêncio"
+          }
+        },
+        {
+          "valor": "espaco",
+          "rotulo": "Dar espaço e ficar por perto",
+          "pictograma": {
+            "busca_arasaac_pt": "esperar"
+          }
+        },
+        {
+          "valor": "tirar_pessoas",
+          "rotulo": "Tirar as pessoas em volta",
+          "pictograma": {
+            "busca_arasaac_pt": "sair"
+          }
+        },
+        {
+          "valor": "lugar_calmo",
+          "rotulo": "Levar para um lugar calmo",
+          "pictograma": {
+            "busca_arasaac_pt": "tranquilo"
+          }
+        },
+        {
+          "valor": "objeto",
+          "rotulo": "Oferecer meu fone ou objeto",
+          "pictograma": {
+            "busca_arasaac_pt": "fone de ouvido"
+          },
+          "rotulo_familia": "Oferecer o fone ou objeto"
+        }
+      ],
+      "permite_outro": true,
+      "showIf": {
+        "campo": "A08_contextos_cuidado",
+        "op": "inclui",
+        "valor": "crise"
+      },
+      "obrigatoria": false,
+      "sensivel": false,
+      "visibilidade_padrao": [
+        "professor",
+        "saude",
+        "terapeuta",
+        "lazer",
+        "cuidador",
+        "familia"
+      ],
+      "faixa_etaria": [
+        "crianca",
+        "adolescente",
+        "adulto"
+      ],
+      "permite_nao_sei": true,
+      "permite_pular": true,
+      "conta_no_contador": true,
+      "tempo_estimado_seg": 35,
+      "perfil_titulo": "Numa crise, faça isso"
+    },
+    {
+      "id": "K02_toque",
+      "secao": "crise",
+      "tipo": "escala3",
+      "texto_eu": "Toque numa crise, para mim é",
+      "texto_familia": "Toque numa crise, para [nome] é",
+      "opcoes": [
+        {
+          "valor": "ajuda",
+          "rotulo": "Ajuda",
+          "pictograma": {
+            "busca_arasaac_pt": "abraçar"
+          }
+        },
+        {
+          "valor": "se_deixar",
+          "rotulo": "Só se eu deixar",
+          "pictograma": {
+            "busca_arasaac_pt": "perguntar"
+          },
+          "rotulo_familia": "Só se deixar"
+        },
+        {
+          "valor": "nao",
+          "rotulo": "Não me toque",
+          "pictograma": {
+            "busca_arasaac_pt": "não"
+          },
+          "rotulo_familia": "Não tocar"
+        }
+      ],
+      "permite_outro": false,
+      "showIf": {
+        "campo": "A08_contextos_cuidado",
+        "op": "inclui",
+        "valor": "crise"
+      },
+      "obrigatoria": false,
+      "sensivel": false,
+      "visibilidade_padrao": [
+        "professor",
+        "saude",
+        "terapeuta",
+        "lazer",
+        "cuidador",
+        "familia"
+      ],
+      "faixa_etaria": [
+        "crianca",
+        "adolescente",
+        "adulto"
+      ],
+      "permite_nao_sei": true,
+      "permite_pular": true,
+      "conta_no_contador": true,
+      "tempo_estimado_seg": 25,
+      "perfil_titulo": "Toque numa crise"
+    },
+    {
+      "id": "K03_falar",
+      "secao": "crise",
+      "tipo": "escala3",
+      "texto_eu": "Numa crise, eu consigo falar",
+      "texto_familia": "Numa crise, [nome] consegue falar",
+      "opcoes": [
+        {
+          "valor": "sim",
+          "rotulo": "Sim",
+          "pictograma": {
+            "busca_arasaac_pt": "sim"
+          }
+        },
+        {
+          "valor": "as_vezes",
+          "rotulo": "Às vezes",
+          "pictograma": {
+            "busca_arasaac_pt": "às vezes"
+          }
+        },
+        {
+          "valor": "nao",
+          "rotulo": "Não",
+          "pictograma": {
+            "busca_arasaac_pt": "não"
+          }
+        }
+      ],
+      "permite_outro": false,
+      "showIf": {
+        "campo": "A08_contextos_cuidado",
+        "op": "inclui",
+        "valor": "crise"
+      },
+      "obrigatoria": false,
+      "sensivel": false,
+      "visibilidade_padrao": [
+        "professor",
+        "saude",
+        "terapeuta",
+        "lazer",
+        "cuidador",
+        "familia"
+      ],
+      "faixa_etaria": [
+        "crianca",
+        "adolescente",
+        "adulto"
+      ],
+      "permite_nao_sei": true,
+      "permite_pular": true,
+      "conta_no_contador": true,
+      "tempo_estimado_seg": 20,
+      "perfil_titulo": "Consigo falar numa crise?"
+    },
+    {
+      "id": "K04_depois",
+      "secao": "crise",
+      "tipo": "multipla",
+      "texto_eu": "Depois de uma crise, eu preciso de",
+      "texto_familia": "Depois de uma crise, [nome] precisa de",
+      "opcoes": [
+        {
+          "valor": "descanso",
+          "rotulo": "Descanso e silêncio",
+          "pictograma": {
+            "busca_arasaac_pt": "descansar"
+          }
+        },
+        {
+          "valor": "agua",
+          "rotulo": "Água ou comida",
+          "pictograma": {
+            "busca_arasaac_pt": "água"
+          }
+        },
+        {
+          "valor": "nao_falar",
+          "rotulo": "Não falar disso na hora",
+          "pictograma": {
+            "busca_arasaac_pt": "silêncio"
+          }
+        },
+        {
+          "valor": "conversar_depois",
+          "rotulo": "Conversar mais tarde",
+          "pictograma": {
+            "busca_arasaac_pt": "conversar"
+          }
+        },
+        {
+          "valor": "avisar_familia",
+          "rotulo": "Avisar minha família",
+          "pictograma": {
+            "busca_arasaac_pt": "telefone"
+          },
+          "rotulo_familia": "Avisar a família"
+        }
+      ],
+      "permite_outro": true,
+      "showIf": {
+        "campo": "A08_contextos_cuidado",
+        "op": "inclui",
+        "valor": "crise"
+      },
+      "obrigatoria": false,
+      "sensivel": false,
+      "visibilidade_padrao": [
+        "professor",
+        "saude",
+        "terapeuta",
+        "lazer",
+        "cuidador",
+        "familia"
+      ],
+      "faixa_etaria": [
+        "crianca",
+        "adolescente",
+        "adulto"
+      ],
+      "permite_nao_sei": true,
+      "permite_pular": true,
+      "conta_no_contador": true,
+      "tempo_estimado_seg": 35,
+      "perfil_titulo": "Depois da crise"
+    },
+    {
+      "id": "X00_quer_saude",
+      "secao": "opcional_sensivel",
+      "tipo": "unica",
+      "texto_eu": "Quer incluir remédios, alergias e contato de emergência?",
+      "texto_familia": "Quer incluir remédios, alergias e contato de emergência de [nome]?",
+      "opcoes": [
+        {
+          "valor": "sim",
+          "rotulo": "Sim",
+          "pictograma": {
+            "busca_arasaac_pt": "sim"
+          }
+        },
+        {
+          "valor": "agora_nao",
+          "rotulo": "Agora não",
+          "pictograma": {
+            "busca_arasaac_pt": "não"
+          }
+        }
+      ],
+      "permite_outro": false,
+      "showIf": null,
+      "obrigatoria": false,
+      "sensivel": false,
+      "visibilidade_padrao": [],
+      "faixa_etaria": [
+        "crianca",
+        "adolescente",
+        "adulto"
+      ],
+      "permite_nao_sei": true,
+      "permite_pular": true,
+      "conta_no_contador": false,
+      "tempo_estimado_seg": 15,
+      "nota": "Mostrada após o núcleo e os módulos. O perfil funciona sem esta seção. Diagnóstico/condição NÃO é perguntado aqui: só em A09/A10 (decisão D15, um caminho só)."
+    },
+    {
+      "id": "X02_medicacao",
+      "secao": "opcional_sensivel",
+      "tipo": "texto_curto",
+      "texto_eu": "Remédios que eu uso (nome e horário)",
+      "texto_familia": "Remédios que [nome] usa (nome e horário)",
+      "opcoes": [],
+      "permite_outro": false,
+      "showIf": {
+        "campo": "X00_quer_saude",
+        "op": "em",
+        "valor": [
+          "sim"
+        ]
+      },
+      "obrigatoria": false,
+      "sensivel": true,
+      "visibilidade_padrao": [
+        "saude",
+        "cuidador",
+        "familia"
+      ],
+      "faixa_etaria": [
+        "crianca",
+        "adolescente",
+        "adulto"
+      ],
+      "permite_nao_sei": true,
+      "permite_pular": true,
+      "conta_no_contador": false,
+      "tempo_estimado_seg": 40,
+      "perfil_titulo": "Remédios que eu uso",
+      "nota": "Texto livre; sem dose estruturada nem lembrete no MVP."
+    },
+    {
+      "id": "X03_alergias",
+      "secao": "opcional_sensivel",
+      "tipo": "texto_curto",
+      "texto_eu": "Alergias ou o que não posso comer ou usar",
+      "texto_familia": "Alergias de [nome]",
+      "opcoes": [],
+      "permite_outro": false,
+      "showIf": {
+        "campo": "X00_quer_saude",
+        "op": "em",
+        "valor": [
+          "sim"
+        ]
+      },
+      "obrigatoria": false,
+      "sensivel": true,
+      "visibilidade_padrao": [
+        "saude",
+        "cuidador",
+        "lazer",
+        "professor",
+        "familia"
+      ],
+      "faixa_etaria": [
+        "crianca",
+        "adolescente",
+        "adulto"
+      ],
+      "permite_nao_sei": true,
+      "permite_pular": true,
+      "conta_no_contador": false,
+      "tempo_estimado_seg": 30,
+      "perfil_titulo": "Minhas alergias"
+    },
+    {
+      "id": "X04_contato_emergencia",
+      "secao": "opcional_sensivel",
+      "tipo": "texto_curto",
+      "texto_eu": "Quem chamar numa emergência (nome e telefone)",
+      "texto_familia": "Quem chamar numa emergência (nome e telefone)",
+      "opcoes": [],
+      "permite_outro": false,
+      "showIf": {
+        "campo": "X00_quer_saude",
+        "op": "em",
+        "valor": [
+          "sim"
+        ]
+      },
+      "obrigatoria": false,
+      "sensivel": true,
+      "visibilidade_padrao": [
+        "professor",
+        "saude",
+        "lazer",
+        "cuidador",
+        "trabalho"
+      ],
+      "faixa_etaria": [
+        "crianca",
+        "adolescente",
+        "adulto"
+      ],
+      "permite_nao_sei": true,
+      "permite_pular": true,
+      "conta_no_contador": false,
+      "tempo_estimado_seg": 40,
+      "perfil_titulo": "Contato de emergência",
+      "nota": "Para trabalho (adulto) o dono confirma na tela de compartilhamento."
+    }
+  ]
+}

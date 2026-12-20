@@ -1,0 +1,623 @@
+/* Tela do perfil (S11) e componente SecaoPerfil. Só usa variáveis de src/styles.css (tema Soft Skillo):
+   os modos de apresentação (fonte grande, figuras, ouvir) chegam pelos atributos na raiz e mudam
+   tamanho e espaço sozinhos. Laranja-marca só em borda e faixa, nunca em texto. */
+
+.perfil-pagina {
+  width: 100%;
+  max-width: 44rem;
+  margin: 0 auto;
+}
+
+.perfil-titulo {
+  margin: 0 0 var(--esp-3);
+  font-size: var(--fonte-pergunta);
+  line-height: 1.3;
+}
+
+.perfil-apoio {
+  margin: 0 0 var(--esp-3);
+  max-width: var(--leitura-largura);
+  color: var(--cor-texto-suave);
+  font-size: var(--fonte-apoio);
+}
+
+.perfil-estado,
+.perfil-estado-revisao {
+  margin: 0 0 var(--esp-4);
+  font-size: var(--fonte-apoio);
+  font-weight: 700;
+  color: var(--cor-preto);
+}
+
+.perfil-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-3);
+  margin: 0 0 var(--esp-6);
+}
+
+.perfil-bloqueio {
+  margin: 0;
+  padding: var(--esp-3) var(--esp-4);
+  background: var(--cor-creme);
+  border-radius: var(--raio);
+  max-width: var(--leitura-largura);
+}
+
+/* ---------- Cabeçalho e "Sou assim" (S44b, proposta A da S42) ----------
+   Cabeçalho compacto: bloco creme com o avatar ao lado do nome e do contexto; embaixo, o chip de
+   revisão e os links. O "Sou assim:" é um cartão branco de contorno fino logo abaixo. Texto preto
+   ou cinza-escuro sobre creme (7,2:1 o cinza); o laranja-marca não vira texto. */
+.apresentacao {
+  display: grid;
+  gap: var(--esp-3);
+  margin: 0 0 var(--esp-5);
+}
+
+.apresentacao-cabeca {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--esp-2) var(--esp-4);
+  align-items: center;
+  padding: var(--esp-4);
+  background: var(--cor-creme);
+  border-radius: var(--raio);
+}
+
+/* Tela muito estreita (zoom de texto a 200%, 320 px ou menos): o avatar continua ao lado do nome,
+   menor, e a coluna do nome pode encolher e quebrar a palavra em vez de estourar a tela. */
+@media (max-width: 21rem) {
+  .apresentacao-cabeca {
+    gap: var(--esp-2);
+    padding: var(--esp-2) var(--esp-3);
+  }
+
+  .apresentacao-cabeca .avatar {
+    width: 2.5rem;
+    height: 2.5rem;
+    font-size: 0.9rem;
+  }
+
+  .apresentacao-cabeca .apresentacao-nome {
+    font-size: 1.25rem;
+  }
+
+  .perfil-chip-revisao {
+    padding-inline: var(--esp-2);
+  }
+}
+
+.apresentacao-identidade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--esp-1);
+  min-width: 0;
+}
+
+.apresentacao-nome {
+  max-width: 100%;
+  margin: 0;
+  font-size: 1.875rem;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+}
+
+.apresentacao-contexto {
+  margin: 0;
+  color: var(--cor-texto-suave);
+  font-size: var(--fonte-apoio);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+/* Linha de baixo do cabeçalho: ocupa a largura toda, sob o avatar e o nome. */
+.apresentacao-extra {
+  display: grid;
+  grid-column: 1 / -1;
+  gap: var(--esp-3);
+  justify-items: start;
+  min-width: 0;
+}
+
+.perfil-chip-revisao {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-2);
+  margin: 0;
+  padding: 0.375rem 0.875rem 0.375rem 0.625rem;
+  background: var(--cor-superficie);
+  border-radius: var(--raio-pilula);
+  color: var(--cor-texto-suave);
+  font-size: var(--fonte-apoio);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.perfil-chip-icone {
+  flex: none;
+  width: 1.375rem;
+  height: 1.375rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* "Trocar avatar" e "Continuar respondendo" (e as dicas, quando há): links pequenos, alvo de 44 px. */
+.perfil-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-2) var(--esp-4);
+}
+
+/* S49: os botões do dono ficam logo abaixo do cartão curto, fora da faixa do cabeçalho. */
+.perfil-links-cartao {
+  margin: 0 0 var(--esp-5);
+}
+
+.perfil-trocar-avatar {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--alvo-minimo);
+  color: var(--cor-preto);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.apresentacao .perfil-bloqueio {
+  max-width: none;
+  background: var(--cor-superficie);
+}
+
+/* Seção ganhou resposta depois da revisão: aviso curto abaixo do cabeçalho (texto preto sobre pêssego). */
+.perfil-novas {
+  margin: 0 0 var(--esp-4);
+  padding: var(--esp-3) var(--esp-4);
+  background: var(--cor-pessego);
+  border-radius: var(--raio-cartao);
+  color: var(--cor-texto);
+  font-weight: 700;
+}
+
+.perfil-novas p {
+  margin: 0;
+}
+
+.perfil-novas p + p {
+  margin-top: var(--esp-1);
+}
+
+.sou-assim {
+  display: grid;
+  gap: var(--esp-1);
+  padding: var(--esp-4);
+  background: var(--cor-superficie);
+  border: 2px solid var(--cor-borda);
+  border-bottom-width: var(--labio);
+  border-radius: var(--raio-cartao);
+}
+
+.sou-assim-rotulo {
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  font-weight: var(--peso-titulo);
+  color: var(--cor-laranja-texto);
+}
+
+.sou-assim-texto {
+  margin: 0 0 var(--esp-1);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.sou-assim-texto q {
+  quotes: '\201C' '\201D';
+}
+
+.sou-assim .selo-perfil {
+  margin: 0;
+}
+
+/* ---------- Faixa de ações (S44b) ----------
+   Fica grudada logo acima da barra de abas (a altura dela vem de --barra-inferior-altura, medida
+   pela tela) e é o último bloco da página: no fim da rolagem ocupa o próprio lugar e nunca cobre uma
+   seção. Em tela baixa ou muito estreita (zoom 200%) ela deixa de grudar e rola com a página, para
+   não tomar a tela inteira. */
+.perfil-barra-acoes {
+  position: sticky;
+  bottom: var(--barra-inferior-altura, 0px);
+  z-index: 4;
+  display: grid;
+  gap: var(--esp-3);
+  margin: var(--esp-5) calc(var(--esp-4) * -1) 0;
+  padding: var(--esp-3) var(--esp-4);
+  background: var(--cor-superficie);
+  border-top: 2px solid var(--cor-borda);
+}
+
+.perfil-barra-fala {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+}
+
+.perfil-barra-fala p {
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.perfil-barra-botoes {
+  display: grid;
+  /* dois botões lado a lado quando cabem (≥ 9 rem cada); senão empilham, sem cortar texto */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: var(--esp-2);
+}
+
+.perfil-barra-botoes .botao {
+  padding-inline: var(--esp-3);
+  text-align: center;
+}
+
+.perfil-barra-icone {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Foco do teclado nunca fica escondido atrás da faixa e das abas (WCAG 2.4.11). */
+:root:has(.perfil-barra-acoes) {
+  scroll-padding-bottom: calc(10rem + var(--esp-5));
+}
+
+@media (max-width: 640px) {
+  :root:has(.com-barra-inferior):has(.perfil-barra-acoes) {
+    scroll-padding-bottom: calc(17rem + var(--esp-5));
+  }
+}
+
+@media (max-height: 32rem), (max-width: 21rem) {
+  .perfil-barra-acoes {
+    position: static;
+  }
+
+  :root:has(.perfil-barra-acoes),
+  :root:has(.com-barra-inferior):has(.perfil-barra-acoes) {
+    scroll-padding-bottom: calc(6.5rem + var(--esp-5));
+  }
+}
+
+/* ---------- "O que me ajuda" em bolhas (direção B): pictograma grande, anel, rótulo embaixo ---------- */
+/* S49 (D32): o cartão curto junta três destes blocos ("Como me comunico", "O que me ajuda", "Evite")
+   num cartão só, com um filete entre eles. Cada bloco é uma região com o próprio título. */
+.cartao-apresentacao {
+  margin: 0 0 var(--esp-6);
+  border: 1px solid var(--cor-borda);
+}
+
+.ajuda-bloco + .ajuda-bloco,
+.ajuda-bloco + .cartao-apresentacao-crise {
+  margin-top: var(--esp-5);
+  padding-top: var(--esp-5);
+  border-top: 1px solid var(--cor-borda);
+}
+
+/* Texto livre ("Outro", app ou prancha): frase maior que uma palavra, então cantos menos redondos. */
+.bolha[data-livre='true'] {
+  border-radius: var(--raio-medio);
+}
+
+.ajuda-titulo {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+  margin: 0 0 var(--esp-4);
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+
+.ajuda-titulo-icone {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--raio-medio);
+  background: var(--cor-laranja-suave);
+}
+
+.ajuda-titulo-icone img {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.ajuda-grupo + .ajuda-grupo {
+  margin-top: var(--esp-4);
+}
+
+.ajuda-grupo .selo-perfil {
+  margin-bottom: var(--esp-3);
+}
+
+/* S43: o que a família diz vira um bloco azul (texto preto 15,4:1; selo azul 7,3:1). */
+.ajuda-grupo[data-origem='familia'] {
+  padding: var(--esp-3) var(--esp-4) var(--esp-4);
+  background: var(--cor-familia-fundo);
+  border-radius: var(--raio-cartao);
+}
+
+.ajuda-grupo[data-origem='familia'] .selo-perfil {
+  color: var(--cor-familia-texto);
+}
+
+.ajuda-grupo[data-origem='familia'] .selo-perfil::before {
+  background: var(--cor-familia-texto);
+  border-radius: 2px;
+  transform: rotate(45deg);
+}
+
+/* ---------- Bolinhas (S38b, D26) ----------
+   Pílula pequena com texto: cada coisa que ajuda ou incomoda, cada gosto, é uma bolinha. Elas
+   correm em linha e quebram para a de baixo (flex-wrap): quantas colunas couberem, sem rolagem
+   lateral em 320 px. Texto em var(--fonte-corpo): 16 px, 18 px no modo leitura fácil.
+   O pictograma pequeno fica à esquerda quando o modo figuras deixa; sem ele a bolinha é só texto.
+   Texto escuro sobre pêssego (15,6:1) ou sobre azul-claro da família (16,6:1). O contorno é
+   enfeite; o que separa a família da pessoa é a borda TRACEJADA e o selo de origem, nunca só cor.
+   S43: sem contorno (o bloco areia ou azul em volta já dá a cor); a bolinha da pessoa é areia no
+   cartão "O que me ajuda" e branca dentro do item do perfil. */
+.bolhas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bolha {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--esp-2);
+  max-width: 100%;
+  min-height: 2.5rem;
+  padding: 0.3125rem var(--esp-4);
+  background: var(--cor-areia);
+  border-radius: var(--raio-pilula);
+  color: var(--cor-texto);
+  font-size: var(--fonte-corpo);
+  font-weight: 400;
+  line-height: 1.35;
+  text-align: left;
+}
+
+/* Com figura, o disco encosta na curva da pílula (padding menor à esquerda). */
+.bolha:has(.bolha-figura) {
+  padding-left: 0.3125rem;
+}
+
+.bolha-figura {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--bolha-figura);
+  aspect-ratio: 1;
+  background: var(--cor-superficie);
+  border-radius: 50%;
+}
+
+.bolha-figura img {
+  width: 82%;
+  height: 82%;
+  object-fit: contain;
+}
+
+.bolha-rotulo {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Dentro do item do perfil (bloco areia), a bolinha da pessoa é branca. */
+.item-perfil .bolha {
+  background: var(--cor-superficie);
+}
+
+/* A família: bolinha branca dentro do bloco azul, borda tracejada (forma) e o selo "Família diz"
+   do grupo. Tracejado azul sobre branco: 7,3:1 (vale 3:1). */
+.ajuda-grupo[data-origem='familia'] .bolha,
+.grupo-resposta[data-origem='familia'] .bolha {
+  background: var(--cor-superficie);
+  border: 2px dashed var(--cor-familia-texto);
+  color: var(--cor-texto);
+}
+
+/* Sem figuras (preferência da pessoa): só texto, o padding volta ao normal. */
+:root[data-figuras='nenhuma'] .bolha-figura {
+  display: none;
+}
+
+:root[data-figuras='nenhuma'] .bolha:has(.bolha-figura) {
+  padding-left: var(--esp-4);
+}
+
+/* ---------- Seção ----------
+   S43: a seção não é mais uma caixa branca com sombra. Ela é um título e uma lista de blocos areia
+   (um por pergunta) direto sobre a tela branca. */
+.secao-perfil {
+  margin: 0 0 var(--esp-6);
+  padding: 0;
+}
+
+.secao-perfil-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--esp-4);
+  row-gap: var(--esp-2);
+  margin: 0 0 var(--esp-3);
+}
+
+.secao-perfil-titulo {
+  display: flex;
+  flex: 1 1 14rem;
+  align-items: center;
+  gap: var(--esp-3);
+  min-width: 0;
+  margin: 0;
+  font-size: calc(var(--fonte-pergunta) * 0.85);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+/* Ícone do título da seção (S39): quadrado arredondado pêssego com traço laranja-selo (8,3:1). */
+.secao-perfil-icone {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--raio-medio);
+  background: var(--cor-laranja-suave);
+  color: var(--cor-laranja-selo);
+}
+
+.secao-perfil-revisao,
+.secao-perfil-nota {
+  flex: 1 1 100%;
+  margin: 0;
+  font-size: var(--fonte-apoio);
+  color: var(--cor-texto-suave);
+}
+
+.secao-perfil-topo .botao.pergunta-ouvir {
+  margin-bottom: 0;
+}
+
+.itens-perfil,
+.respostas-perfil,
+.rotulos-perfil {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Cada pergunta do perfil é um bloco areia, sem contorno e sem sombra. Texto preto sobre areia:
+   15,7:1; apoio #4a4a4a sobre areia: 7,7:1. */
+.itens-perfil {
+  display: grid;
+  gap: var(--esp-3);
+}
+
+.item-perfil {
+  padding: var(--esp-4);
+  background: var(--cor-areia);
+  border-radius: var(--raio-cartao);
+}
+
+.item-perfil-titulo {
+  margin: 0 0 var(--esp-2);
+  font-size: 1.125rem;
+  line-height: 1.3;
+  color: var(--cor-preto);
+}
+
+/* Respostas de origens diferentes: lado a lado quando cabe, empilhadas quando não cabe. */
+.respostas-perfil {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: var(--esp-3);
+}
+
+.resposta-perfil {
+  padding: var(--esp-3) var(--esp-4);
+  background: var(--cor-superficie);
+  border: 2px solid transparent;
+  border-radius: var(--raio-medio);
+}
+
+/* A origem aparece sempre em texto (o selo) e em forma, nunca só em cor:
+   "Eu digo" = círculo, bloco branco; "Família diz" = losango, bloco azul de borda tracejada
+   (tracejado azul sobre azul-claro: 7,3:1, vale 3:1). */
+.resposta-perfil[data-origem='familia'] {
+  background: var(--cor-familia-fundo);
+  border-color: var(--cor-familia-texto);
+  border-style: dashed;
+}
+
+/* S38c: o selo é legenda, não resposta. Sem fundo e sem pílula (a pílula pêssego é só das bolinhas de
+   resposta): ponto + texto em negrito, preto (18:1) com o ponto em laranja-texto. Continua visível. */
+.selo-perfil {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 var(--esp-2);
+  padding: 0;
+  font-size: var(--fonte-apoio);
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--cor-texto);
+}
+
+.selo-perfil::before {
+  content: '';
+  flex: none;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+  background: var(--cor-laranja-texto);
+}
+
+.resposta-perfil[data-origem='familia'] .selo-perfil {
+  color: var(--cor-familia-texto);
+}
+
+.resposta-perfil[data-origem='familia'] .selo-perfil::before {
+  background: var(--cor-familia-texto);
+  border-radius: 2px;
+  transform: rotate(45deg);
+}
+
+.rotulos-perfil li {
+  padding: var(--esp-1) 0;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Vazio ---------- */
+.perfil-vazio {
+  margin: 0 0 var(--esp-6);
+  padding: var(--esp-4);
+  background: var(--cor-creme);
+  border-radius: var(--raio-cartao);
+}
+
+.perfil-vazio-titulo {
+  margin: 0 0 var(--esp-2);
+  font-size: 1.25rem;
+}
+
+/* ---------- Aviso de "Pronto!" e erro ao marcar a revisão ---------- */
+.perfil-aprovado {
+  margin: 0;
+  font-weight: 700;
+  color: var(--cor-preto);
+}
+
+.perfil-erro {
+  margin: var(--esp-3) 0 0;
+  padding: var(--esp-3);
+  background: var(--cor-erro-fundo);
+  color: var(--cor-erro);
+  border-radius: var(--raio);
+  font-weight: 700;
+}

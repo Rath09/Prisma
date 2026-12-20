@@ -1,0 +1,182 @@
+/* Tela de escolher o avatar (S37b). Só variáveis do tema (src/styles.css). Sem animação nenhuma. */
+
+.avatar-pagina {
+  max-width: var(--leitura-largura);
+}
+
+.avatar-cartao > h1 {
+  margin-top: 0;
+}
+
+.avatar-apoio {
+  margin: 0 0 var(--esp-4);
+  color: var(--cor-texto-suave);
+}
+
+.avatar-previa {
+  display: flex;
+  justify-content: center;
+  margin: 0 0 var(--esp-5);
+  padding: var(--esp-4);
+  background: var(--cor-capa);
+  border-radius: var(--raio-medio);
+}
+
+.avatar-previa > .avatar {
+  border: 5px solid var(--cor-superficie);
+}
+
+/* Com cordão, a prévia empilha o avatar e a legenda escrita (o que quem vê o perfil vai ler). */
+.avatar-previa:has(.cordao-legenda) {
+  flex-direction: column;
+  align-items: center;
+  gap: var(--esp-2);
+}
+
+/* ---------- Cordão (D35, S55b) ---------- */
+/* Aviso de que o cordão aparece para todos com quem a pessoa compartilhar (regra 4). Texto preto
+   sobre pêssego, com fio à esquerda: a cor nunca é a única pista. */
+.cordao-aviso {
+  margin: 0 0 var(--esp-3);
+  padding: var(--esp-3) var(--esp-4);
+  background: var(--cor-pessego);
+  border-left: 4px solid var(--cor-preto);
+  border-radius: var(--raio-medio);
+  color: var(--cor-texto);
+  font-weight: 700;
+}
+
+.cordao-sugestao {
+  margin: 0 0 var(--esp-3);
+}
+
+.avatar-opcao-detalhe {
+  display: block;
+  color: var(--cor-texto-suave);
+  font-weight: 400;
+}
+
+/* Selo "Sugerido": texto escrito, não só cor. */
+.avatar-opcao-selo {
+  padding: 0 var(--esp-2);
+  border: 2px solid var(--cor-preto);
+  border-radius: 999px;
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+  font-size: var(--fonte-apoio);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.avatar-grupo {
+  margin: 0 0 var(--esp-5);
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.avatar-grupo > legend {
+  margin-bottom: var(--esp-3);
+  padding: 0;
+  font-weight: 700;
+}
+
+.avatar-opcoes {
+  display: grid;
+  /* 7,25 rem: "Videogame" cabe inteiro mesmo com o espaçamento largo do modo leitura fácil. */
+  grid-template-columns: repeat(auto-fill, minmax(7.25rem, 1fr));
+  gap: var(--esp-3);
+}
+
+/* Cada opção é um cartão apertável: o <input> de rádio cobre o cartão todo (alvo bem maior que
+   44 px), mas fica invisível; quem aparece é o círculo de prévia, o nome escrito e o ✓ de marcado. */
+.avatar-opcao {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--esp-2);
+  min-height: var(--alvo-conforto);
+  padding: var(--esp-3) var(--esp-2);
+  background: var(--cor-areia);
+  border: 2px solid var(--cor-borda-forte);
+  border-bottom-width: var(--labio);
+  border-radius: var(--raio-cartao);
+  text-align: center;
+  cursor: pointer;
+}
+
+.avatar-opcao > input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.avatar-opcao:has(> input:checked) {
+  background: var(--cor-creme);
+  border-color: var(--cor-laranja-labio);
+}
+
+.avatar-opcao:has(> input:focus-visible) {
+  outline: var(--foco);
+  outline-offset: var(--foco-distancia);
+  box-shadow: var(--foco-halo);
+}
+
+.avatar-opcao-visual {
+  position: relative;
+  display: inline-flex;
+}
+
+/* ✓ no canto de cima do círculo marcado: a cor e a borda não são a única pista. Em cima, porque o
+   mosquetão do cordão pende embaixo, no meio, e o ✓ de baixo encostava nele a 56 px. */
+.avatar-opcao > input:checked ~ .avatar-opcao-visual::after {
+  content: '✓';
+  position: absolute;
+  top: -0.375rem;
+  right: -0.375rem;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--cor-preto);
+  color: var(--cor-superficie);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.avatar-opcao-nome {
+  font-size: var(--fonte-apoio);
+  overflow-wrap: break-word;
+}
+
+.avatar-opcao > input:checked ~ .avatar-opcao-nome {
+  font-weight: 700;
+}
+
+.avatar-erro {
+  margin: 0 0 var(--esp-4);
+  padding: var(--esp-3) var(--esp-4);
+  background: var(--cor-erro-fundo);
+  border-left: 4px solid var(--cor-erro);
+  border-radius: var(--raio-medio);
+  color: var(--cor-erro);
+  font-weight: 700;
+}
+
+.avatar-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-3);
+}
+
+.avatar-acoes > [aria-disabled='true'] {
+  cursor: progress;
+  opacity: 0.7;
+}

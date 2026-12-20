@@ -1,0 +1,254 @@
+/* Peças do wizard que src/ui não tem: campo de texto (nome, "Outro") e o aviso fixo do módulo crise.
+   Só variáveis de src/styles.css. Moldura da tela (.pergunta, -titulo, -aviso...) vem de src/ui/ui.css. */
+
+.campo-texto {
+  display: grid;
+  gap: var(--esp-2);
+  margin: 0 0 var(--esp-5);
+  font-size: var(--fonte-corpo);
+}
+
+.campo-texto-rotulo {
+  font-weight: 700;
+  color: var(--cor-texto);
+}
+
+.campo-texto-entrada {
+  width: 100%;
+  min-height: var(--alvo-conforto);
+  padding: var(--esp-2) var(--esp-3);
+  border: var(--borda-fina) solid var(--cor-borda-forte);
+  border-radius: var(--raio-campo);
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+}
+
+.opcoes + .campo-texto {
+  margin-top: var(--esp-4);
+}
+
+/* Regra 7 do CLAUDE.md: aviso fixo em toda pergunta do módulo crise. Ícone + texto, nunca só cor. */
+.aviso-crise {
+  display: flex;
+  gap: var(--esp-3);
+  align-items: flex-start;
+  margin: 0 0 var(--esp-5);
+  padding: var(--esp-3) var(--esp-4);
+  border: var(--borda-fina) solid var(--cor-preto);
+  border-left: 6px solid var(--cor-laranja);
+  border-radius: var(--raio-medio);
+  background: var(--cor-creme);
+  color: var(--cor-texto);
+}
+
+.aviso-crise-icone {
+  flex: none;
+  font-weight: 700;
+}
+
+.aviso-crise p {
+  margin: 0;
+}
+
+.aviso-crise-principal {
+  font-weight: 700;
+}
+
+/* Sugestão da camada 3 (ler as perguntas sozinho): oferece, não impõe. Sem animação.
+   A região de status fica na tela desde o começo, vazia; a caixa só aparece quando há o que dizer. */
+.sugestao-leitura-texto {
+  margin: 0;
+  font-weight: 700;
+  color: var(--cor-texto);
+}
+
+.sugestao-leitura-ativa {
+  display: grid;
+  gap: var(--esp-3);
+  justify-items: start;
+  margin: 0 0 var(--esp-5);
+  padding: var(--esp-3) var(--esp-4);
+  border: var(--borda-fina) solid var(--cor-preto);
+  border-left: 6px solid var(--cor-laranja);
+  border-radius: var(--raio-medio);
+  background: var(--cor-creme);
+}
+
+.sugestao-leitura-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-3);
+}
+
+/* ---------- Tela da pergunta "cara de app" (S44a, direção A da S42) ----------
+   Três faixas: cabeçalho fixo no alto (X + barra), corpo que rola, rodapé fixo embaixo (Voltar / Não sei /
+   Pular e Continuar). "Fixo" aqui é `sticky`: as faixas ficam coladas na borda da tela, mas continuam no
+   fluxo da página, então o corpo nunca passa por baixo delas. Em tela muito baixa (celular deitado, zoom
+   de 200%) elas deixam de colar e rolam com a página, para não comerem a tela. */
+.pergunta.pergunta-app {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  /* S43b: na tela da pergunta ela não é caixa; quem aparece são o balão e as opções. */
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  /* Mantém o rodapé perto da borda de baixo mesmo em pergunta curta (topo + folga da página). */
+  min-height: calc(100dvh - 8rem);
+}
+
+.pergunta-cabeca {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--esp-3);
+  padding: var(--esp-3) var(--esp-4) var(--esp-2);
+  background: var(--cor-superficie);
+}
+
+/* S43b: a faixa de aviso (chip "Teste sem conta") já separa do topo; sem a folga dupla do <main>. */
+main:has(.pergunta-app) {
+  padding-top: var(--esp-2);
+}
+
+/* O Progresso é um bloco só (texto + barra); aqui seus filhos entram direto na grade do cabeçalho:
+   a barra ao lado do X, o contador embaixo, nos dois casos com a mesma ordem de leitura de antes. */
+.pergunta-cabeca .progresso {
+  display: contents;
+}
+
+.pergunta-cabeca .progresso-trilha {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.pergunta-cabeca .progresso-texto {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  margin: var(--esp-1) 0 0;
+}
+
+.pergunta-fechar {
+  grid-column: 1;
+  grid-row: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--esp-1);
+  min-width: var(--alvo-minimo);
+  min-height: var(--alvo-minimo);
+  padding: 0 var(--esp-2);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  background: none;
+  border: 2px solid transparent;
+  border-radius: var(--raio-medio);
+  color: var(--cor-texto-suave);
+  cursor: pointer;
+}
+
+.pergunta-fechar:hover {
+  background: var(--cor-creme);
+  color: var(--cor-texto);
+}
+
+.pergunta-corpo {
+  flex: 1;
+  padding: var(--esp-3) var(--esp-4) var(--esp-5);
+}
+
+.pergunta-corpo .bloco-estimativa {
+  margin-top: 0;
+}
+
+/* Dentro do balão o título e o "Ouvir" não levam as margens de quando ficavam soltos na página. */
+.pergunta-corpo .balao .pergunta-titulo,
+.pergunta-corpo .balao .botao.pergunta-ouvir {
+  margin: 0;
+}
+
+/* O título na fala do esquilo é um pouco menor que o título solto de antes (o balão é mais estreito). */
+.pergunta-corpo .balao .pergunta-titulo {
+  font-size: calc(var(--fonte-pergunta) - 0.25rem);
+}
+
+.pergunta-corpo .balao-linha {
+  margin-bottom: var(--esp-4);
+}
+
+.pergunta-corpo .pergunta-apoio {
+  margin-top: 0;
+}
+
+.pergunta-rodape {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: grid;
+  gap: var(--esp-2);
+  margin-top: auto;
+  padding: var(--esp-3) var(--esp-4);
+  background: var(--cor-superficie);
+  border-top: 2px solid var(--cor-borda);
+}
+
+/* A fileira de ações já tem o seu filete e o seu espaço (ui.css); no rodapé fixo quem faz isso é o rodapé. */
+.pergunta-rodape .pergunta-acoes {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* O foco por teclado nunca para atrás das faixas fixas (WCAG 2.4.11): o navegador deixa essa folga
+   ao rolar até o elemento focado. */
+:root:has(.pergunta-app) {
+  scroll-padding-top: 6rem; /* cabeçalho de ~93 px */
+  scroll-padding-bottom: 10rem; /* rodapé de ~150 px (S46: sem a frase "Tudo é salvo sozinho.") */
+}
+
+/* S46: abaixo de ~700 px de altura (celulares pequenos), cabeçalho e rodapé juntos passavam de 35% da
+   tela (36% a 375×667, mais ainda abaixo disso); aí eles rolam com a página, como já faziam abaixo de
+   512 px. */
+@media (max-height: 43.75rem) {
+  .pergunta-cabeca,
+  .pergunta-rodape {
+    position: static;
+  }
+
+  .pergunta.pergunta-app {
+    min-height: 0;
+  }
+
+  :root:has(.pergunta-app) {
+    scroll-padding-top: 0;
+    scroll-padding-bottom: 0;
+  }
+}
+
+/* Fim do questionário: três caminhos (voltar, início, ver o perfil), em linha que quebra. */
+/* "Parar e continuar depois": saída sempre visível, abaixo de Voltar/Não sei/Pular/Continuar. */
+.pergunta-parar {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--esp-4);
+}
+
+.pergunta-parar .botao {
+  min-height: var(--alvo-conforto);
+}
+
+.pergunta-acoes.fim-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.pergunta-acoes.fim-acoes .botao-principal {
+  margin-inline-start: auto;
+  min-width: 12rem;
+}

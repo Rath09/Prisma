@@ -1,0 +1,179 @@
+/* Tela do convidado (S13). Só variáveis de src/styles.css: os modos de apresentação valem sozinhos.
+   As seções do perfil vêm de ../perfil/perfil.css (SecaoPerfil). */
+
+.convidado-pagina {
+  width: 100%;
+  max-width: 44rem;
+  margin: 0 auto;
+}
+
+.convidado-titulo {
+  margin: 0 0 var(--esp-3);
+  font-size: var(--fonte-pergunta);
+  line-height: 1.3;
+}
+
+/* O foco vai para o título depois de "Tentar de novo": o contorno aparece, mas não é um botão. */
+.convidado-titulo:focus-visible {
+  outline: var(--foco);
+  outline-offset: var(--foco-distancia);
+}
+
+.convidado-apoio {
+  margin: 0 0 var(--esp-4);
+  max-width: var(--leitura-largura);
+  color: var(--cor-texto-suave);
+  font-size: var(--fonte-apoio);
+}
+
+.convidado-estado {
+  margin: 0 0 var(--esp-4);
+  font-size: var(--fonte-apoio);
+  font-weight: 700;
+  color: var(--cor-preto);
+}
+
+/* "Liberado para [papel]" (S44b): um selo preto só, com o rótulo e o papel na mesma pílula (texto +
+   forma, nunca só cor). Fica no fim do cabeçalho (CabecalhoPerfil, de ../perfil/perfil.css). Texto
+   branco sobre preto: 18,1:1. */
+.convidado-fatos {
+  margin: 0;
+  padding: 0;
+}
+
+.convidado-fato {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--esp-2);
+  max-width: 100%;
+  margin: 0;
+  padding: var(--esp-2) var(--esp-4);
+  background: var(--cor-preto);
+  border-radius: var(--raio-medio);
+  color: var(--cor-superficie);
+  font-family: var(--fonte-titulo);
+  font-weight: var(--peso-botao);
+  line-height: 1.3;
+}
+
+.convidado-fato dt,
+.convidado-fato dd {
+  margin: 0;
+  font-size: var(--fonte-apoio);
+  font-weight: inherit;
+  color: inherit;
+}
+
+.convidado-apresentacao {
+  margin: 0;
+  max-width: var(--leitura-largura);
+  color: var(--cor-texto);
+}
+
+/* Guia "Como ler este perfil" (S44b): bloco pêssego com o esquilo relaxando e o balão; embaixo, a
+   legenda dos selos. Texto escuro sobre pêssego (13,4:1). O aviso de vazio é creme. */
+.convidado-como,
+.convidado-vazio {
+  margin: 0 0 var(--esp-6);
+  padding: var(--esp-4);
+  background: var(--cor-pessego);
+  border-radius: var(--raio);
+  color: var(--cor-texto);
+}
+
+.convidado-como {
+  display: grid;
+  gap: var(--esp-3);
+}
+
+.convidado-vazio {
+  background: var(--cor-creme);
+}
+
+.convidado-como-titulo,
+.convidado-vazio-titulo {
+  margin: 0 0 var(--esp-2);
+  font-size: 1.25rem;
+}
+
+.convidado-como .balao .convidado-como-titulo {
+  margin: 0;
+}
+
+.convidado-como-texto {
+  font-weight: 400;
+}
+
+.convidado-legenda {
+  display: grid;
+  gap: var(--esp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Marca de cada origem: círculo laranja-texto para a pessoa, losango azul para a família (as mesmas
+   formas dos selos das respostas). Azul sobre pêssego: 6,4:1. */
+.convidado-legenda li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--esp-3);
+  font-weight: 700;
+}
+
+.convidado-legenda li::before {
+  content: '';
+  flex: none;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: var(--cor-laranja-texto);
+  transform: translateY(0.05em);
+}
+
+.convidado-legenda li[data-origem='familia'] {
+  color: var(--cor-familia-texto);
+}
+
+.convidado-legenda li[data-origem='familia']::before {
+  background: var(--cor-familia-texto);
+  border-radius: 2px;
+  transform: translateY(0.05em) rotate(45deg);
+}
+
+.convidado-como-parar {
+  margin: 0;
+  max-width: var(--leitura-largura);
+}
+
+.convidado-vazio p {
+  margin: 0;
+}
+
+/* S49 (D32): "Ver perfil completo". O botão ocupa a largura toda no celular (alvo ≥ 44 px) e a seta
+   gira quando abre; sem transição, então vale também com "reduzir movimento". */
+.convidado-completo {
+  margin: 0 0 var(--esp-6);
+}
+
+.convidado-completo-botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--esp-2);
+  width: 100%;
+  min-height: var(--alvo-minimo);
+  margin: 0 0 var(--esp-5);
+}
+
+.convidado-completo-botao[aria-expanded='true'] .convidado-completo-seta {
+  transform: rotate(180deg);
+}
+
+@media (min-width: 40rem) {
+  .convidado-completo-botao {
+    width: auto;
+    min-width: 16rem;
+  }
+}

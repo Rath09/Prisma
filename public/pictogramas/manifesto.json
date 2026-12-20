@@ -1,0 +1,693 @@
+{
+  "fonte": "ARASAAC (https://arasaac.org), Governo de Aragão",
+  "autor": "Sergio Palao",
+  "licenca": "CC BY-NC-SA 4.0",
+  "pictogramas": [
+    {
+      "busca": "à frente",
+      "arquivo": "a-frente.png",
+      "id": 5438
+    },
+    {
+      "busca": "abraçar",
+      "arquivo": "abracar.png",
+      "id": 6023
+    },
+    {
+      "busca": "acompanhar",
+      "arquivo": "acompanhar.png",
+      "id": 25762
+    },
+    {
+      "busca": "acreditar",
+      "arquivo": "acreditar.png",
+      "id": 35097
+    },
+    {
+      "busca": "adolescente",
+      "arquivo": "adolescente.png",
+      "id": 10206
+    },
+    {
+      "busca": "adulto",
+      "arquivo": "adulto.png",
+      "id": 6886
+    },
+    {
+      "busca": "agenda",
+      "arquivo": "agenda.png",
+      "id": 5898
+    },
+    {
+      "busca": "água",
+      "arquivo": "agua.png",
+      "id": 32464
+    },
+    {
+      "busca": "ajuda",
+      "arquivo": "ajuda.png",
+      "id": 12252
+    },
+    {
+      "busca": "ajudar",
+      "arquivo": "ajudar.png",
+      "id": 32648
+    },
+    {
+      "busca": "alvo",
+      "arquivo": "alvo.png",
+      "id": 11236
+    },
+    {
+      "busca": "amigo",
+      "arquivo": "amigo.png",
+      "id": 25790
+    },
+    {
+      "busca": "amigos",
+      "arquivo": "amigos.png",
+      "id": 2255
+    },
+    {
+      "busca": "animais",
+      "arquivo": "animais.png",
+      "id": 8025
+    },
+    {
+      "busca": "apontar",
+      "arquivo": "apontar.png",
+      "id": 6612
+    },
+    {
+      "busca": "às vezes",
+      "arquivo": "as-vezes.png",
+      "id": 27387
+    },
+    {
+      "busca": "atenção",
+      "arquivo": "atencao.png",
+      "id": 24863
+    },
+    {
+      "busca": "autismo",
+      "arquivo": "autismo.png",
+      "id": 26607
+    },
+    {
+      "busca": "avisar",
+      "arquivo": "avisar.png",
+      "id": 26622
+    },
+    {
+      "busca": "avós",
+      "arquivo": "avos.png",
+      "id": 6876
+    },
+    {
+      "busca": "balançar",
+      "arquivo": "balancar.png",
+      "id": 6883
+    },
+    {
+      "busca": "beber",
+      "arquivo": "beber.png",
+      "id": 6061
+    },
+    {
+      "busca": "bem",
+      "arquivo": "bem.png",
+      "id": 5397
+    },
+    {
+      "busca": "brinquedo",
+      "arquivo": "brinquedo.png",
+      "id": 9813
+    },
+    {
+      "busca": "cadeado",
+      "arquivo": "cadeado.png",
+      "id": 6957
+    },
+    {
+      "busca": "cadeira de rodas",
+      "arquivo": "cadeira-de-rodas.png",
+      "id": 25471
+    },
+    {
+      "busca": "calendário",
+      "arquivo": "calendario.png",
+      "id": 32488
+    },
+    {
+      "busca": "camiseta",
+      "arquivo": "camiseta.png",
+      "id": 2309
+    },
+    {
+      "busca": "cartão",
+      "arquivo": "cartao.png",
+      "id": 4751
+    },
+    {
+      "busca": "casa",
+      "arquivo": "casa.png",
+      "id": 6964
+    },
+    {
+      "busca": "cego",
+      "arquivo": "cego.png",
+      "id": 10198
+    },
+    {
+      "busca": "celular",
+      "arquivo": "celular.png",
+      "id": 25269
+    },
+    {
+      "busca": "cérebro",
+      "arquivo": "cerebro.png",
+      "id": 2696
+    },
+    {
+      "busca": "cheirar",
+      "arquivo": "cheirar.png",
+      "id": 25275
+    },
+    {
+      "busca": "chorar",
+      "arquivo": "chorar.png",
+      "id": 7147
+    },
+    {
+      "busca": "colega",
+      "arquivo": "colega.png",
+      "id": 39421
+    },
+    {
+      "busca": "comer",
+      "arquivo": "comer.png",
+      "id": 6456
+    },
+    {
+      "busca": "comunicador",
+      "arquivo": "comunicador.png",
+      "id": 37418
+    },
+    {
+      "busca": "continuar",
+      "arquivo": "continuar.png",
+      "id": 24998
+    },
+    {
+      "busca": "conversar",
+      "arquivo": "conversar.png",
+      "id": 6517
+    },
+    {
+      "busca": "cooperar",
+      "arquivo": "cooperar.png",
+      "id": 4570
+    },
+    {
+      "busca": "corpo",
+      "arquivo": "corpo.png",
+      "id": 6473
+    },
+    {
+      "busca": "correr",
+      "arquivo": "correr.png",
+      "id": 6465
+    },
+    {
+      "busca": "criança",
+      "arquivo": "crianca.png",
+      "id": 2484
+    },
+    {
+      "busca": "cuidador",
+      "arquivo": "cuidador.png",
+      "id": 7163
+    },
+    {
+      "busca": "curto",
+      "arquivo": "curto.png",
+      "id": 26002
+    },
+    {
+      "busca": "depois",
+      "arquivo": "depois.png",
+      "id": 32749
+    },
+    {
+      "busca": "descansar",
+      "arquivo": "descansar.png",
+      "id": 16643
+    },
+    {
+      "busca": "desenhar",
+      "arquivo": "desenhar.png",
+      "id": 8088
+    },
+    {
+      "busca": "desenho",
+      "arquivo": "desenho.png",
+      "id": 11238
+    },
+    {
+      "busca": "devagar",
+      "arquivo": "devagar.png",
+      "id": 4676
+    },
+    {
+      "busca": "difícil",
+      "arquivo": "dificil.png",
+      "id": 4629
+    },
+    {
+      "busca": "dislexia",
+      "arquivo": "dislexia.png",
+      "id": 32558
+    },
+    {
+      "busca": "dividir",
+      "arquivo": "dividir.png",
+      "id": 5707
+    },
+    {
+      "busca": "escola",
+      "arquivo": "escola.png",
+      "id": 32446
+    },
+    {
+      "busca": "escolher",
+      "arquivo": "escolher.png",
+      "id": 30510
+    },
+    {
+      "busca": "escrever",
+      "arquivo": "escrever.png",
+      "id": 2380
+    },
+    {
+      "busca": "esperar",
+      "arquivo": "esperar.png",
+      "id": 36914
+    },
+    {
+      "busca": "estetoscópio",
+      "arquivo": "estetoscopio.png",
+      "id": 6000
+    },
+    {
+      "busca": "eu",
+      "arquivo": "eu.png",
+      "id": 6632
+    },
+    {
+      "busca": "explicar",
+      "arquivo": "explicar.png",
+      "id": 8579
+    },
+    {
+      "busca": "falar",
+      "arquivo": "falar.png",
+      "id": 6517
+    },
+    {
+      "busca": "família",
+      "arquivo": "familia.png",
+      "id": 38351
+    },
+    {
+      "busca": "festa",
+      "arquivo": "festa.png",
+      "id": 7099
+    },
+    {
+      "busca": "fone de ouvido",
+      "arquivo": "fone-de-ouvido.png",
+      "id": 11208
+    },
+    {
+      "busca": "foto",
+      "arquivo": "foto.png",
+      "id": 7107
+    },
+    {
+      "busca": "futebol",
+      "arquivo": "futebol.png",
+      "id": 16743
+    },
+    {
+      "busca": "gostar",
+      "arquivo": "gostar.png",
+      "id": 37826
+    },
+    {
+      "busca": "gritar",
+      "arquivo": "gritar.png",
+      "id": 6552
+    },
+    {
+      "busca": "ideia",
+      "arquivo": "ideia.png",
+      "id": 6019
+    },
+    {
+      "busca": "igual",
+      "arquivo": "igual.png",
+      "id": 4667
+    },
+    {
+      "busca": "irmãos",
+      "arquivo": "irmaos.png",
+      "id": 34510
+    },
+    {
+      "busca": "jogar",
+      "arquivo": "jogar.png",
+      "id": 23392
+    },
+    {
+      "busca": "ler",
+      "arquivo": "ler.png",
+      "id": 7141
+    },
+    {
+      "busca": "língua gestual",
+      "arquivo": "lingua-gestual.png",
+      "id": 11754
+    },
+    {
+      "busca": "lista",
+      "arquivo": "lista.png",
+      "id": 7144
+    },
+    {
+      "busca": "longo",
+      "arquivo": "longo.png",
+      "id": 26162
+    },
+    {
+      "busca": "lugar",
+      "arquivo": "lugar.png",
+      "id": 9819
+    },
+    {
+      "busca": "luz",
+      "arquivo": "luz.png",
+      "id": 8619
+    },
+    {
+      "busca": "manhã",
+      "arquivo": "manha.png",
+      "id": 25704
+    },
+    {
+      "busca": "médico",
+      "arquivo": "medico.png",
+      "id": 6561
+    },
+    {
+      "busca": "medo",
+      "arquivo": "medo.png",
+      "id": 10261
+    },
+    {
+      "busca": "memória",
+      "arquivo": "memoria.png",
+      "id": 9157
+    },
+    {
+      "busca": "mensagem",
+      "arquivo": "mensagem.png",
+      "id": 37340
+    },
+    {
+      "busca": "mostrar",
+      "arquivo": "mostrar.png",
+      "id": 16823
+    },
+    {
+      "busca": "mudar",
+      "arquivo": "mudar.png",
+      "id": 37360
+    },
+    {
+      "busca": "multidão",
+      "arquivo": "multidao.png",
+      "id": 38445
+    },
+    {
+      "busca": "música",
+      "arquivo": "musica.png",
+      "id": 24791
+    },
+    {
+      "busca": "nada",
+      "arquivo": "nada.png",
+      "id": 29839
+    },
+    {
+      "busca": "não",
+      "arquivo": "nao.png",
+      "id": 5526
+    },
+    {
+      "busca": "nós",
+      "arquivo": "nos.png",
+      "id": 7183
+    },
+    {
+      "busca": "óculos de sol",
+      "arquivo": "oculos-de-sol.png",
+      "id": 3330
+    },
+    {
+      "busca": "olhar",
+      "arquivo": "olhar.png",
+      "id": 6564
+    },
+    {
+      "busca": "organizar",
+      "arquivo": "organizar.png",
+      "id": 35653
+    },
+    {
+      "busca": "ouvir",
+      "arquivo": "ouvir.png",
+      "id": 6572
+    },
+    {
+      "busca": "pais",
+      "arquivo": "pais.png",
+      "id": 35059
+    },
+    {
+      "busca": "parar",
+      "arquivo": "parar.png",
+      "id": 7196
+    },
+    {
+      "busca": "passos",
+      "arquivo": "passos.png",
+      "id": 35811
+    },
+    {
+      "busca": "pensar",
+      "arquivo": "pensar.png",
+      "id": 38796
+    },
+    {
+      "busca": "pergunta",
+      "arquivo": "pergunta.png",
+      "id": 7217
+    },
+    {
+      "busca": "perguntar",
+      "arquivo": "perguntar.png",
+      "id": 9847
+    },
+    {
+      "busca": "pessoa",
+      "arquivo": "pessoa.png",
+      "id": 34560
+    },
+    {
+      "busca": "porta",
+      "arquivo": "porta.png",
+      "id": 3244
+    },
+    {
+      "busca": "pouco",
+      "arquivo": "pouco.png",
+      "id": 40005
+    },
+    {
+      "busca": "prato",
+      "arquivo": "prato.png",
+      "id": 16857
+    },
+    {
+      "busca": "proibido",
+      "arquivo": "proibido.png",
+      "id": 32366
+    },
+    {
+      "busca": "psicólogo",
+      "arquivo": "psicologo.png",
+      "id": 3377
+    },
+    {
+      "busca": "relatório",
+      "arquivo": "relatorio.png",
+      "id": 39172
+    },
+    {
+      "busca": "relógio",
+      "arquivo": "relogio.png",
+      "id": 2549
+    },
+    {
+      "busca": "respirar",
+      "arquivo": "respirar.png",
+      "id": 34377
+    },
+    {
+      "busca": "reunião",
+      "arquivo": "reuniao.png",
+      "id": 8207
+    },
+    {
+      "busca": "rugoso",
+      "arquivo": "rugoso.png",
+      "id": 4737
+    },
+    {
+      "busca": "ruidoso",
+      "arquivo": "ruidoso.png",
+      "id": 7157
+    },
+    {
+      "busca": "saber",
+      "arquivo": "saber.png",
+      "id": 16885
+    },
+    {
+      "busca": "sair",
+      "arquivo": "sair.png",
+      "id": 2806
+    },
+    {
+      "busca": "segredo",
+      "arquivo": "segredo.png",
+      "id": 39842
+    },
+    {
+      "busca": "sentar",
+      "arquivo": "sentar.png",
+      "id": 6611
+    },
+    {
+      "busca": "sentimentos",
+      "arquivo": "sentimentos.png",
+      "id": 11476
+    },
+    {
+      "busca": "separar",
+      "arquivo": "separar.png",
+      "id": 5371
+    },
+    {
+      "busca": "sequência",
+      "arquivo": "sequencia.png",
+      "id": 19548
+    },
+    {
+      "busca": "silêncio",
+      "arquivo": "silencio.png",
+      "id": 5936
+    },
+    {
+      "busca": "sim",
+      "arquivo": "sim.png",
+      "id": 5584
+    },
+    {
+      "busca": "surdo",
+      "arquivo": "surdo.png",
+      "id": 4748
+    },
+    {
+      "busca": "tapar os ouvidos",
+      "arquivo": "tapar-os-ouvidos.png",
+      "id": 39871
+    },
+    {
+      "busca": "tartaruga",
+      "arquivo": "tartaruga.png",
+      "id": 26503
+    },
+    {
+      "busca": "telefone",
+      "arquivo": "telefone.png",
+      "id": 26479
+    },
+    {
+      "busca": "temporizador",
+      "arquivo": "temporizador.png",
+      "id": 35127
+    },
+    {
+      "busca": "tocar",
+      "arquivo": "tocar.png",
+      "id": 3293
+    },
+    {
+      "busca": "trabalhar",
+      "arquivo": "trabalhar.png",
+      "id": 6624
+    },
+    {
+      "busca": "tranquilo",
+      "arquivo": "tranquilo.png",
+      "id": 31310
+    },
+    {
+      "busca": "trem",
+      "arquivo": "trem.png",
+      "id": 2603
+    },
+    {
+      "busca": "triste",
+      "arquivo": "triste.png",
+      "id": 35545
+    },
+    {
+      "busca": "um",
+      "arquivo": "um.png",
+      "id": 2627
+    },
+    {
+      "busca": "verdade",
+      "arquivo": "verdade.png",
+      "id": 8715
+    },
+    {
+      "busca": "vídeo",
+      "arquivo": "video.png",
+      "id": 11360
+    },
+    {
+      "busca": "videogame",
+      "arquivo": "videogame.png",
+      "id": 21945
+    },
+    {
+      "busca": "visita",
+      "arquivo": "visita.png",
+      "id": 27126
+    }
+  ],
+  "semResultado": []
+}
